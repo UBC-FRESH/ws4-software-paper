@@ -4,7 +4,7 @@ This roadmap is the plan of record and the issue tracker map for the WS4 softwar
 
 Every phase starts as `planned` with `Parent issue: TBD`. Activate a phase only after its parent issue exists and the maintainer approves it.
 
-The plan behind these phases is in `notes/paper-plan.md`. The venue decision is in `notes/adr/0001-venue-and-submission-window.md`, and the decision about where the manuscript lives is in `notes/adr/0002-manuscript-location.md`.
+The plan behind these phases is in `notes/paper-plan.md`. The venue decision is in `notes/adr/0003-target-venue.md`, with its evidence in `notes/reference/venue-comparison.md`, and the decision about where the manuscript lives is in `notes/adr/0002-manuscript-location.md`.
 
 ## Issue Tracker Map
 
@@ -79,8 +79,9 @@ Status: planned
 Goal: decide the venue, the claims, the authorship, the license, and the dates, so that the evidence and writing phases have a fixed target.
 
 - [ ] P1.1 Confirm the venue and the submission window
-  - [ ] Confirm with the maintainer what the public history of `UBC-FRESH/ws4` was before 2026-10-13
-  - [ ] Accept, amend, or reject ADR 0001 and ADR 0002
+  - [ ] Accept, amend, or reject ADR 0003 and ADR 0002, and amend ADR 0002 for the venue
+  - [ ] Confirm the article type, the indexing, and the fees of the chosen venue from its own pages
+  - [ ] If a JOSS paper stays in the plan, confirm what the public history of `UBC-FRESH/ws4` was before 2026-10-13
   - [ ] Record the earliest eligible submission date
 - [ ] P1.2 Write the paper scope and the claim list
   - [ ] Write the statement of need in `notes/`
@@ -147,7 +148,7 @@ Parent issue: #4
 Branch: `feature/p3-manuscript`
 Status: planned
 
-Goal: write the paper to the venue's required sections, with every claim traced to a record.
+Goal: write the paper to the sections that P1.2 writes for the venue chosen in P1.1, with every claim traced to a record.
 
 - [ ] P3.1 Draft the summary and the statement of need
   - [ ] Write the summary for a non-specialist reader
@@ -281,4 +282,5 @@ Acceptance criteria:
 1. Create the parent issue for every phase and the child issues for Phase 0, then record their numbers here. This needs maintainer approval.
 2. Activate Phase 0 by setting its parent issue number and its status to `active`, here and in the tracker map.
 3. Answer the open questions in `notes/paper-plan.md`. The venue, the authorship, and the dates are the ones that block P1.
-4. Confirm the public history of `UBC-FRESH/ws4` before 2026-10-13. The answer sets the earliest eligible submission date.
+4. If a JOSS paper stays in the plan, confirm the public history of `UBC-FRESH/ws4` before 2026-10-13. The answer sets the earliest eligible submission date for that paper.
+5. Choose the repository license. The repository is public and still has no license file, so P1.4 should not wait for the rest of the phase.

@@ -28,17 +28,19 @@ manuscripts, and it does not claim performance or adoption that is not backed by
 Venue and timing
 ----------------
 
-The default target is the Journal of Open Source Software. Its pre-review gate requires more than
-six months of public development history before submission, and the oldest public commit on the WS4
-default branch is dated 2026-10-13. The earliest defensible submission is therefore the second half
-of April 2027, and the plan targets May 2027. The decision is recorded in
-``notes/adr/0001-venue-and-submission-window.md`` and is the maintainer's to confirm.
+The venue is the maintainer's decision in P1.1, and the evidence is in
+``notes/reference/venue-comparison.md``. The recommended default is a Methods Paper in the Canadian
+Journal of Forest Research, with an optional short software paper as a companion. The first proposal
+named the Journal of Open Source Software; that journal is not in Web of Science or Scopus, and its
+six-month public-history gate would delay submission to mid-April 2027. The proposal is in
+``notes/adr/0003-target-venue.md``.
 
 Where the manuscript lives
 --------------------------
 
-The venue requires the paper to be hosted together with the software. The manuscript is drafted here
-and synced into the WS4 repository at submission. See
+The manuscript is drafted here. JOSS requires the paper to be hosted together with the software, so
+the submission copy is synced into the WS4 repository when JOSS is part of the plan. A domain
+journal does not require that, although the described release still needs an archive DOI. See
 ``notes/adr/0002-manuscript-location.md``.
 
 Phases

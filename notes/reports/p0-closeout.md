@@ -16,19 +16,23 @@ Approve these actions. The agent carries them out in this order, and reads back 
 2. Close parent issue #1 with a closeout comment that cites the merge commit.
 3. Launch P1 Scope and design: create the branch `feature/p1-scope-design` from `main`, set the P1 status to `active` in `ROADMAP.md`, create the five child issues as sub-issues of #2, and start P1.1.
 
-Settings changes, each with its exact command. Each one runs only after its own approval.
+Settings changes. Both were approved by the maintainer on 2026-12-12, and both have been carried out.
 
-- Enable GitHub Pages, so that the `Docs` workflow's deploy job stops failing on `main`:
+- Repository visibility is `public`:
+
+  ```bash
+  gh repo edit UBC-FRESH/ws4-software-paper --visibility public
+  ```
+
+- GitHub Pages is enabled, with the workflow build type, at
+  `https://ubc-fresh.github.io/ws4-software-paper/`:
 
   ```bash
   gh api -X POST repos/UBC-FRESH/ws4-software-paper/pages -f build_type=workflow
   ```
 
-- Make the repository public, once the maintainer has reviewed it:
-
-  ```bash
-  gh repo edit UBC-FRESH/ws4-software-paper --visibility public --accept-visibility-change-consequences
-  ```
+  Evidence: the `Docs` run 49017203765 was re-run and concluded success, with the build and deploy
+  jobs both green, and the site returns HTTP 200.
 
 ## 1. Objectives and acceptance
 
@@ -67,7 +71,7 @@ Every issue body was validated with `python scripts/check_workflow.py --files tm
 | Run ID | Head commit | Conclusion | Notes |
 | --- | --- | --- | --- |
 | 49017203625 | `7ad5401` | success | `CI` on the push to `main`: Quality gates, Green dashboard summary, and Pre-commit parity |
-| 49017203765 | `7ad5401` | failure | `Docs` on the push to `main`: the build job succeeded and the deploy job failed with HTTP 404, "Ensure GitHub Pages has been enabled" |
+| 49017203765 | `7ad5401` | failure, then success | `Docs` on the push to `main`: the first run failed in the deploy job with HTTP 404, "Ensure GitHub Pages has been enabled". After Pages was enabled, the re-run concluded success |
 | 49017786185 | `6f826ea` | success | `CI` on pull request #12: Quality gates, Green dashboard summary, and Pre-commit parity |
 | 49018059968 | `68a13c6` | success | `CI` on pull request #12, after the close-out report was added |
 | 49018182641 | `d0c3cd6` | success | `CI` on pull request #12, after the phase status moved to `pr-open` |
@@ -77,7 +81,10 @@ Every issue body was validated with `python scripts/check_workflow.py --files tm
 | Deviation | Cause | Remedy |
 | --- | --- | --- |
 | P0.1 grew to cover the seed adaptation | No Phase 0 task owned `AGENTS.md`, `README.md`, and the docs page, and the issue tree was already created | The scope change is recorded as a comment on #8, and as a fourth subtask in `ROADMAP.md` |
-| The `Docs` workflow is red on `main` | GitHub Pages is not enabled for this private repository, so the deploy job cannot create a deployment | Not fixed. Enabling Pages is a settings change that needs the maintainer's approval; the exact command is in the recommendation |
+| The `Docs` workflow was red on `main` | GitHub Pages was not enabled, so the deploy job could not create a deployment | Fixed after the maintainer approved the settings change: run 49017203765 was re-run and concluded success |
+| The repository was made public before a license was chosen | The maintainer approved making it public so that GitHub Pages could be enabled | Recorded here. The repository has no license file, so the default is all rights reserved. The next-step note in `ROADMAP.md` asks P1.4 to add the license now rather than at the end of the phase |
+| ADR 0001 was superseded on the day it was written | The maintainer questioned the venue, and the alternatives named in ADR 0001 had not been checked against any source | `notes/reference/venue-comparison.md` records the evidence, and `notes/adr/0003-target-venue.md` replaces the proposal. ADR 0001 is kept as the record |
+| Private repository names were removed from the evidence inventory | The repository became public | The names are no longer listed in `notes/reference/ws4-evidence-inventory.md`; P2.2 reads them from the organisation's repository listing |
 | The validator reports three recommended-file warnings | `LICENSE`, `CODE_OF_CONDUCT.md`, and `CITATION.cff` do not exist yet | The license decision is task P1.4. The other two files remain open, and this report records them rather than creating them |
 
 ## 6. Next phase

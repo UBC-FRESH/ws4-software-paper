@@ -135,20 +135,22 @@ Record the result in the changelog entry for the milestone.
 - **This paper announces software; it does not report research results.** Do not describe, quote, or
   summarise results from the lab's other manuscripts, and do not import their figures or text. Reason:
   the venue excludes papers focused on new results, and those manuscripts are separate work.
-- **The manuscript is drafted here and submitted from the software repository.** The venue requires the
-  paper to be hosted together with the software. See `notes/adr/0002-manuscript-location.md`. Record the
-  commit in both repositories at sync time. Reason: an untraceable copy is a submission risk.
+- **The manuscript is drafted here.** JOSS requires the paper to be hosted together with the software,
+  so the submission copy is synced into `UBC-FRESH/ws4` when JOSS is part of the plan. A domain journal
+  does not require that. See `notes/adr/0002-manuscript-location.md`. Record the commit in both
+  repositories at sync time. Reason: an untraceable copy is a submission risk.
 - **Work inside `UBC-FRESH/ws4` follows that repository's contract.** Read its `AGENTS.md` first, and
   open an issue there for anything this project needs changed in the software. Do not edit the software
   repository from a task in this project unless the task says so and the maintainer has approved it.
   Reason: the software has its own phases, gates, and release policy.
-- **Keep an accurate record of agent assistance.** The venue requires an AI usage disclosure that names
-  the tools and versions, where they were used, the nature of the assistance, and the human review of
-  the output. Record the assistance as the work happens, in `notes/`. Reason: a disclosure written from
-  memory at the end is inaccurate, and non-disclosure is treated as an ethics breach.
+- **Keep an accurate record of agent assistance.** The JOSS proposal requires an AI usage disclosure
+  that names the tools and versions, where they were used, the nature of the assistance, and the human
+  review of the output. Record the assistance as the work happens, in `notes/`, whatever venue P1.1
+  chooses. Reason: a disclosure written from memory at the end is inaccurate, non-disclosure is an
+  ethics breach where a disclosure is required, and another venue may ask for the same record.
 - **Paraphrase third-party material and cite it.** Do not copy text from the venue's documentation, from
   other software's documentation, or from other papers into tracked files. Reason: the repository must
   be clean to publish, and the paper must be original work.
-- **Dates and venue rules expire.** The venue requirements in `notes/reference/joss-requirements.md` were
-  read on 2026-12-12. Re-read the source before relying on them, and record the new date. Reason: venue
-  policy changes, and a stale rule produces a wrong plan.
+- **Dates and venue rules expire.** The venue notes in `notes/reference/` were read on 2026-12-12.
+  Re-read the source before relying on them, and record the new date. Reason: venue policy changes,
+  and a stale rule produces a wrong plan.

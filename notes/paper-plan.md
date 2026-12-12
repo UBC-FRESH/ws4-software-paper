@@ -2,8 +2,9 @@
 
 Status: draft, for maintainer review
 Date: 2026-12-12
-Related: `ROADMAP.md` (P0.2), `notes/adr/0001-venue-and-submission-window.md`,
-`notes/adr/0002-manuscript-location.md`, `notes/reference/ws4-evidence-inventory.md`,
+Related: `ROADMAP.md` (P0.2), `notes/adr/0003-target-venue.md`,
+`notes/adr/0002-manuscript-location.md`, `notes/reference/venue-comparison.md`,
+`notes/reference/ws4-evidence-inventory.md`,
 `notes/reference/joss-requirements.md`
 
 ## 1. The paper in one paragraph
@@ -33,8 +34,8 @@ sentence true, and the research impact statement shows that real analyses alread
 
 ## 4. What the paper will not do
 
-- It will not report new research results. The venue excludes papers focused on results obtained
-  with the software, and the WS4 research results are being written up in separate manuscripts.
+- It will not report results from the lab's other WS4 manuscripts. A domain venue may require this
+  paper's own validation and comparison, which P2.4 and P2.5 produce; that evidence belongs here.
 - It will not quote unpublished text or figures from the lab's other manuscripts.
 - It will not claim performance, adoption, or comparison results that are not backed by a record in
   `notes/reference/`.
@@ -42,8 +43,9 @@ sentence true, and the research impact statement shows that real analyses alread
 
 ## 5. Section plan
 
-The venue requires each section below. The "source" column says where the content comes from, and
-the "task" column says which roadmap task writes it.
+The list below is the one the first venue proposal used. P1.2 rewrites it for the venue chosen in
+P1.1, because the section list, the length, and the evidence bar all follow the venue. The
+comparison in `notes/reference/venue-comparison.md` says what changes.
 
 | Section | Content | Source | Task |
 | --- | --- | --- | --- |
@@ -56,8 +58,9 @@ the "task" column says which roadmap task writes it.
 | Acknowledgements | Funders, the lab, and contributors who are not authors | Maintainer input | P3.5 |
 | References | The software, the comparators, the datasets, and the methods WS4 builds on | Bibliography built in P3.6 | P3.6 |
 
-Word budget: a JOSS paper is short. The plan keeps the manuscript to roughly a thousand words of
-body text plus references, and pushes everything else into the WS4 documentation.
+Word budget: it follows the venue. A JOSS paper is about a thousand words. A Canadian Journal of
+Forest Research Methods Paper is limited to 5000 words including references, tables, and figures.
+An Environmental Modelling & Software research article is longer. P1.2 fixes the budget.
 
 ## 6. Claim and evidence discipline
 
@@ -82,15 +85,15 @@ The evidence inventory records what exists today. These gaps are the work of P2:
 
 - A research-impact evidence set in citable form, with a DOI, URL, or repository reference for each
   item (P2.2).
-- A gap audit of WS4 against the venue's pre-review gates and review checklist (P2.1).
+- A gap audit of WS4 against the chosen venue's gates and review checklist (P2.1).
 - A clean-environment install and usage run that confirms the functional claims (P2.4).
 - A documented example that solves a real analysis problem, not a toy one (P2.3).
 - An archive DOI for the release that the paper describes (P5.4, after acceptance).
 
 ## 8. Proposed schedule
 
-The schedule is a proposal. P1.5 sets the dates, and the venue gate in ADR 0001 sets the earliest
-submission.
+The schedule is a proposal. P1.5 sets the dates. The April 2027 gate applies only if a JOSS paper
+stays in the plan; a domain venue has no public-history gate.
 
 | Window | Phase | Outcome |
 | --- | --- | --- |
@@ -99,14 +102,16 @@ submission.
 | February to March 2027 | P2 Evidence and readiness | Evidence set assembled, gaps closed or recorded |
 | March to April 2027 | P3 Manuscript | A complete draft with every claim traced to evidence |
 | April 2027 | P4 Internal review | Checklist self-audit, fresh-eyes install, co-author sign-off |
-| May 2027 | P5 Submission and review | Submitted no earlier than 2027-04-14, then reviewer response |
+| May 2027 | P5 Submission and review | Submitted to the venue chosen in P1.1, then reviewer response |
 | After acceptance | P6 Publication and maintenance | Citation metadata updated, announcement, cadence |
 
 ## 9. Risks
 
 | Risk | Evidence | Mitigation |
 | --- | --- | --- |
-| The public-history gate delays or blocks a JOSS submission | Oldest public commit on `main` is 2026-10-13; pre-rewrite branches are not on the remote | Submit no earlier than 2027-04-14; keep developing in public; confirm the history question in P1.1 |
+| The public-history gate delays or blocks a JOSS companion paper | Oldest public commit on `main` is 2026-10-13; pre-rewrite branches are not on the remote | Applies only if JOSS stays in the plan; submit no earlier than 2027-04-14; keep developing in public; confirm the history question in P1.1 |
+| The venue is chosen late and the plan has to be rewritten | The first plan was built on the JOSS section list, length, and evidence bar | P1.1 fixes the venue and P1.2 rewrites the section plan before P3 starts |
+| A companion software paper doubles the writing work | Two venues mean two papers from one evidence base | P1.5 decides whether the companion track runs at all, and schedules it if it does |
 | Weak external engagement | One contributor on `main`; 97 of the 100 most recent issues are from the maintainer | P2.1 audit, P2.3 community guidelines and support statement, and a colleague install test in P4.2 |
 | The research-impact evidence is not citable | The instances and manuscripts exist but have not been inventoried in citable form | P2.2 produces one row per artifact with a URL or DOI |
 | The paper drifts into reporting research results | Several WS4 research manuscripts are in progress in the organisation | Section 4 of this plan; the P4.1 checklist self-audit checks it |
@@ -116,7 +121,9 @@ submission.
 
 ## 10. Open questions for the maintainer
 
-1. Is the JOSS venue right, and is the mid-2027 window acceptable? (ADR 0001)
+1. Which venue, and one paper or two? The recommended default is a Canadian Journal of Forest
+   Research Methods Paper as the primary, with an optional short software paper as a companion
+   (ADR 0003, evidence in `notes/reference/venue-comparison.md`).
 2. Should the manuscript be merged into the WS4 default branch after acceptance, or left on a
    short-lived branch? (ADR 0002)
 3. Who are the authors, and who is acknowledged? The lab's co-authorship guidelines govern this, and

@@ -1,8 +1,13 @@
 # ADR 0001: Target venue and submission window for the WS4 software paper
 
-Status: proposed
+Status: superseded by `notes/adr/0003-target-venue.md`
 Date: 2026-12-12
 Issues: TBD (P1.1)
+
+Superseded on 2026-12-12, the day it was written. The maintainer questioned the venue, and the
+alternatives named below had not been checked against any source. The evidence is now in
+`notes/reference/venue-comparison.md`, and the replacement proposal is ADR 0003. The text below is
+kept as the record of what was first proposed.
 
 ## Context
 
