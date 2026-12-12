@@ -3,7 +3,7 @@
 Phase: P0 Bootstrap
 Parent issue: #1
 Pull request: #12, `feature/p0-bootstrap` into `main`
-Evidence head: `36fa312`, the head that the gate runs and the CI runs below cover
+Evidence head: `6f35ff6`, the head that the gate runs and the CI runs below cover
 Report commit: this commit. Its CI run is posted on pull request #12.
 Date: 2026-12-12
 Status: queued for approval. Not merged.
@@ -79,6 +79,8 @@ Every issue body was validated with `python scripts/check_workflow.py --files tm
 | 49019706240 | `6f523a3` | success | `CI` on pull request #12, after the private repository names were removed |
 | 49020339190 | `30d701b` | success | `CI` on pull request #12, after the venue evidence and ADR 0003 |
 | 49020361662 | `36fa312` | success | `CI` on pull request #12, after the editor checkpoints were untracked |
+| 49020481701 | `1fb8af9` | success | `CI` on pull request #12, after the report revision |
+| 49021163278 | `6f35ff6` | success | `CI` on pull request #12, after the verified SoftwareX requirements |
 
 ## 5. Deviations
 
