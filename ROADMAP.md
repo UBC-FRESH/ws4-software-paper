@@ -10,7 +10,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 
 | Phase | Parent issue | Branch | Status |
 | --- | --- | --- | --- |
-| P0 Bootstrap | #1 | `feature/p0-bootstrap` | active |
+| P0 Bootstrap | #1 | `feature/p0-bootstrap` | pr-open |
 | P1 Scope and design | #2 | `feature/p1-scope-design` | planned |
 | P2 Evidence and readiness | #3 | `feature/p2-evidence-readiness` | planned |
 | P3 Manuscript | #4 | `feature/p3-manuscript` | planned |
@@ -41,7 +41,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 
 Parent issue: #1
 Branch: `feature/p0-bootstrap`
-Status: active
+Status: pr-open
 
 Goal: turn the seed into the plan of record for the WS4 software paper, and make the first pull request reviewable.
 
