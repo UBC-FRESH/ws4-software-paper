@@ -5,4 +5,5 @@
 ## Start here
 
 - [Home](index.html): the documentation home for the project.
+- [Paper plan](plan.html): the claim, the scope, the venue and timing, and the phases.
 - [API reference](api/index.html): every public function, with its parameters, types, and return values.
