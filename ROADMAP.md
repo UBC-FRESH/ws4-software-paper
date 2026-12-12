@@ -50,10 +50,10 @@ Goal: turn the seed into the plan of record for the WS4 software paper, and make
   - [x] Record the WS4 evidence inventory, with the command and the date for each fact
   - [x] Record the venue requirements that shape the plan
   - [x] Adapt `AGENTS.md`, `README.md`, and the docs page to this project
-- [ ] P0.2 Record the venue and manuscript-location decisions as ADRs (#9)
-  - [ ] Propose the venue and the submission window in `notes/adr/0001-venue-and-submission-window.md`
-  - [ ] Propose where the manuscript lives in `notes/adr/0002-manuscript-location.md`
-  - [ ] List the questions the maintainer must answer before either ADR is accepted
+- [x] P0.2 Record the venue and manuscript-location decisions as ADRs (#9)
+  - [x] Propose the venue and the submission window in `notes/adr/0001-venue-and-submission-window.md`
+  - [x] Propose where the manuscript lives in `notes/adr/0002-manuscript-location.md`
+  - [x] List the questions the maintainer must answer before either ADR is accepted
 - [ ] P0.3 Create the issue tree and activate Phase 0 (#10)
   - [ ] Create a parent issue for every phase, with the full body the issue standard requires
   - [ ] Create a child issue for each Phase 0 task and link it as a sub-issue of the parent
