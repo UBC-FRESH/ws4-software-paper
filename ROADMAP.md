@@ -58,10 +58,10 @@ Goal: turn the seed into the plan of record for the WS4 software paper, and make
   - [x] Create a parent issue for every phase, with the full body the issue standard requires
   - [x] Create a child issue for each Phase 0 task and link it as a sub-issue of the parent
   - [x] Record the issue numbers here and set Phase 0 to `active`
-- [ ] P0.4 Confirm the green dashboard and queue the phase pull request (#11)
-  - [ ] Run `python scripts/dashboard.py` and record the result in `CHANGE_LOG.md`
-  - [ ] Validate every issue body with `python scripts/check_workflow.py --files`
-  - [ ] Open the pull request and write the close-out report in `notes/reports/`
+- [x] P0.4 Confirm the green dashboard and queue the phase pull request (#11)
+  - [x] Run `python scripts/dashboard.py` and record the result in `CHANGE_LOG.md`
+  - [x] Validate every issue body with `python scripts/check_workflow.py --files`
+  - [x] Open the pull request and write the close-out report in `notes/reports/`
 
 Acceptance criteria:
 

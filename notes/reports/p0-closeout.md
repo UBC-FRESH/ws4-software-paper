@@ -1,0 +1,96 @@
+# Phase close-out report: P0 Bootstrap
+
+Phase: P0 Bootstrap
+Parent issue: #1
+Pull request: #12, `feature/p0-bootstrap` into `main`
+Evidence head: `6f826ea`, the head that the gate runs and the CI runs below cover
+Report commit: this commit. Its CI run is posted on pull request #12.
+Date: 2026-12-12
+Status: queued for approval. Not merged.
+
+## Recommendation
+
+Approve these actions. The agent carries them out in this order, and reads back each result.
+
+1. Squash-merge pull request #12, and delete the branch `feature/p0-bootstrap`.
+2. Close parent issue #1 with a closeout comment that cites the merge commit.
+3. Launch P1 Scope and design: create the branch `feature/p1-scope-design` from `main`, set the P1 status to `active` in `ROADMAP.md`, create the five child issues as sub-issues of #2, and start P1.1.
+
+Settings changes, each with its exact command. Each one runs only after its own approval.
+
+- Enable GitHub Pages, so that the `Docs` workflow's deploy job stops failing on `main`:
+
+  ```bash
+  gh api -X POST repos/UBC-FRESH/ws4-software-paper/pages -f build_type=workflow
+  ```
+
+- Make the repository public, once the maintainer has reviewed it:
+
+  ```bash
+  gh repo edit UBC-FRESH/ws4-software-paper --visibility public --accept-visibility-change-consequences
+  ```
+
+## 1. Objectives and acceptance
+
+| Criterion | Evidence | Status |
+| --- | --- | --- |
+| `ROADMAP.md` carries the whole plan, and every phase has a parent issue or an explicit `TBD` | Parent issues #1 to #7; tracker map and phase sections in `ROADMAP.md`; `python scripts/check_workflow.py` reports 0 errors | met |
+| The paper plan, the two ADRs, and the two reference notes exist and are linked from the roadmap | `notes/paper-plan.md`, `notes/adr/0001-venue-and-submission-window.md`, `notes/adr/0002-manuscript-location.md`, `notes/reference/ws4-evidence-inventory.md`, `notes/reference/joss-requirements.md`; links in the roadmap preamble and in `README.md` | met |
+| The dashboard is green on the head commit of the phase branch, and the result is in `CHANGE_LOG.md` | `python scripts/dashboard.py` before each commit: six gates green, overall GREEN; `CHANGE_LOG.md` entry for 2026-12-12 | met |
+| The Phase 0 pull request is open with a close-out report, and it has not merged | Pull request #12, state OPEN; this report | met |
+
+## 2. Workflow compliance
+
+- Parent issue before the branch: parent issues #1 to #7 were created before `feature/p0-bootstrap` was created.
+- Branch from `main`: the branch starts at `7ad5401`, the initial seed commit on `main`.
+- Commit messages that start with task IDs: 4 of the 4 work commits, plus this report commit.
+- Gates for each commit: section 3.
+- Roadmap and changelog in step: `ROADMAP.md` changed in `7b16ad6`, `ca7df9d`, and `cf49864`; `CHANGE_LOG.md` changed in `6f826ea` and in this commit.
+- Child issues closed with closeout evidence: #8, #9, and #10 are closed with closeout comments; #11 closes with its closeout comment after this report is committed.
+- Approval gates: creating the repository was requested explicitly by the maintainer. Issues, branch, commits, push, and the pull request are inside the active phase. No tag, release, visibility change, settings change, branch protection change, external account, or journal submission was made.
+
+## 3. Gate evidence
+
+`python scripts/dashboard.py` was run before each commit on `feature/p0-bootstrap`. Every run reported:
+
+```text
+lint GREEN, format GREEN, types GREEN, tests GREEN, validator GREEN, docs GREEN
+OVERALL: GREEN. Every gate passed.
+```
+
+The validator also reports three warnings, for the recommended files `LICENSE`, `CODE_OF_CONDUCT.md`, and `CITATION.cff`. Warnings do not fail the gate.
+
+Every issue body was validated with `python scripts/check_workflow.py --files tmp/issues/*.md` before it was posted, and every run reported 0 errors and 0 warnings.
+
+## 4. CI evidence
+
+| Run ID | Head commit | Conclusion | Notes |
+| --- | --- | --- | --- |
+| 49017203625 | `7ad5401` | success | `CI` on the push to `main`: Quality gates, Green dashboard summary, and Pre-commit parity |
+| 49017203765 | `7ad5401` | failure | `Docs` on the push to `main`: the build job succeeded and the deploy job failed with HTTP 404, "Ensure GitHub Pages has been enabled" |
+| 49017786185 | `6f826ea` | success | `CI` on pull request #12: Quality gates, Green dashboard summary, and Pre-commit parity |
+
+## 5. Deviations
+
+| Deviation | Cause | Remedy |
+| --- | --- | --- |
+| P0.1 grew to cover the seed adaptation | No Phase 0 task owned `AGENTS.md`, `README.md`, and the docs page, and the issue tree was already created | The scope change is recorded as a comment on #8, and as a fourth subtask in `ROADMAP.md` |
+| The `Docs` workflow is red on `main` | GitHub Pages is not enabled for this private repository, so the deploy job cannot create a deployment | Not fixed. Enabling Pages is a settings change that needs the maintainer's approval; the exact command is in the recommendation |
+| The validator reports three recommended-file warnings | `LICENSE`, `CODE_OF_CONDUCT.md`, and `CITATION.cff` do not exist yet | The license decision is task P1.4. The other two files remain open, and this report records them rather than creating them |
+
+## 6. Next phase
+
+P1 Scope and design decides the venue, the claims, the authorship, the license, and the dates. Its tasks are P1.1 to P1.5, its acceptance criteria are in `ROADMAP.md`, and its parent issue is #2. Five child issues are created when the phase is activated.
+
+Recommended defaults for the open choices, each with its reason:
+
+- **Venue and window**: the Journal of Open Source Software, submitted no earlier than 2027-04-14. Reason: its pre-review gate requires more than six months of public development history, and the oldest public commit on the WS4 default branch is dated 2026-10-13.
+- **Manuscript location**: drafted here and synced into `UBC-FRESH/ws4` at submission. Reason: the venue requires the paper to be hosted together with the software.
+- **Authorship**: the maintainer supplies the lab's co-authorship guidelines, and every co-author confirms in writing. Reason: the agent could not read the guidelines document, and the venue holds the authors responsible for the list.
+- **License**: the venue publishes under a Creative Commons license; P1.4 confirms the exact license from the venue's own page and chooses this repository's license.
+- **Preprint**: optional, and compatible with the venue's policy. Reason: the venue does not treat a preprint as prior publication.
+
+## 7. Decision
+
+- [ ] Approve as written.
+- [ ] Approve with the changes stated here: <changes>.
