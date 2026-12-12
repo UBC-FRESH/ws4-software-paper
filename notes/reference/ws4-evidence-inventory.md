@@ -62,11 +62,11 @@ statement. None has been verified for the paper yet, and each needs a citable fo
   `femic-tsa27-instance`, `femic-tsa48-instance`, `femic-northisland-instance`,
   `femic-afrf-gavinlake-instance`, `femic-afrf-knifecreek-instance`.
 - Public portals and demos built on WS4: `fresh-woodlots`, `fresh-fire-studio`.
-- Manuscripts in the organisation that use WS4: `fresh_ws4_fire_regime_manuscript`,
-  `fresh_ws4_fire_benchmark_manuscript`, `fresh_ws4_fire_optimization_manuscript`,
-  `fresh_ws4_fire_calibration_manuscript`, and the reproducibility archive
-  `fresh_ws4_fire_regime_repro`. These are separate research papers. The software paper must not
-  report their results, and must not quote unpublished text from them.
+- Manuscripts in the organisation that use WS4, held in private repositories, together with a
+  private reproducibility archive that accompanies one of them. These are separate research papers.
+  The software paper must not report their results, and must not quote unpublished text from them.
+  Their repository names are deliberately not listed here, because this repository is public; P2.2
+  reads them from the organisation's repository listing and records what may be cited.
 
 ## Uncertain
 
