@@ -14,7 +14,7 @@ and must be checked in P1.1 before they are relied on.
 | Venue | Article type for this paper | Indexing | Fee | Length | Review focus | Source |
 | --- | --- | --- | --- | --- | --- | --- |
 | Journal of Open Source Software (JOSS) | Software paper | Not in Web of Science Core Collection; not in Scopus; in DOAJ | None | About 1000 words | The software itself, against a checklist | JOSS submission and about pages; `openjournals/joss#1283`; Jülich RSE note |
-| SoftwareX (Elsevier) | Software paper | Elsevier journal, in DOAJ; Scopus and Web of Science status `uncertain` | APC USD 1,560, CC BY | `uncertain` | The paper; practitioners report no code review | DOAJ record; SciRev |
+| SoftwareX (Elsevier) | Original Software Publication: a descriptive paper plus the open-source distribution | Indexed in Scopus (SCImago SJR 0.499, Q2 in Software); listed as indexed in Web of Science; impact factor reported between 1.9 and 2.4 | APC USD 1,560, CC BY | 4,000 words, six pages of main text, six figures | The paper, with the Impact section weighted most; practitioners report no code review | Guide for authors and template; DOAJ; SciRev; SCImago |
 | Journal of Open Research Software (Ubiquity Press) | Software Metapaper | Scopus (CiteScore 1.4) and DOAJ | APC about GBP 824 to 891; one source says about GBP 350, so `uncertain` | `uncertain` | Paper and repository, including code, install scripts, docs, and licence | casrai guide; JORS about page |
 | Environmental Modelling & Software (Elsevier) | No software-paper type. A research article | Web of Science and Scopus; impact factor 5.2, CiteScore 8.4 | None on the subscription route; about USD 3,570 for open access | `uncertain` | The research contribution, with evaluation and comparison | ScienceDirect guide for authors and journal page |
 | Canadian Journal of Forest Research (NRC) | Methods Paper | `uncertain`; the journal is a long-standing forestry title | `uncertain` | 5000 words including references, tables, and figures | Validation of methodology against existing protocols, with statistical analysis | Author guidelines page |
@@ -47,19 +47,35 @@ Sources: <https://joss.readthedocs.io/en/latest/submitting.html>, <https://joss.
 
 ## SoftwareX
 
+The full requirements are in `notes/reference/softwarex-requirements.md`. In short:
+
+- The article type is an Original Software Publication: a 4,000-word descriptive paper, at most six
+  pages of main text and six figures, plus the open-source distribution. Five sections are
+  mandatory, and the paper is returned or rejected if they are missing.
+- The software must be on GitHub, because the journal forks the repository. The repository must
+  carry a well-documented `README.md` and a licence file.
+- A mandatory code metadata table records the version, the permanent GitHub link, the licence, the
+  versioning system, the languages and services, the dependencies, the documentation link, and a
+  support email.
+- The Impact section is the one reviewers weight most. It asks for citable publications that use the
+  software, and for evidence of use inside and outside the intended user group.
 - Elsevier, fully open access since 2015, single-anonymous peer review, CC BY or CC BY-NC, preserved
   in CLOCKSS and Portico, waivers available. DOAJ records an APC of USD 1,560 and a publication time
-  of about 16 weeks.
-- SciRev reports a first review round of about 1.8 months and total handling of about 2.1 months,
-  and places the journal in the top quartile of its Computer Science Applications and Software
-  popularity rankings.
-- Practitioners in the JOSS indexing issue describe SoftwareX review as smooth and fast, and as
-  focused on the paper rather than on a code review.
-- `uncertain`: the DOAJ record does not state Scopus or Web of Science coverage, and the
-  ScienceDirect journal page could not be fetched from this environment. Confirm indexing and the
-  current APC in P1.1.
+  of about 16 weeks. SciRev reports a first review round of about 1.8 months and total handling of
+  about 2.1 months, from three reviews.
+- The journal appears in SCImago, so it is in Scopus, with an SJR of 0.499 in 2025 and a Q2 position
+  in Software. Aggregators list it in Web of Science and report an impact factor, but they disagree
+  on the value, 1.9 against 2.4, so the figure is `uncertain` until it is read from the Clarivate
+  master list and JCR.
+- There is no public-development-history gate.
+- Precedent: domain-specific environmental and land-use software is published there, including a
+  land-use and land-cover tool, a deforestation-mapping package, and a river-wood detection tool.
+  No forest estate model was found in this pass.
 
-Sources: <https://doaj.org/api/search/journals/issn:2352-7110>, <https://scirev.org/journal/softwarex/>
+Sources: <https://www.sciencedirect.com/journal/softwarex/publish/guide-for-authors>,
+<https://legacyfileshare.elsevier.com/promis_misc/softwarex-osp-template.tex>,
+<https://doaj.org/api/search/journals/issn:2352-7110>, <https://scirev.org/journal/softwarex/>,
+<https://www.scimagojr.com/journalsearch.php?q=21100422153&tip=sid&clean=0>
 
 ## Journal of Open Research Software
 
@@ -127,3 +143,12 @@ Source: <https://cdnsciencepub.com/journal/cjfr/authors>
   change, so P1.2 and P3 must follow the venue, not the other way round.
 - The six-month public-history gate is a JOSS rule. It does not bind a domain journal, so the
   submission date is set by evidence readiness and the review cycle if the venue changes.
+- SoftwareX was recorded as a middle option with unverified indexing in the first pass. It is now
+  verified: it is in Scopus, it is listed in Web of Science, it has a purpose-built article type for
+  a software package, and its hard requirements are already met by the WS4 repository except for a
+  real support email and a named code version. On the evidence it is a serious candidate for the
+  primary paper, not only a companion.
+- The venue decides what the paper has to contain. A SoftwareX paper needs the five templated
+  sections, the metadata table, and an Impact section backed by citable publications. A Methods Paper
+  needs a comparison against existing protocols and statistical analysis. P1.2 writes the section
+  plan for whichever venue P1.1 chooses.
