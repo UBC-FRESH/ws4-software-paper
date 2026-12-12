@@ -10,7 +10,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 
 | Phase | Parent issue | Branch | Status |
 | --- | --- | --- | --- |
-| P0 Bootstrap | #1 | `feature/p0-bootstrap` | planned |
+| P0 Bootstrap | #1 | `feature/p0-bootstrap` | active |
 | P1 Scope and design | #2 | `feature/p1-scope-design` | planned |
 | P2 Evidence and readiness | #3 | `feature/p2-evidence-readiness` | planned |
 | P3 Manuscript | #4 | `feature/p3-manuscript` | planned |
@@ -41,7 +41,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 
 Parent issue: #1
 Branch: `feature/p0-bootstrap`
-Status: planned
+Status: active
 
 Goal: turn the seed into the plan of record for the WS4 software paper, and make the first pull request reviewable.
 
@@ -54,10 +54,10 @@ Goal: turn the seed into the plan of record for the WS4 software paper, and make
   - [x] Propose the venue and the submission window in `notes/adr/0001-venue-and-submission-window.md`
   - [x] Propose where the manuscript lives in `notes/adr/0002-manuscript-location.md`
   - [x] List the questions the maintainer must answer before either ADR is accepted
-- [ ] P0.3 Create the issue tree and activate Phase 0 (#10)
-  - [ ] Create a parent issue for every phase, with the full body the issue standard requires
-  - [ ] Create a child issue for each Phase 0 task and link it as a sub-issue of the parent
-  - [ ] Record the issue numbers here and set Phase 0 to `active`
+- [x] P0.3 Create the issue tree and activate Phase 0 (#10)
+  - [x] Create a parent issue for every phase, with the full body the issue standard requires
+  - [x] Create a child issue for each Phase 0 task and link it as a sub-issue of the parent
+  - [x] Record the issue numbers here and set Phase 0 to `active`
 - [ ] P0.4 Confirm the green dashboard and queue the phase pull request (#11)
   - [ ] Run `python scripts/dashboard.py` and record the result in `CHANGE_LOG.md`
   - [ ] Validate every issue body with `python scripts/check_workflow.py --files`
