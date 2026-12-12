@@ -5,3 +5,10 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 ## 2026-12-12
 
 - Created WS4 Software Paper from the UBC-FRESH dev workflow seed. The agent contract, roadmap, docs skeleton, and validator came from the seed. Every phase is planned, and no parent issues exist yet.
+
+## 2026-12-12
+
+- P0.1 Recorded the paper plan in `notes/paper-plan.md`, the WS4 evidence inventory and the venue requirements in `notes/reference/`, and adapted `AGENTS.md`, `README.md`, and the docs page to this project. Commit `7b16ad6`. The task's scope grew to include the contract adaptation, and that change is recorded in a comment on issue #8.
+- P0.2 Proposed `notes/adr/0001-venue-and-submission-window.md` and `notes/adr/0002-manuscript-location.md`. Both stay `proposed` until the maintainer decides in P1.1. Commit `ca7df9d`.
+- P0.3 Created the issue tree: parent issues #1 to #7 for phases P0 to P6, and child issues #8 to #11 for the Phase 0 tasks, each linked as a sub-issue of #1. Recorded the numbers in `ROADMAP.md` and set Phase 0 to `active`. Commit `cf49864`.
+- P0.4 Dashboard on the head commit of `feature/p0-bootstrap`: lint, format, types, tests, validator, and docs are green, and the overall verdict is GREEN. The validator reports three warnings, for the recommended files `LICENSE`, `CODE_OF_CONDUCT.md`, and `CITATION.cff`, which do not exist yet. The license is a P1.4 decision.
