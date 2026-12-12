@@ -3,7 +3,7 @@
 Phase: P0 Bootstrap
 Parent issue: #1
 Pull request: #12, `feature/p0-bootstrap` into `main`
-Evidence head: `6f826ea`, the head that the gate runs and the CI runs below cover
+Evidence head: `d0c3cd6`, the head that the gate runs and the CI runs below cover
 Report commit: this commit. Its CI run is posted on pull request #12.
 Date: 2026-12-12
 Status: queued for approval. Not merged.
@@ -43,7 +43,7 @@ Settings changes, each with its exact command. Each one runs only after its own 
 
 - Parent issue before the branch: parent issues #1 to #7 were created before `feature/p0-bootstrap` was created.
 - Branch from `main`: the branch starts at `7ad5401`, the initial seed commit on `main`.
-- Commit messages that start with task IDs: 4 of the 4 work commits, plus this report commit.
+- Commit messages that start with task IDs: 6 of the 6 work commits, plus this report commit.
 - Gates for each commit: section 3.
 - Roadmap and changelog in step: `ROADMAP.md` changed in `7b16ad6`, `ca7df9d`, and `cf49864`; `CHANGE_LOG.md` changed in `6f826ea` and in this commit.
 - Child issues closed with closeout evidence: #8, #9, and #10 are closed with closeout comments; #11 closes with its closeout comment after this report is committed.
@@ -69,6 +69,8 @@ Every issue body was validated with `python scripts/check_workflow.py --files tm
 | 49017203625 | `7ad5401` | success | `CI` on the push to `main`: Quality gates, Green dashboard summary, and Pre-commit parity |
 | 49017203765 | `7ad5401` | failure | `Docs` on the push to `main`: the build job succeeded and the deploy job failed with HTTP 404, "Ensure GitHub Pages has been enabled" |
 | 49017786185 | `6f826ea` | success | `CI` on pull request #12: Quality gates, Green dashboard summary, and Pre-commit parity |
+| 49018059968 | `68a13c6` | success | `CI` on pull request #12, after the close-out report was added |
+| 49018182641 | `d0c3cd6` | success | `CI` on pull request #12, after the phase status moved to `pr-open` |
 
 ## 5. Deviations
 
