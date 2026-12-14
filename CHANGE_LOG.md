@@ -31,6 +31,9 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - Phase 2 launched on `feature/p2-evidence-readiness`: child issues #20 to #24 were created and linked as sub-issues of #3.
 - P2.1 Recorded the venue readiness of WS4 in `notes/reference/ws4-venue-readiness.md`. Every hard requirement is met except the support email, and the licence file name `LICENSE` is accepted in published forks.
 - P2.2 Recorded the impact evidence in `notes/reference/impact-evidence.md`: seven public dependent repositories, five of them model instances, against 25 downloads in a month, one star, and no forks.
+- P2.3 The support email is set. The change was made in `UBC-FRESH/ws4` under that repository's own workflow: issue #1457, branch `issue-1457-support-email`, pull request #1459 squash-merged as `80bb035`, with that repository's CI green on all five jobs. `notes/reference/ws4-venue-readiness.md` records the evidence and the one consequence: the `v0.2.0` tag still carries the placeholder, and the fix ships in the next release.
+- P2.3 All five Phase 2 tasks are complete.
+- Phase 2 is recorded as complete in this commit. The merge of pull request #25 and the close of issue #3 follow immediately. The close-out report is `notes/reports/p2-closeout.md`.
 - P2.3 Opened `UBC-FRESH/ws4#1457` for the support email, which the maintainer supplied as `gregory.paradis@ubc.ca`. The change belongs to that repository's own workflow.
 - P2.4 Ran the synthetic landscape end to end from a clean environment against `v0.2.0`. The run reproduced the documented values exactly, and the record is `notes/reference/verification-run.md`. The route-event cache speedup is dropped from the paper, because it could not be re-measured here.
 - P2.5 Froze the claim basis on `v0.2.0`, commit `7ec919ee`, in `notes/reference/claim-basis.md`.

@@ -12,7 +12,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 | --- | --- | --- | --- |
 | P0 Bootstrap | #1 | `feature/p0-bootstrap` | complete |
 | P1 Scope and design | #2 | `feature/p1-scope-design` | complete |
-| P2 Evidence and readiness | #3 | `feature/p2-evidence-readiness` | active |
+| P2 Evidence and readiness | #3 | `feature/p2-evidence-readiness` | complete |
 | P3 Manuscript | #4 | `feature/p3-manuscript` | planned |
 | P4 Internal review | #5 | `feature/p4-internal-review` | planned |
 | P5 Submission and review | #6 | `feature/p5-submission` | planned |
@@ -132,7 +132,7 @@ Acceptance criteria:
 
 Parent issue: #3
 Branch: `feature/p2-evidence-readiness`
-Status: active
+Status: complete
 
 Goal: assemble the evidence the impact section needs, and close every gap that would get the paper returned.
 
@@ -144,8 +144,8 @@ Goal: assemble the evidence the impact section needs, and close every gap that w
   - [x] Inventory the public instances, portals, and manuscripts that use WS4
   - [x] Give each item a citable form: a DOI, a URL, or a repository reference
   - [x] Record how widespread the use is, inside and outside the intended user group
-- [ ] P2.3 Close the support and documentation gaps in WS4 (#22)
-  - [ ] Set a real support email in the package metadata, which the metadata table needs
+- [x] P2.3 Close the support and documentation gaps in WS4 (#22)
+  - [x] Set a real support email in the package metadata, which the metadata table needs
   - [x] Check the installation instructions, the example usage, and the documentation link
   - [x] Open the issues in `UBC-FRESH/ws4` that close the remaining gaps
 - [x] P2.4 Verify the functional and performance claims (#23)
