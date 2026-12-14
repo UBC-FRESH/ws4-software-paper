@@ -44,3 +44,4 @@ paper/*.log
 paper/*.out
 paper/paper.pdf
 paper/*.synctex.gz
+paper/*.spl
