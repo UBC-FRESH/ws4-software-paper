@@ -1,9 +1,14 @@
 # ADR 0003: Target venue for the WS4 software paper
 
-Status: proposed
+Status: superseded by `notes/adr/0004-softwarex-venue.md`
 Date: 2026-12-12
-Issues: TBD (P1.1)
+Issues: #2 (P1)
 Supersedes: `notes/adr/0001-venue-and-submission-window.md`
+
+Superseded on 2026-12-14, after the maintainer asked about a SoftwareX software package paper and
+then chose it. The venue evidence in `notes/reference/venue-comparison.md` and
+`notes/reference/softwarex-requirements.md` is unchanged; the recommendation below is not. The text
+is kept as the record of what was proposed.
 
 ## Context
 
