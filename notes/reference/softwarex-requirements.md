@@ -2,6 +2,7 @@
 
 Status: reference, re-verify before submission
 Retrieved: 2026-12-12
+Updated: 2026-12-14, with the P1.1 checks
 Sources: <https://www.sciencedirect.com/journal/softwarex/publish/guide-for-authors>,
 <https://www.sciencedirect.com/journal/softwarex>,
 <https://legacyfileshare.elsevier.com/promis_misc/softwarex-osp-template.tex>,
@@ -72,24 +73,34 @@ WS4 in the last section of this note.
 
 ## Process and cost
 
-- Single-anonymous peer review. DOAJ records a publication time of about 16 weeks, an article
-  processing charge of USD 1,560, CC BY or CC BY-NC licensing, waivers, and preservation in CLOCKSS
-  and Portico.
+- Single-anonymous peer review, CC BY or CC BY-NC licensing, waivers, and preservation in CLOCKSS and
+  Portico.
+- The publisher's journal page states an article processing charge of **USD 1,920**. DOAJ records USD
+  1,560, last updated in September 2026. The publisher's figure is the current one; the DOAJ figure
+  is kept as the older record.
+- The publisher's journal page states the handling times: **7 days** from submission to first
+  decision, **43 days** from submission to decision after review, and **98 days** from submission to
+  acceptance.
+- DOAJ records a publication time of about 16 weeks.
 - SciRev reports a first review round of about 1.8 months and total handling of about 2.1 months,
   from a small sample of three reviews.
-- There is no public-development-history gate of the kind JOSS imposes.
+- There is no public-development-history gate of the kind JOSS imposes, so the journal accepts a
+  submission at any time.
 
-## Indexing and metrics, as read on 2026-12-12
+## Indexing and metrics
 
 | Measure | Value | Source | Confidence |
 | --- | --- | --- | --- |
-| Scopus | Indexed; the journal appears in SCImago | SCImago record | High |
-| SCImago Journal Rank | 0.499 in 2025 | SCImago record | High |
-| Quartile | Q2 in Software, and Q2 in Computer Science Applications, in the 2025 edition | Journal aggregator | Medium |
-| Web of Science | Listed as indexed, and an impact factor exists | Journal aggregators | Medium; confirm in the Clarivate master list |
-| Impact factor | Aggregators disagree: 1.9 and 2.4 | Journal aggregators | Low; confirm in JCR |
-| CiteScore | 4.1 | Journal aggregator | Low; confirm in Scopus |
-| h-index | 49 | SCImago and aggregator records | Medium |
+| Impact factor | 1.9 | The publisher's journal page and guide-for-authors header | High; the publisher states it |
+| CiteScore | 3.9 | The publisher's journal page and guide-for-authors header | High; the publisher states it |
+| Web of Science | An impact factor is stated by the publisher, which requires coverage in the Journal Citation Reports | The publisher's page; the Clarivate master list could not be read from this environment | Medium; the Clarivate record was not read |
+| Scopus | Indexed; SCImago records the journal | SCImago record | High |
+| SCImago Journal Rank | 0.499 in 2025, best quartile Q2 | SCImago record | High |
+| h-index | 59 | SCImago record | Medium |
+
+Aggregator figures that disagree with the above, kept so that the disagreement is visible rather than
+hidden: one aggregator reported an impact factor of 2.4 and a CiteScore of 4.1, and another reported
+an impact factor of 1.9. The publisher's own figures are the ones this plan uses.
 
 ## Precedent in the journal
 
@@ -128,12 +139,65 @@ related-work section must be built from the domain literature rather than from j
 - The Impact section asks for citable publications that use the software. Cite them, and do not
   restate their results: this paper announces the software.
 
-## Still to verify in P1.1
+## Generative AI declaration
 
-- The Web of Science entry, the impact factor, and the CiteScore, from the Clarivate master list and
-  Scopus rather than from aggregators.
-- Whether the journal or the publisher requires a declaration of generative AI use in the writing
-  process. Our running record of agent assistance covers it either way.
-- Whether an institutional agreement covers the article processing charge. UBC Library lists an
-  Elsevier agreement and open-access discounts; whether a gold open-access journal such as this one
-  is covered was not read.
+The publisher requires a declaration. Its policy for journals asks authors who used generative AI or
+AI-assisted technologies in the writing process to add a statement at the end of the manuscript,
+immediately before the references, under the heading "Declaration of generative AI and AI-assisted
+technologies in the writing process". The statement names the tool and the reason it was used, and
+the authors remain responsible for the content, including reviewing and editing the output.
+
+The same policy says that an AI tool cannot be listed or cited as an author, because authorship
+carries accountability that only a human can carry. The journal's guide for authors carries an
+ethics and policies section that includes this rule.
+
+Consequence for this project: the running record of agent assistance in `notes/` is the source for
+that declaration, and the maintainer must review and edit the drafted text. The declaration is a
+manuscript section, so P3 writes it and P4.1 checks that it is present.
+
+Sources: <https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals>,
+<https://www.elsevier.com/about/policies-and-standards/publishing-ethics-books/generative-ai-policies>
+
+## Institutional funding route at UBC
+
+- UBC Library lists an Elsevier ScienceDirect discount of 15 to 100 percent, with eligible titles
+  published in a Canadian Research Knowledge Network file. The corresponding author must use a
+  `ubc.ca` email address and select UBC as the institution.
+- The eligible-titles file for 2024 to 2026, dated 2023-12-14, lists **SoftwareX** (ISSN 2352-7110)
+  in the sheet "Core Gold APC Discount Eligible", with the bucket "Gold". So the journal is covered
+  by the agreement for submissions inside that period.
+- The file does not state the discount percentage for the Gold bucket, so the net charge is between
+  nothing and USD 1,632, which is the publisher's USD 1,920 less 15 percent.
+- The agreement period shown is 2024 to 2026. A submission in 2027 depends on a renewal, which the
+  maintainer or the library must confirm.
+
+Sources: <https://scholcomm.ubc.ca/open-access-publisher-discounts/>,
+<https://www.crkn-rcdr.ca/sites/default/files/2024-04/CRKN-Elsevier_2024-2026_Eligible%20Hybrid%20%26%20Gold%20Titles_2023-12-14.xlsx>
+
+## Submission window
+
+The venue imposes no window. There is no public-development-history gate and no submission deadline
+read from the guide, so a submission can be made as soon as the manuscript and the evidence are
+ready. The publisher states 7 days to a first decision, 43 days to a decision after review, and 98
+days to acceptance.
+
+One external constraint touches the date: the institutional discount agreement listed by UBC covers
+2024 to 2026. A submission in 2027 depends on a renewal. P1.5 sets the calendar dates, and records
+this dependency.
+
+## Verified in P1.1, and still open
+
+Verified on 2026-12-14:
+
+- The impact factor and the CiteScore, from the publisher's own journal page.
+- The article processing charge and the handling times, from the publisher's own journal page.
+- The generative AI declaration requirement, from the publisher's policy.
+- The institutional funding route, from the UBC Library page and the CRKN eligible-titles file.
+
+Still open:
+
+- The Clarivate master-list record, which could not be read from this environment. The publisher's
+  stated impact factor implies coverage in the Journal Citation Reports.
+- The exact discount percentage for the Gold bucket, and whether the agreement covers a 2027
+  submission. Both need the library or the maintainer.
+- The maintainer's confirmation of `notes/adr/0002-manuscript-location.md`, which stays `proposed`.

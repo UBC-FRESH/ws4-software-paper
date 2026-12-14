@@ -106,7 +106,7 @@ What P1 still has to settle, each with the reason it is open:
 - **Generative AI declaration**: whether the publisher requires one, because the requirement was not found in the pages read.
 - **Article processing charge**: how the USD 1,560 is funded, including any institutional agreement, because it was not read.
 - **Manuscript location**: ADR 0002 is amended for the SoftwareX rules and stays `proposed` until the maintainer confirms it.
-- **Authorship**: the maintainer supplies the lab's co-authorship guidelines, and every co-author confirms in writing, because the agent could not read the guidelines document.
+- **Authorship**: the maintainer supplies the lab's co-authorship guidelines, and every co-author confirms in writing. The guidelines were read later, on 2026-12-14, and the author list was decided then; see `notes/authorship.md`.
 - **License**: the venue publishes under CC BY or CC BY-NC, and this repository has no license file yet.
 - **Companion paper**: whether a domain methods paper follows later for the forestry audience.
 

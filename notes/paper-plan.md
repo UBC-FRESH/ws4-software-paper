@@ -96,20 +96,25 @@ The evidence inventory records what exists today. These gaps are the work of P2:
 - A clean-environment install and one end-to-end example whose output is recorded (P2.4).
 - The named release, commit, and permanent link that the metadata table needs (P2.5).
 
-## 8. Proposed schedule
+## 8. Schedule
 
-The venue has no public-development-history gate, so the date is set by evidence readiness and the
-review cycle. P1.5 fixes the dates; the windows below are a proposal.
+Set in P1.5 on 2026-12-14. The venue has no public-development-history gate, so the dates are set by
+evidence readiness and the review cycle.
 
 | Window | Phase | Outcome |
 | --- | --- | --- |
-| December 2026 | P0 Bootstrap | This repository, the issue tree, and the plan of record |
-| January 2027 | P1 Scope and design | Venue details confirmed, section plan, authorship, license, and dates |
-| February to March 2027 | P2 Evidence and readiness | Impact evidence, the worked example, the support contact, and the named release |
-| March to April 2027 | P3 Manuscript | A complete draft in the template |
-| April to May 2027 | P4 Internal review | Template check, fresh-eyes install, and co-author sign-off |
-| May to June 2027 | P5 Submission and review | Submitted, reviewed, answered, and accepted |
-| After acceptance | P6 Publication and maintenance | Citation metadata updated, announcement, cadence |
+| to 2026-12-19 | Phase 1 Scope and design | The remaining items are the maintainer's: authorship, the license choice, the confirmation of ADR 0002, and the discount percentage |
+| 2026-12-22 to 2027-02-12 | Phase 2 Evidence and readiness | Impact evidence, the worked example, the support contact, and the named release |
+| 2027-02-15 to 2027-03-26 | Phase 3 Manuscript | A complete draft in the template |
+| 2027-03-29 to 2027-04-16 | Phase 4 Internal review | Template check, fresh-eyes install, and co-author sign-off; the internal review date is 2027-04-16 |
+| submission window 2027-04-19 to 2027-04-30, target 2027-04-23 | Phase 5 Submission and review | Submitted, reviewed, and answered; the publisher states about 98 days from submission to acceptance |
+| after acceptance, to 2027-09-30 | Phase 6 Publication and maintenance | Citation metadata updated, announcement, cadence |
+
+The plan is reviewed every two weeks, and the first review is 2026-12-28. The dates are a proposal.
+
+One dependency is open: the institutional discount agreement listed by UBC covers 2024 to 2026, so a
+2027 submission depends on a renewal. If the renewal is not confirmed, the full article processing
+charge of USD 1,920 is budgeted instead.
 
 ## 9. Risks
 
@@ -127,9 +132,9 @@ review cycle. P1.5 fixes the dates; the windows below are a proposal.
 
 1. Is a companion domain paper wanted later, for the forestry audience and for a comparison with
    existing protocols? It would strengthen this paper's impact section rather than compete with it.
-2. Who are the authors, and who is acknowledged? The lab's co-authorship guidelines govern this, and
-   the agent could not read the guidelines document in the workspace. P1.3 needs the maintainer to
-   supply the applicable version.
+2. Who is acknowledged? The author list is settled: the maintainer is the sole author, stated on
+   2026-12-14 and recorded in `notes/authorship.md`. The acknowledgements, the funders, and the
+   check on the two other accounts that appear in the WS4 repository are still open.
 3. Which funders and grants are acknowledged?
 4. How is the article processing charge funded?
 5. Which release does the paper describe: `v0.2.0`, or a later release made during P2?

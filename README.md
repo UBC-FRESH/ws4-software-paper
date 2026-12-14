@@ -58,4 +58,8 @@ python scripts/dashboard.py
 
 ## License
 
-Choose and add a license before the first public release. The decision is task P1.4 in `ROADMAP.md`.
+- `LICENSE`: MIT, for the notes, the scripts, and the tests in this repository.
+- `LICENSE-paper.md`: CC BY 4.0, for the manuscript under `paper/`.
+
+The choice is recorded in `notes/adr/0005-licenses.md`, and it is `proposed` until the maintainer
+confirms it. The software itself is not in this repository; `UBC-FRESH/ws4` is Apache-2.0.
