@@ -28,9 +28,8 @@ Forest planning decisions are spatial, but most forest estate models solve an as
 allocate the result across a map afterwards. WS4 is a command-line forest estate model that makes
 spatial structure part of the model: fragments are the decision units, blocks aggregate them at
 runtime, and adjacency, patch structure, and road access are enforced inside simulation and
-optimization. The model compiles a versioned, columnar dataset from a recipe and a fragment
-inventory, simulates it deterministically, and searches for schedules under spatial constraints. We
-describe the design, demonstrate it on a small landscape, and report how it is used.
+optimization. It compiles a versioned, columnar dataset, simulates it deterministically, and searches
+for schedules under spatial constraints. We describe the design, demonstrate it, and report its use.
 \end{abstract}
 
 \begin{keyword}
@@ -101,14 +100,25 @@ fragment inventory; validates it against its manifest; simulates a schedule over
 one; and reads accounts from the resulting run directory. Each step is a command, each artifact is a
 file, and each run is reproducible from its inputs.
 
-Related work divides into two groups. The first is the aspatial lineage that WS4 departs from: WS3
-\citep{ws3} is an aspatial estate model with an exact optimizer and a post-hoc raster allocator, and
-it remains the reference for the aspatial formulation and for the domain vocabulary that WS4 keeps,
-namely development strata, tracks, treatments, curves, products, and targets. The second is the
-wider field of forest harvesting operational planning tools, which a recent systematic review
-surveys \citep{jaffray2026}. \todo{Add one sentence on the established commercial estate-modelling
-systems that a reader in the field will expect, verified against \citet{jaffray2026} and vendor
-documentation before submission.}
+Related work divides into two groups. The first is the aspatial lineage that WS4 departs from. WS3
+is an open-source framework for long-horizon wood supply modelling that combines simulation with
+solver-backed optimization \citep{ws3}. Its spatial representation is a post-hoc raster allocation
+step that respects operability and transitions but does not enforce spatial adjacency, road-building,
+or block-shape constraints; the paper states that those dynamics fall outside its scope and are the
+motivation for ongoing spatial extensions, names the WS4 prototype among them, and advises users who
+need spatial optimisation to treat WS3 as a scheduling and accounting engine that feeds specialised
+spatial tools \citep{ws3}. WS4 is such a tool, and it keeps the domain vocabulary that analysts
+already use: development strata, tracks, treatments, curves, products, and targets.
+
+The second group is the wider field of operational planning tools for forest harvesting. A
+systematic review of the 2005 to 2024 literature identified 23 peer-reviewed studies, most of them
+mixed-integer programming or geographic information system models, and found that they are often
+hard-coded to specific sites, lack reproducibility, and are rarely open source; none of the included
+studies reported independent validation \citep{jaffray2026}. The review concludes that modular,
+transparent, user-centric tools would strengthen the connection between research and practice, and
+that adaptable frameworks should embed site-specificity as a structural element rather than a
+limitation \citep{jaffray2026}. WS4 is designed against that finding: it is modular and open source,
+and a site is a compiled dataset rather than a hard-coded assumption.
 
 \section{Software description}
 
@@ -173,8 +183,24 @@ Optional extras add geospatial input, LiDAR products, carbon accounting, a heavi
 stack, and a web surface. The core installs and runs without them, which keeps the reviewable surface
 small.
 
-\todo{Add the architecture figure. The figure must match the v0.2.0 module layout, and the six-figure
-limit leaves room for it.}
+\begin{figure}[!h]
+\centering
+\includegraphics[width=\linewidth]{fig_architecture.pdf}
+\caption{Data flow from inputs to accounts. The compiled dataset is the boundary between ingestion
+and execution: the simulator and the optimizer read only that dataset, and blocks are aggregated
+from fragments at runtime.}
+\label{fig:architecture}
+\end{figure}
+
+A complete loop, from a clean environment, is five commands:
+
+\begin{verbatim}
+pip install ws4==0.2.0
+ws4 build    --xml recipe.xml --fragments fragments.csv --out build/compiled
+ws4 validate --dataset build/compiled
+ws4 simulate --dataset build/compiled --schedule schedule.csv --years 3 --out out/sim
+ws4 report   --run out/sim
+\end{verbatim}
 
 \section{Illustrative examples}
 
@@ -231,6 +257,14 @@ $-1$ & \texttt{feature.Volume} & 700.0 \\
 \texttt{feature.Volume} at offset 0 is 340.0.}
 \end{table}
 
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.85\linewidth]{fig_example.pdf}
+\caption{Feature account by offset for the synthetic landscape, with and without the clearcut on
+block 1 at offset 0. The plotted values are the ones recorded in the verification run.}
+\label{fig:example}
+\end{figure}
+
 The example is small, and it is chosen because its expected values are published with the release.
 It demonstrates the parts of the design that matter for the claim: a dataset compiles from a recipe
 and fragments, the simulator aggregates fragments to blocks at runtime, a treatment moves a fragment
@@ -269,8 +303,12 @@ public instance is a complete, inspectable model of a real forest estate, with i
 recipe, and its provenance. That makes the model reproducible by a reader who has never met the
 authors, which is the step that turns a lab tool into a research instrument.
 
-\todo{When one of the group's WS4 research manuscripts is published, cite it here with its DOI. Until
-then this section makes no claim about published research results.}
+One published paper already points readers here. The WS3 paper identifies WS4 as the spatial
+extension motivated by the limits of post-hoc allocation, and advises users who need spatial
+optimisation to treat WS3 as an engine that feeds specialised spatial tools \citep{ws3}. No
+published study that uses WS4 was found: bibliographic searches on 2026-12-14 returned none, and the
+group's own WS4 manuscripts are not public yet. This section therefore makes no claim about
+published research results.
 
 \section{Conclusions}
 
@@ -302,11 +340,14 @@ cited as one.
 \begin{thebibliography}{00}
 
 \bibitem{ws3}
-G. Paradis and the UBC FRESH Lab, WS3: Wood Supply Simulation System, \url{https://github.com/UBC-FRESH/ws3}.
+G. Paradis, WS3: An open-source Python framework for integrated simulation and optimization of
+forest landscape and wood supply systems, Ecological Informatics (2026).
+\url{https://doi.org/10.1016/j.ecoinf.2026.103688}.
 
 \bibitem{jaffray2026}
-R. Jaffray et al., Forest harvesting operational planning tools: a systematic review, International
-Journal of Forest Engineering, 2026, \url{https://doi.org/10.1080/14942119.2026.2662184}.
+R. Jaffray, K. Coupland, G. Paradis, Forest harvesting operational planning tools: a systematic
+review of optimization, simulation, and spatial decision support systems, International Journal of
+Forest Engineering (2026). \url{https://doi.org/10.1080/14942119.2026.2662184}.
 
 \end{thebibliography}
 

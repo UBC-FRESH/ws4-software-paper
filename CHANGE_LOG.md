@@ -32,6 +32,14 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - P2.1 Recorded the venue readiness of WS4 in `notes/reference/ws4-venue-readiness.md`. Every hard requirement is met except the support email, and the licence file name `LICENSE` is accepted in published forks.
 - P2.2 Recorded the impact evidence in `notes/reference/impact-evidence.md`: seven public dependent repositories, five of them model instances, against 25 downloads in a month, one star, and no forks.
 - P2.3 The support email is set. The change was made in `UBC-FRESH/ws4` under that repository's own workflow: issue #1457, branch `issue-1457-support-email`, pull request #1459 squash-merged as `80bb035`, with that repository's CI green on all five jobs. `notes/reference/ws4-venue-readiness.md` records the evidence and the one consequence: the `v0.2.0` tag still carries the placeholder, and the fix ships in the next release.
+- Phase 3 launched on `feature/p3-manuscript`: child issues #26 to #32 were created and linked as sub-issues of #4.
+- P3.1 The related work is now verified. The systematic review's findings, 23 studies from 2005 to 2024 that are hard-coded to sites, rarely open source, and without independent validation, replace the sentence about commercial systems, which was removed for want of a record.
+- P3.2 The architecture figure and a five-command listing are in the paper. The figure is produced by `paper/make_figures.py`.
+- P3.3 The example figure is in the paper, and a fresh run reproduced all nine recorded account rows with no mismatches.
+- P3.4 The impact section now cites the WS3 paper, which names the WS4 prototype, and records that no published study uses WS4, with the searches that established it.
+- P3.5 The abstract is 86 words and the main text about 2,100 words, against limits of about 100 and 4,000.
+- P3.6 The reference list cites the published WS3 paper and the published review, with DOIs confirmed through Crossref.
+- P3.7 The manuscript compiles with the publisher's document class, generated from the CTAN package, in nine pages.
 - P2.3 All five Phase 2 tasks are complete.
 - Phase 2 is recorded as complete in this commit. The merge of pull request #25 and the close of issue #3 follow immediately. The close-out report is `notes/reports/p2-closeout.md`.
 - P2.3 Opened `UBC-FRESH/ws4#1457` for the support email, which the maintainer supplied as `gregory.paradis@ubc.ca`. The change belongs to that repository's own workflow.

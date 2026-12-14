@@ -78,6 +78,20 @@ another, which changes the feature account and adds a product account in the sam
 | Search and optimisation performance | **Not claimed.** No search was run, so the paper makes no performance claim about the optimiser |
 | The optional web surface | **Mentioned as optional only.** The paper reviews the command-line interface and the library |
 
+## Reproduction check, P3.3
+
+On 2026-12-14 the example was built and simulated again, from the same inputs, into a new output
+directory, and every account row was compared with `paper/example_accounts.csv`.
+
+| Measure | Value |
+| --- | --- |
+| Recorded rows | 9 |
+| Rows from the fresh run | 9 |
+| Mismatches | 0 |
+
+The check passed. The committed CSV is therefore the same data the example produces, which is what
+the figure plots.
+
 ## What would strengthen this record
 
 - A run on a named public instance, with its wall-clock time and its account outputs, which would

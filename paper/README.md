@@ -12,19 +12,27 @@ This is the working draft of the paper. It is written against the release named 
 
 - The five mandatory sections are drafted: Motivation and significance, Software description,
   Illustrative examples, Impact, and Conclusions.
-- The abstract, the keywords, and the code metadata table are drafted. The table names `v0.2.0`, the
-  permanent link, Apache-2.0, git, the languages and dependencies, the documentation link, and the
-  support email.
+- The abstract is 86 words against the template's "about 100 words". The main text is about 2,100
+  words against the 4,000-word limit, measured with figures, tables, the command listing, and the
+  references excluded.
+- Two figures, against the limit of six: the architecture overview and the account values of the
+  example. Both are produced by `paper/make_figures.py` from `paper/example_accounts.csv`, which
+  holds the values recorded by the verification run.
+- The mandatory code metadata table is complete, including the support email.
 - The declaration of generative AI use is drafted, as the publisher requires.
-- The body is about 1,900 words against the 4,000-word limit. That leaves room for the expansion
-  listed below, and nothing is padded to fill it.
+- One item remains marked in the source: the funders in the acknowledgements.
 
 ## Compilation
 
-The draft uses the publisher's document class, `elsarticle`, which is not installed in this
-environment. The body was checked by compiling a copy with the `article` class instead, which
-succeeded and produced an eight-page PDF with five overfull or underfull boxes, all in the metadata
-table and the tables of account values. The publisher's template is applied at submission, in P5.1.
+The manuscript compiles with the publisher's document class. `elsarticle.cls` is not installed in
+this environment, so it was generated from the CTAN package with `latex elsarticle.ins` and used
+through `TEXINPUTS`. Two passes produced a nine-page PDF: page 1 is the front matter, page 2 is the
+metadata table, pages 3 to 8 carry the main text with the figures and tables, and page 9 carries the
+declaration and the references. The template excludes metadata, tables, figures, and references from
+its six-page limit, so the main text is inside the limit.
+
+The publisher's own template is applied again at submission, in P5.1, because the submission
+template may differ from the class used here.
 
 ## Claim to evidence
 
@@ -35,12 +43,14 @@ table and the tables of account values. The publisher's template is applied at s
 | The simulator writes a pre-simulation snapshot and one row per offset | `notes/reference/verification-run.md` |
 | The synthetic landscape returns 700.0, 700.0, and 712.5 with no schedule | `notes/reference/verification-run.md` |
 | A clearcut on block 1 at offset 0 returns 340.0 for the feature account and adds a product account | `notes/reference/verification-run.md` |
+| A fresh run reproduces the recorded values | The reproduction check in the same record |
+| WS3's spatial representation is a post-hoc allocation that does not enforce adjacency, road-building, or block-shape constraints, and the WS3 paper names the WS4 prototype | The WS3 paper, DOI `10.1016/j.ecoinf.2026.103688`, read in its preprint and recorded in `notes/reference/impact-evidence.md` |
+| The 2005 to 2024 review found 23 studies, mostly mixed-integer programming or GIS models, hard-coded to sites, rarely open source, with no independent validation | The review, DOI `10.1080/14942119.2026.2662184`, read in its preprint |
 | Seven public repositories depend on WS4, five of them model instances for named estates | `notes/reference/impact-evidence.md` |
 | 25 downloads in the last month, one star, no forks, four issues from other accounts | `notes/reference/impact-evidence.md` |
+| No published study uses WS4 | The search record in `notes/reference/impact-evidence.md` |
 | The release describes no optimality and no allowable-annual-cut guarantee | `notes/reference/claim-basis.md` |
 | The feature set the paper describes | `notes/reference/claim-basis.md` |
-| WS3 is the aspatial predecessor with a post-hoc allocator | The WS4 scope note in `UBC-FRESH/ws4`, read 2026-12-12 |
-| The systematic review of forest harvesting operational planning tools | Cited with its DOI |
 
 ## What the draft does not claim
 
@@ -51,13 +61,12 @@ table and the tables of account values. The publisher's template is applied at s
 
 ## Open items in the draft
 
-Each one is marked `\todo{}` in the source.
+One item is marked `\todo{}` in the source: the funders and the grants in the acknowledgements. No
+funding statement exists in the software repository, so there is nothing to carry forward.
 
-1. One sentence on the established commercial estate-modelling systems, verified against the
-   systematic review and vendor documentation.
-2. The architecture figure, matched to the `v0.2.0` module layout.
-3. The funders and the grants in the acknowledgements.
-4. A citation to a published WS4 research manuscript, once one exists.
+The sentence about established commercial estate-modelling systems was removed rather than written
+from memory. The systematic review does not name them, and the vendor documentation was not read, so
+a claim about them would have had no record behind it.
 
 ## What the author has to confirm
 

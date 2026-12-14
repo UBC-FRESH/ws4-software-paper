@@ -172,34 +172,34 @@ Status: active
 
 Goal: write the Original Software Publication in the journal's template, with every claim traced to a record.
 
-- [ ] P3.1 Draft the motivation and significance section (#26)
-  - [ ] Write the scientific background and the exact problems the software solves
-  - [ ] Describe the experimental setting, meaning how a user works with WS4
-  - [ ] Introduce the related work, citing the domain literature
-- [ ] P3.2 Draft the software description section (#27)
-  - [ ] Describe the architecture, with a pictorial overview
-  - [ ] Present the major functionalities
-  - [ ] Add the sample code snippets that help a reader
-- [ ] P3.3 Build the illustrative example (#28)
-  - [ ] Write up the example that P2.4 ran, with its recorded output
-  - [ ] Produce the figures the example needs
-  - [ ] Check that a reader can reproduce it from the repository
-- [ ] P3.4 Draft the impact section (#29)
-  - [ ] List the new research questions the software enables
-  - [ ] Show how it improves existing questions, citing publications that use it
-  - [ ] Record how widespread the use is, inside and outside the intended user group
-- [ ] P3.5 Draft the conclusions, the abstract, and the keywords (#30)
-  - [ ] Write the mandatory conclusions section
-  - [ ] Write the abstract of about 100 words, and the keywords
-  - [ ] Check the word count against the 4,000-word limit
-- [ ] P3.6 Complete the code metadata table and the reference list (#31)
-  - [ ] Fill the mandatory metadata table, including the support email and the documentation link
-  - [ ] Build the reference list and check the citation style
-  - [ ] Check that every reference is cited and every citation resolves
-- [ ] P3.7 Assemble the paper in the template (#32)
-  - [ ] Keep to six figures and six pages of main text
-  - [ ] Assemble the manuscript in the journal's template
-  - [ ] Check that the five sections and the metadata table are present
+- [x] P3.1 Draft the motivation and significance section (#26)
+  - [x] Write the scientific background and the exact problems the software solves
+  - [x] Describe the experimental setting, meaning how a user works with WS4
+  - [x] Introduce the related work, citing the domain literature
+- [x] P3.2 Draft the software description section (#27)
+  - [x] Describe the architecture, with a pictorial overview
+  - [x] Present the major functionalities
+  - [x] Add the sample code snippets that help a reader
+- [x] P3.3 Build the illustrative example (#28)
+  - [x] Write up the example that P2.4 ran, with its recorded output
+  - [x] Produce the figures the example needs
+  - [x] Check that a reader can reproduce it from the repository
+- [x] P3.4 Draft the impact section (#29)
+  - [x] List the new research questions the software enables
+  - [x] Show how it improves existing questions, citing publications that use it
+  - [x] Record how widespread the use is, inside and outside the intended user group
+- [x] P3.5 Draft the conclusions, the abstract, and the keywords (#30)
+  - [x] Write the mandatory conclusions section
+  - [x] Write the abstract of about 100 words, and the keywords
+  - [x] Check the word count against the 4,000-word limit
+- [x] P3.6 Complete the code metadata table and the reference list (#31)
+  - [x] Fill the mandatory metadata table, including the support email and the documentation link
+  - [x] Build the reference list and check the citation style
+  - [x] Check that every reference is cited and every citation resolves
+- [x] P3.7 Assemble the paper in the template (#32)
+  - [x] Keep to six figures and six pages of main text
+  - [x] Assemble the manuscript in the journal's template
+  - [x] Check that the five sections and the metadata table are present
 
 Acceptance criteria:
 
