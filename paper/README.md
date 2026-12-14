@@ -12,7 +12,9 @@ This is the working draft of the paper. It is written against the release named 
 
 - The five mandatory sections are drafted: Motivation and significance, Software description,
   Illustrative examples, Impact, and Conclusions.
-- The abstract is 86 words against the template's "about 100 words". The main text is about 2,100
+- The CRediT contribution statement, the competing-interest declaration, and the data availability
+  statement were added in the Phase 4 revision.
+- The abstract is 87 words against the template's "about 100 words". The main text is about 2,240
   words against the 4,000-word limit, measured with figures, tables, the command listing, and the
   references excluded.
 - Two figures, against the limit of six: the architecture overview and the account values of the
@@ -26,13 +28,14 @@ This is the working draft of the paper. It is written against the release named 
 
 The manuscript compiles with the publisher's document class. `elsarticle.cls` is not installed in
 this environment, so it was generated from the CTAN package with `latex elsarticle.ins` and used
-through `TEXINPUTS`. Two passes produced a nine-page PDF: page 1 is the front matter, page 2 is the
-metadata table, pages 3 to 8 carry the main text with the figures and tables, and page 9 carries the
-declaration and the references. The template excludes metadata, tables, figures, and references from
-its six-page limit, so the main text is inside the limit.
+through `TEXINPUTS`. Two passes produced a ten-page PDF after the Phase 4 revision: page 1 is the
+front matter, page 2 is the metadata table, pages 3 to 9 carry the five sections and the
+declarations, and page 10 carries the references. The template excludes metadata, tables, figures,
+and references from its six-page limit, and it asks that the word limit take priority over the page
+count.
 
-The publisher's own template is applied again at submission, in P5.1, because the submission
-template may differ from the class used here.
+The publisher's own template is applied at submission, in P5.1, because the submission template may
+differ from the class used here.
 
 ## Claim to evidence
 
@@ -51,6 +54,11 @@ template may differ from the class used here.
 | No published study uses WS4 | The search record in `notes/reference/impact-evidence.md` |
 | The release describes no optimality and no allowable-annual-cut guarantee | `notes/reference/claim-basis.md` |
 | The feature set the paper describes | `notes/reference/claim-basis.md` |
+| The spatial subsystem carries adjacency, topology, patch metrics, and core-area handling | The WS4 scope note and release notes, as documentation rather than as a run |
+| The road and route subsystem models access, haul cost, destination eligibility, and exclusive routing | The same two records |
+| The optimisation engine is weighted goal programming over a layered search stack, and stochastic search records its seed | The same two records. No search was run for the paper, and the draft says so |
+| The example inputs are in the repository at the tag, and not in the published package | `notes/review/fresh-eyes.md`, and `UBC-FRESH/ws4#1472` |
+| No commercial use and no spin-off company are known | The author's statement |
 
 ## What the draft does not claim
 
@@ -71,5 +79,13 @@ a claim about them would have had no record behind it.
 ## What the author has to confirm
 
 - The corresponding-author email in the front matter.
-- The CRediT roles, which the draft does not yet carry.
+- The CRediT roles in the contribution statement.
+- The declaration that there are no competing interests.
+- The statement that no commercial use and no spin-off company are known.
 - The wording of the generative AI declaration, which names the tool and the reason for its use.
+
+## Review state
+
+The Phase 4 review records are `notes/review/template-check.md`,
+`notes/review/internal-review.md`, `notes/review/fresh-eyes.md`, and `notes/review/review-log.md`.
+The human fresh-eyes test and the author's own review are outstanding.

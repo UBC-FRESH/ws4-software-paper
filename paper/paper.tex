@@ -29,7 +29,7 @@ allocate the result across a map afterwards. WS4 is a command-line forest estate
 spatial structure part of the model: fragments are the decision units, blocks aggregate them at
 runtime, and adjacency, patch structure, and road access are enforced inside simulation and
 optimization. It compiles a versioned, columnar dataset, simulates it deterministically, and searches
-for schedules under spatial constraints. We describe the design, demonstrate it, and report its use.
+for schedules under spatial constraints. The paper describes the design, demonstrates it, and reports its use.
 \end{abstract}
 
 \begin{keyword}
@@ -165,12 +165,12 @@ account row per offset.
 
 The spatial subsystem carries block adjacency and topology, patch metrics and patch objectives, and
 core-area handling. The road and route subsystem models a network with access, haul cost,
-destination eligibility, and exclusive routing, so that a schedule is evaluated with the cost of
-reaching it.
+destination eligibility, and exclusive routing.
 
 The optimization engine is weighted goal programming over a layered, pluggable search stack, with a
 mixed-integer bound lane, warm starts, constraint repair, and a portfolio layer. Stochastic search
-records its seed, so a search can be repeated.
+records its seed. No search was run for this paper, so the paper makes no claim about search
+behaviour or search performance.
 
 \subsection{Reproducibility and extension}
 
@@ -210,6 +210,12 @@ recipe defines a natural track and a managed track, one clearcut treatment that 
 from the natural track to the managed track, one feature on the natural track, and one product. The
 release documents the expected account values for this landscape, which makes the example a check as
 well as a demonstration.
+
+The inputs are \texttt{examples/synthetic/recipe.xml} and \texttt{examples/synthetic/fragments.csv} in
+the repository at the \texttt{v0.2.0} tag. They are not in the published package, so a reader fetches
+them from the repository. A schedule is a CSV file with the header \texttt{block\_id,treatment,offset};
+the first case below uses a file with that header and no rows, and the second adds the row
+\texttt{1,CC,0}.
 
 The example was run from a clean environment against the published release, in five commands:
 install the package, build the dataset, validate it, simulate a schedule over it, and report on the
@@ -292,11 +298,13 @@ Bear Rainforest North and South, the Revelstoke TSA, the North Island TSA, and t
 of interest. A public woodlot planning portal is built on it, and a carbon lookup client is used by
 its carbon accounts.
 
-Use outside that group is small, and the paper states it plainly. The package recorded 25 downloads
-in the month before submission, one in the week before, and none in the day before. The repository
+Use outside that group is small. On 2026-12-14 the package had recorded 25 downloads in the
+preceding month, one in the preceding week, and none in the preceding day. The repository
 has one star and no forks. Four of the 933 issues in its tracker were opened by accounts other than
 the maintainer's. On that evidence the software is a tool in active use by its own group and
 released for others, not a package with an external user community.
+
+No commercial use and no spin-off company are known to the author.
 
 The near-term significance follows from the instances rather than from the download counts. Each
 public instance is a complete, inspectable model of a real forest estate, with its inventory, its
@@ -321,6 +329,22 @@ and the illustrative example reproduces the values that the release documents fo
 landscape. The software is in active use inside its own group, through seven public dependent
 repositories and five public model instances, and its use outside that group is small. It is
 released under Apache-2.0 so that others can build on it.
+
+\section*{Author contributions}
+
+The author confirms the following roles, in CRediT terms: conceptualization, methodology, software,
+project administration, supervision, validation, writing of the original draft, and writing of the
+review and editing.
+
+\section*{Declaration of competing interest}
+
+The author declares no competing interests.
+
+\section*{Data availability}
+
+No new data were generated for this paper. The example inputs are in the software repository at the
+\texttt{v0.2.0} tag, under \texttt{examples/synthetic/}, and the account values recorded for the
+example are in the repository that holds this manuscript.
 
 \section*{Acknowledgements}
 

@@ -41,6 +41,11 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - P3.6 The reference list cites the published WS3 paper and the published review, with DOIs confirmed through Crossref.
 - P3.7 The manuscript compiles with the publisher's document class, generated from the CTAN package, in nine pages.
 - P2.3 All five Phase 2 tasks are complete.
+- Phase 4 launched on `feature/p4-internal-review`: child issues #34 to #37 were created and linked as sub-issues of #5.
+- P4.1 Recorded the template and guide check in `notes/review/template-check.md`. Six items were not satisfied: the CRediT statement, the competing-interest declaration, the data availability statement, the commercial-use sentence, the location of the example inputs, and the single-author voice.
+- P4.2 Wrote the fresh-eyes protocol and ran a documentation walkthrough in its place, recorded in `notes/review/fresh-eyes.md`. The walkthrough hit two failures, both in the paper's instructions. Two software documentation defects were filed as `UBC-FRESH/ws4#1471` and `UBC-FRESH/ws4#1472`. The human test is outstanding.
+- P4.3 Assembled the review package in `notes/review/review-package.md` and recorded the internal review in `notes/review/internal-review.md`, with seven findings. The author's own review is outstanding.
+- P4.4 Applied every accepted finding, re-ran the claim check, and recorded the decisions in `notes/review/review-log.md`. The manuscript now compiles in ten pages with 87 abstract words, about 2,240 main-text words, and two figures.
 - All seven Phase 3 tasks are complete, and the close-out report is `notes/reports/p3-closeout.md`.
 - Phase 3 is recorded as complete in this commit. The merge of pull request #33 and the close of issue #4 follow immediately.
 - Phase 2 is recorded as complete in this commit. The merge of pull request #25 and the close of issue #3 follow immediately. The close-out report is `notes/reports/p2-closeout.md`.
