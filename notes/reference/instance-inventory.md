@@ -107,11 +107,67 @@ The search removes every green-up violation and cuts the violating area by 26 pe
 remove the largest opening, because the run prices the rule rather than repairing it; the violations
 are listed in the constraint report, and the repair strategy is available and disabled by default.
 
+## The exact lane against the heuristic
+
+The exact lane, `ws4 solve-mip`, needs the `opt` extra. It solves the option-selection model and
+states its own boundary: it prices additive targets and optional stand-centred opening rows, and it
+does not model green-up, core area, patch distribution, routes, or spread connectivity.
+
+A fair comparison needs both methods on the same dataset, so `paper/subset_dataset.py` built a
+1,012-block subset of TSA27, which `ws4 validate` accepts and which reproduces the subproblem the
+lane's own `--limit-blocks 1000` selects.
+
+| Run | Objective | Blocks | Status |
+| --- | --- | --- | --- |
+| Exact lane | 21,374,583, replayed at 21,374,581 | 12 | proven optimal for the option model, 1,108 variables |
+| Simulated annealing, 20,000 iterations, same dataset and targets | 21,374,450 | 12 | heuristic |
+
+The heuristic is 0.0006 percent below the option model's optimum. The difference is the model, not
+the search: the heuristic prices the simulator's account deltas, which the option model
+approximates. On the full instance the option model does not finish within fifteen minutes here.
+
+## A seeded run that does not add up
+
+Two runs with `--seed-greedy` were made and are not reported. In the band-target run the schedule
+holds 87 blocks covering 416 hectares, and the product accounts report exactly 2,362,500 m$^3$ in
+every one of the ten decades, which is the band maximum to the cubic metre and about 56,000 m$^3$
+per hectare. That is not physically possible, so the seeded schedule and the account evaluation
+disagree for band targets. The anomaly is reported as an issue in the software repository rather
+than used in the paper.
+
 ## What is not yet shown
 
 - A bound on solution quality. The runs report penalties and violations, not an optimality gap.
 - Patch-size, spread-connectivity, and route targets in a run. They are configured the same way as
-  the opening and green-up rules, and this paper does not exercise them.## What is not yet shown
+  the opening and green-up rules, and this paper does not exercise them.## The exact lane against the heuristic
+
+The exact lane, `ws4 solve-mip`, needs the `opt` extra. It solves the option-selection model and
+states its own boundary: it prices additive targets and optional stand-centred opening rows, and it
+does not model green-up, core area, patch distribution, routes, or spread connectivity.
+
+A fair comparison needs both methods on the same dataset, so `paper/subset_dataset.py` built a
+1,012-block subset of TSA27, which `ws4 validate` accepts and which reproduces the subproblem the
+lane's own `--limit-blocks 1000` selects.
+
+| Run | Objective | Blocks | Status |
+| --- | --- | --- | --- |
+| Exact lane | 21,374,583, replayed at 21,374,581 | 12 | proven optimal for the option model, 1,108 variables |
+| Simulated annealing, 20,000 iterations, same dataset and targets | 21,374,450 | 12 | heuristic |
+
+The heuristic is 0.0006 percent below the option model's optimum. The difference is the model, not
+the search: the heuristic prices the simulator's account deltas, which the option model
+approximates. On the full instance the option model does not finish within fifteen minutes here.
+
+## A seeded run that does not add up
+
+Two runs with `--seed-greedy` were made and are not reported. In the band-target run the schedule
+holds 87 blocks covering 416 hectares, and the product accounts report exactly 2,362,500 m$^3$ in
+every one of the ten decades, which is the band maximum to the cubic metre and about 56,000 m$^3$
+per hectare. That is not physically possible, so the seeded schedule and the account evaluation
+disagree for band targets. The anomaly is reported as an issue in the software repository rather
+than used in the paper.
+
+## What is not yet shown
 
 - The topology-aware operators. They need a block topology file, which these instances do not ship,
   so the search runs exercised the schedule operators and the target evaluator, not the adjacency

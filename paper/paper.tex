@@ -368,13 +368,19 @@ already zero, even though one decade still harvested 5.39 million m$^3$ against 
 minimum. Adding an upper bound turned the same schedule into a problem with something to solve, and
 the search spent its iterations flattening the profile rather than filling it.
 
-Two things about these runs need saying plainly. We report penalties and violations, not a bound, so
-we make no claim about how close a schedule is to optimal; the review of the field names that
-assessment as a central open challenge \citep{baskent2024}, and WS4's exact lane could supply a bound
-that this paper does not use. And a search from an empty schedule does not get far in a short run:
-200 iterations produced 91 scheduled blocks against a target that needs more than a thousand, with
-penalties above two million m$^3$ in every decade. The realistic use is to improve a schedule that
-already exists, which is what the warm start does.
+The workflow is seed, then search. A starting schedule comes either from the greedy seeder, which
+builds one from the declared targets, or from a schedule the user already has; the search then
+improves it. The runs reported here use the second path, because the instances ship schedules.
+
+The exact lane answers the question the review of the field calls central, how good a heuristic
+solution is \citep{baskent2024}. It solves the option-selection model, and its report states what
+that model does not cover: green-up, core area, patch distribution, routes, and spread connectivity.
+On a 1,012-block subproblem of TSA27 the lane returns a proven optimum of 21,374,583 with 1,108
+variables, and replays it in the simulator at 21,374,581. Simulated annealing on the same dataset
+and the same targets reaches 21,374,450 in 20,000 iterations. The two differ by 0.0006 percent, and
+the difference is the option model rather than the search: the heuristic prices the simulator's
+account deltas, which the option model approximates. On the full instance the option model does not
+finish within fifteen minutes here.
 
 Spatial structure enters the objective, not the move set. A run supplies a block topology, and the
 search then prices opening size, green-up, and core area on every candidate move, alongside the

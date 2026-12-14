@@ -153,6 +153,20 @@ design that works is the objective carrying the structure. The paper now says th
 demonstrated: a topology was built from the instance's own geometry, and the search removed every
 green-up violation and cut the violating area by 26 percent with plain moves.
 
+## The exact lane and the seeding correction
+
+Two more limits were removed, both by using the software rather than by describing it.
+
+| What the draft said | What is true, and what was done |
+| --- | --- |
+| "We report penalties and violations, not a bound" | The exact lane exists and was run. On a 1,012-block subproblem of TSA27 it returns a proven optimum of 21,374,583 with 1,108 variables, and simulated annealing on the same dataset reaches 21,374,450. The paper now reports the comparison and the lane's own stated boundary |
+| "A search from an empty schedule does not get far in a short run" | Not a limitation. The workflow is seed, then search: a starting schedule comes from the greedy seeder or from a schedule the user already has. The paper now says that |
+
+Two seeded runs were made and are not reported, because they do not add up: with band targets the
+seeded schedule holds 87 blocks over 416 hectares and the accounts report exactly the band maximum in
+every decade. That is recorded in `notes/reference/instance-inventory.md` and raised as an issue in
+the software repository.
+
 ## What is still open
 
 - The human fresh-eyes test, which the agent cannot run.

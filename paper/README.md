@@ -59,6 +59,9 @@ search produced.
 | TSA02's harvest by species group, 62.0 million m$^3$ over the century | `paper/species_mix.csv` |
 | TSA27's search: 20,000 iterations, 10.3 s, penalty 3.27 down to 1.52 million m$^3$, worst decade 5.39 down to 3.89, blocks 1,449 up to 2,074 | `paper/search_results.csv` and `notes/reference/instance-inventory.md` |
 | The from-scratch search reaches 91 blocks in 200 iterations | `notes/reference/instance-inventory.md` |
+| The exact lane returns a proven optimum of 21,374,583 on a 1,012-block subproblem, and simulated annealing reaches 21,374,450 on the same dataset | The exact-lane record in `notes/reference/instance-inventory.md`, and `paper/subset_dataset.py` |
+| The exact lane does not finish on the full instance within fifteen minutes | The same record |
+| The workflow is seed, then search | The optimiser documentation; the runs reported here warm-start from the instance schedules |
 | The spatial rules are priced in the objective over a block topology | `notes/reference/instance-inventory.md`, `paper/build_topology.py`, and the optimiser documentation |
 | The TSA27 topology has 8,144 blocks and 5,355 touching edges | The build script and the instance geometry |
 | The spatial run cuts violations from 109 to 54, removes every green-up violation, and reduces violating area by 26 percent | The spatial run record in `notes/reference/instance-inventory.md` |
