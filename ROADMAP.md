@@ -12,7 +12,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 | --- | --- | --- | --- |
 | P0 Bootstrap | #1 | `feature/p0-bootstrap` | complete |
 | P1 Scope and design | #2 | `feature/p1-scope-design` | complete |
-| P2 Evidence and readiness | #3 | `feature/p2-evidence-readiness` | planned |
+| P2 Evidence and readiness | #3 | `feature/p2-evidence-readiness` | active |
 | P3 Manuscript | #4 | `feature/p3-manuscript` | planned |
 | P4 Internal review | #5 | `feature/p4-internal-review` | planned |
 | P5 Submission and review | #6 | `feature/p5-submission` | planned |
@@ -132,27 +132,27 @@ Acceptance criteria:
 
 Parent issue: #3
 Branch: `feature/p2-evidence-readiness`
-Status: planned
+Status: active
 
 Goal: assemble the evidence the impact section needs, and close every gap that would get the paper returned.
 
-- [ ] P2.1 Check WS4 against the SoftwareX hard requirements
+- [ ] P2.1 Check WS4 against the SoftwareX hard requirements (#20)
   - [ ] Confirm the repository is public, on GitHub, with a documented `README.md` and a licence file
   - [ ] Confirm the licence file name the journal's fork expects
   - [ ] Record every gap with the task that closes it
-- [ ] P2.2 Assemble the impact evidence set
+- [ ] P2.2 Assemble the impact evidence set (#21)
   - [ ] Inventory the public instances, portals, and manuscripts that use WS4
   - [ ] Give each item a citable form: a DOI, a URL, or a repository reference
   - [ ] Record how widespread the use is, inside and outside the intended user group
-- [ ] P2.3 Close the support and documentation gaps in WS4
+- [ ] P2.3 Close the support and documentation gaps in WS4 (#22)
   - [ ] Set a real support email in the package metadata, which the metadata table needs
   - [ ] Check the installation instructions, the example usage, and the documentation link
   - [ ] Open the issues in `UBC-FRESH/ws4` that close the remaining gaps
-- [ ] P2.4 Verify the functional and performance claims
+- [ ] P2.4 Verify the functional and performance claims (#23)
   - [ ] Install WS4 from a clean environment and run the documented example end to end
   - [ ] Record the output of that run, which becomes the illustrative example
   - [ ] Confirm each functional claim the paper will make, and re-measure or drop each performance number
-- [ ] P2.5 Freeze the claim basis for the release the paper describes
+- [ ] P2.5 Freeze the claim basis for the release the paper describes (#24)
   - [ ] Name the release and the commit that the paper describes
   - [ ] Record the permanent GitHub link the metadata table needs
   - [ ] Record the feature set and the limits that the paper states
