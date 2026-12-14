@@ -10,6 +10,12 @@ project grows.
 
 .. toctree::
    :maxdepth: 2
+   :caption: Plan
+
+   plan
+
+.. toctree::
+   :maxdepth: 2
    :caption: API
 
    api/index

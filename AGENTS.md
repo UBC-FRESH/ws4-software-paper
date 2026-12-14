@@ -1,8 +1,10 @@
 # AGENTS.md
 
-This file is the working contract for coding agents in WS4 Software Paper.
+This file is the working contract for coding agents in the WS4 Software Paper project.
 
-Plan, write, and submit the software paper that announces WS4, the spatially explicit forest estate model from the UBC FRESH Lab. This repository holds the paper plan, the evidence base, and the working manuscript; the software itself lives in the UBC-FRESH/ws4 repository.
+This project plans, writes, and submits the software paper that announces WS4, the spatially
+explicit forest estate model from the UBC FRESH Lab. The paper's plan, evidence base, and working
+manuscript live here; the software lives in the UBC-FRESH/ws4 repository.
 
 Keep this file short. Each rule below either checks itself or points to the page that explains it.
 The workflow rules come from the UBC-FRESH dev workflow, which this project was seeded from. Project-
@@ -29,7 +31,7 @@ Cite the pages you relied on in your report.
 - **Structured handoff.** Issues, the roadmap, notes, and the changelog carry the state.
 - **Preserve uncertainty.** Say what you did not verify, and why.
 - **Scope discipline.** Stay inside the active phase and task.
-- **Sanitized output.** Keep private data, credentials, raw transcripts, and personal paths out of
+- **Sanitized output.** Keep private data, credentials, raw transcripts, and machine-specific paths out of
   tracked files.
 
 ## The green dashboard rule
@@ -54,7 +56,7 @@ gate, the workflow validator, and the docs build with warnings as errors.
 - Every function you write or change gets unit tests in the same change set. Tests must be able to
   fail, and each one asserts a specific behavior.
 - Keep the layers: unit tests for each function, contract tests for public interfaces, integration
-  tests for the command-line tools, property tests for invariants, and the self-check.
+  tests that run the command-line tools, property tests for invariants, and the self-check.
 - The coverage gate is 95 percent branch coverage of `scripts/`. Aim near 100 percent, with tests that
   assert something.
 
@@ -69,7 +71,8 @@ must say what its validator checks and what it does not.
 
 - CI runs every gate on every pull request, and on every push to `main`.
 - No pull request merges while CI is red.
-- A merge happens only as part of an approved phase close-out. Queue the pull request, write the report in `notes/reports/`, and wait for the maintainer's approval.
+- A merge happens only as part of an approved phase close-out. Queue the pull request, write the report
+  in `notes/reports/`, and wait for the maintainer's approval.
 
 ## Planning workflow
 
@@ -83,9 +86,15 @@ must say what its validator checks and what it does not.
 You may, within the active phase: create and commit to its branch, push that branch, open and update
 its issues and pull requests, and run local checks.
 
-After the maintainer approves a phase close-out, carry out what the report recommends: squash-merge the pull request, delete its branch, close the parent issue, and launch the next phase. Name every settings change, tag, release, or external account in the report, with its exact command, and wait for approval of each one.
+After the maintainer approves a phase close-out, carry out what the report recommends: squash-merge the
+pull request, delete its branch, close the parent issue, and launch the next phase. Name every settings
+change, tag, release, or external account in the report, with its exact command, and wait for approval
+of each one.
 
-You must wait for an explicit approval before you: create a tag or a release; change repository visibility, settings, or branch protection; create an external account, repository, or server; touch private data or credentials; or delete anything beyond the branch that an approved report names.
+You must wait for an explicit approval before you: create a tag or a release; change repository
+visibility, settings, or branch protection; create an external account, repository, or server; touch
+private data or credentials; submit anything to a journal; or delete anything beyond the branch that an
+approved report names.
 
 ## GitHub hygiene
 
@@ -119,4 +128,29 @@ Record the result in the changelog entry for the milestone.
 
 ## Project-specific rules
 
-Add domain guardrails here, each with its reason. Keep shared workflow rules out of this section.
+- **A claim without a record is cut, not softened.** Every sentence in the manuscript that asserts
+  behaviour, performance, or adoption traces to a record in `notes/reference/`, with the command, the
+  date, and the output. Reason: the venue's impact section is the one reviewers weight most, so an
+  unverified adoption or performance claim is the most expensive kind of error.
+- **This paper announces software; it does not report the lab's other results.** The venue's impact
+  section asks for citable publications that use the software: cite them, and do not describe, quote,
+  or summarise their results, and do not import their figures or text. Reason: those manuscripts are
+  separate work, and this paper is an accompanying note to the software.
+- **The manuscript is drafted here and submitted from here.** The venue requires the software to be on
+  GitHub, because it forks the repository, and the paper's metadata table must point at the WS4
+  repository and the named code version. See `notes/adr/0002-manuscript-location.md`. Reason: the paper
+  and the software stay linked through the metadata table rather than through a second copy.
+- **Work inside `UBC-FRESH/ws4` follows that repository's contract.** Read its `AGENTS.md` first, and
+  open an issue there for anything this project needs changed in the software. Do not edit the software
+  repository from a task in this project unless the task says so and the maintainer has approved it.
+  Reason: the software has its own phases, gates, and release policy.
+- **Keep an accurate record of agent assistance.** Record the tools and versions, where they were
+  used, the nature of the assistance, and the human review of the output, as the work happens, in
+  `notes/`. Whether the publisher requires a declaration of generative AI use is confirmed in P1.1.
+  Reason: a declaration written from memory at the end is inaccurate, and the record is cheap to keep.
+- **Paraphrase third-party material and cite it.** Do not copy text from the venue's documentation, from
+  other software's documentation, or from other papers into tracked files. Reason: the repository must
+  be clean to publish, and the paper must be original work.
+- **Dates and venue rules expire.** `notes/reference/softwarex-requirements.md` and
+  `notes/reference/venue-comparison.md` were read on 2026-12-12. Re-read the source before relying on
+  them, and record the new date. Reason: venue policy changes, and a stale rule produces a wrong plan.
