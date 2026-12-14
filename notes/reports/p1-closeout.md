@@ -70,7 +70,8 @@ Every issue body was validated with `python scripts/check_workflow.py --files` b
 | The agent reported that it could not read the co-authorship guidelines | The `read` tool rejects PDF input for this model, and the agent did not try a text extraction | The PDF was extracted with `pdftotext` on 2026-12-14, the guidelines were read in full, and the stale statements in `notes/paper-plan.md` and in the Phase 0 close-out report were corrected |
 | The agent guessed two contributors' names from their account handles | The acknowledgements draft was written from handles | Corrected in the same change set: the names are placeholders, and the author supplies them |
 | Issue-body checkboxes were not ticked by an earlier script | The script stopped at the blank line after `Subtasks:` | The script was fixed, and every body from #8 to #17 was re-posted and read back |
-| The acknowledgements carry open inputs | No funding statement exists anywhere in `UBC-FRESH/ws4`, and the two contributors are known only by handle | Recorded in `notes/authorship.md` and carried to P3 and P5; they do not block P2 |
+| The acknowledgements carry open inputs | No funding statement exists anywhere in `UBC-FRESH/ws4` | Recorded in `notes/authorship.md` and carried to P3; it does not block P2 |
+| The other-contributor analysis was withdrawn | The maintainer decided on 2026-12-14 that the paper is his alone, with no other contributor listed or acknowledged | `notes/authorship.md` records the decision, and the earlier candidate analysis is removed |
 
 ## 6. Next phase
 
