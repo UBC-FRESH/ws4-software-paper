@@ -174,6 +174,17 @@ Sources: <https://www.elsevier.com/about/policies-and-standards/generative-ai-po
 Sources: <https://scholcomm.ubc.ca/open-access-publisher-discounts/>,
 <https://www.crkn-rcdr.ca/sites/default/files/2024-04/CRKN-Elsevier_2024-2026_Eligible%20Hybrid%20%26%20Gold%20Titles_2023-12-14.xlsx>
 
+## Submission window
+
+The venue imposes no window. There is no public-development-history gate and no submission deadline
+read from the guide, so a submission can be made as soon as the manuscript and the evidence are
+ready. The publisher states 7 days to a first decision, 43 days to a decision after review, and 98
+days to acceptance.
+
+One external constraint touches the date: the institutional discount agreement listed by UBC covers
+2024 to 2026. A submission in 2027 depends on a renewal. P1.5 sets the calendar dates, and records
+this dependency.
+
 ## Verified in P1.1, and still open
 
 Verified on 2026-12-14:
