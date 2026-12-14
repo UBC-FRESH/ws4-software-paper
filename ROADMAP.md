@@ -11,7 +11,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 | Phase | Parent issue | Branch | Status |
 | --- | --- | --- | --- |
 | P0 Bootstrap | #1 | `feature/p0-bootstrap` | complete |
-| P1 Scope and design | #2 | `feature/p1-scope-design` | active |
+| P1 Scope and design | #2 | `feature/p1-scope-design` | complete |
 | P2 Evidence and readiness | #3 | `feature/p2-evidence-readiness` | planned |
 | P3 Manuscript | #4 | `feature/p3-manuscript` | planned |
 | P4 Internal review | #5 | `feature/p4-internal-review` | planned |
@@ -94,7 +94,7 @@ Acceptance criteria:
 
 Parent issue: #2
 Branch: `feature/p1-scope-design`
-Status: active
+Status: complete
 
 Goal: confirm the details of the SoftwareX decision, and fix the scope, the authorship, the license, and the dates, so that the evidence and writing phases have a fixed target.
 
