@@ -16,8 +16,9 @@ potential users, not a research article.
 ## 2. The claim the paper defends
 
 WS4 makes spatial structure part of a forest estate model instead of a post-processing step:
-fragments are the decision units, blocks aggregate them at runtime, and adjacency, patch structure,
-and road access are enforced inside simulation and optimization rather than allocated afterwards.
+fragments retain forest state, blocks are management decision units, and configured adjacency,
+patch and network accounts can enter schedule evaluation rather than only post-processing.
+Finite penalties do not guarantee hard-constraint feasibility.
 
 Everything else supports that sentence: the motivation section explains what breaks when space is
 bolted on afterwards, the software description explains the trade-offs that make the sentence true,

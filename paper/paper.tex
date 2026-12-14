@@ -1,6 +1,7 @@
 \documentclass[preprint,11pt]{elsarticle}
 
 \usepackage{booktabs}
+\usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{hyperref}
@@ -13,7 +14,7 @@
 
 \begin{frontmatter}
 
-\title{WS4: a spatially explicit forest estate model for large forest estates}
+\title{WS4: An open-source framework for spatially explicit simulation and multi-objective optimization of forest estates}
 
 \author[ubc]{Gregory Paradis}
 \ead{gregory.paradis@ubc.ca}
@@ -24,13 +25,16 @@
                   country={Canada}}
 
 \begin{abstract}
-Forest estate models usually solve an aspatial problem and allocate the result across a map
-afterwards, so spatial constraints cannot trade against the objective. WS4 makes space part of the
-model: fragments are the decision units, blocks aggregate them at runtime, and adjacency, patch
-structure, and road access are enforced inside simulation and optimisation. We describe the design
-and report results on eight compiled British Columbia timber supply areas, from 11,880 to 1,131,884
-compiled fragments. Six hold even flow within 1.2 percent of target across a century, and a search
-run cuts the worst decade of a shipped schedule by 28 percent in ten seconds.
+Long-term forest management links treatment decisions to stand development, timber production,
+landscape configuration and transportation. WS4 is an open-source Python framework that separates
+forest-state representation at fragment resolution from management decisions at block resolution
+and spatial evaluation at landscape resolution. A versioned compiled dataset supports simulation
+and heuristic multi-objective scheduling with account-based targets. Eight British Columbia forest
+estates comprising 2.6 million fragments demonstrate schedule replay at scale. A spatial search
+on one estate eliminated green-up violations and reduced opening-size violations from 93 to 54,
+without achieving full feasibility. WS4 provides a reproducible platform for investigating spatial
+management trade-offs.
+
 \end{abstract}
 
 \begin{keyword}
@@ -72,198 +76,191 @@ C8 & Support email for questions & gregory.paradis@ubc.ca \\
 
 \section{Motivation and significance}
 
-Forest planning decisions are spatial. Which stands to harvest, in what order, and how the resulting
-openings relate to one another, to water, to viewsheds, and to the road network all depend on where
-things are. Most estate models answer the ``how much'' question well and treat the ``where''
-question as a post-processing step: solve an aspatial problem, then scatter the result across a map.
+Forest management changes both the quantity and the spatial configuration of forest resources.
+Two schedules delivering the same timber volume can produce different opening sizes, habitat
+patterns and transportation costs. Over successive rotations, their effects can also change
+the opportunities available to future managers. Investigating these interactions requires
+representing forest development together with the locations and timing of management decisions.
 
-That order of operations has a cost. A schedule that is feasible in aggregate can be infeasible on
-the ground, because the openings it implies are adjacent, too large, or too far from a road. When
-spatial structure is applied afterwards, the model cannot trade those constraints against the
-objective it is optimising, and the analyst reconciles two answers that were never jointly
-optimised. The map becomes a picture of a decision rather than a part of it.
+Aggregate forest estate models are well suited to evaluating long-horizon wood supply and
+resource accounts. Where an aggregate schedule is optimised before treatments are allocated
+to locations, however, explicitly spatial objectives cannot influence the original solution.
+Spatial approximation methods address part of this problem by incorporating representations
+of adjacency and exclusion periods in aggregate models \citep{nelsonerrico1993}. Direct
+spatial scheduling instead evaluates decisions on geographically defined management units.
+Unit- and area-based adjacency formulations have a substantial literature
+\citep{lockwood1993,mcdill2002,crowe2003,hoganson2000}. Heuristic methods offer alternatives
+when the discrete search space and spatial interactions make exact optimisation expensive
+\citep{richards2003,baskent2024,goncalves2026a,goncalves2026b}.
 
-The problem is not new. Adjacency constraints in harvest scheduling have a literature of more than
-thirty years, from simulated annealing over unit restrictions \citep{lockwood1993} through
-area-based adjacency models \citep{mcdill2002}, indirect search under adjacency
-\citep{crowe2003}, and the effect of the time horizon on adjacency rules \citep{hoganson2000}. That
-literature establishes two things that matter here. Adjacency and green-up rules change the
-schedule, not only the map: the feasible set is smaller, and the objective value at the optimum is
-worse than the unconstrained solution. And exact methods do not scale to landscapes of the size that
-operational planning needs, which is why metaheuristics were brought to these problems
-\citep{richards2003} and why current work still combines simulated annealing with tabu search for
-spatial harvest scheduling \citep{goncalves2026a,goncalves2026b}.
+Established forest planning systems already embody this principle. The Forest Simulation
+and Optimization System (FSOS) introduced target-oriented spatial and temporal forest
+ecosystem design \citep{liunelson2000}. Patchworks combines a ForestModel XML specification,
+a compiled representation of forest inventory, and spatially explicit management targets
+\citep{patchworks}. Thus neither spatial harvest scheduling nor target-oriented planning is
+new. WS4 builds on this modelling tradition, offering an open-source Python implementation
+designed for programmatic construction, execution, inspection and extension of estate models.
 
-The aspatial lineage makes the gap explicit. WS3 is an open-source framework for long-horizon wood
-supply modelling that combines simulation with solver-backed optimisation \citep{ws3}. Its spatial
-representation is a post-hoc raster allocation step that respects operability and transitions but
-does not enforce adjacency, road-building, or block-shape constraints; the paper states that those
-dynamics fall outside its scope and are the motivation for ongoing spatial extensions, names the WS4
-prototype among them, and advises users who need spatial optimisation to treat WS3 as a scheduling
-and accounting engine that feeds specialised spatial tools \citep{ws3}. WS4 is such a tool, and it
-keeps the vocabulary that analysts already use: development strata, tracks, treatments, curves,
-products, and targets.
+WS4 also complements WS3, an open-source framework for simulation and solver-backed
+optimisation of aggregate forest development and wood supply \citep{ws3}. WS3's post-hoc
+raster allocation does not enforce adjacency, road building or block shape within its
+optimisation. WS4 retains familiar concepts such as development strata, tracks, treatments
+and yield curves but evaluates management schedules on spatial blocks. The distinction is
+not that one model can produce a map and the other cannot; it is whether spatial interactions
+can enter the evaluation of the decisions themselves.
 
-A recent review of spatial forest planning, covering 2005 to 2023, places the field's methods in
-one frame \citep{baskent2024}. It finds exact techniques in 39 percent of the literature and
-heuristics in 30 percent, with mixed-integer programming, simulated annealing, integer and linear
-programming, and tabu search the most common individual methods, and it concludes that heuristics
-remain the practical choice for large real-world problems with many constraints. It also names what
-exact techniques cost: reconfiguring a forest to shrink the problem loses spatial detail,
-re-stratification happens a priori and so limits the exploration of alternative spatial
-configurations, and pre-processing compilation is a significant burden \citep{baskent2024}. WS4's
-design answers those three criticisms directly: fragments are compiled, blocks are aggregated at
-runtime rather than fixed in advance, and the compiled dataset is the boundary that later runs read
-rather than a per-solve enumeration. The same review names hybridising metaheuristics with exact
-algorithms as a future direction, which is the shape of WS4's search stack, and names road networks
-among the operational constraints that models should carry, which WS4's route subsystem does.
+Two recent reviews motivate the design. The review of spatial forest planning by
+\citet{baskent2024} identifies the challenges of retaining spatial detail, preprocessing
+large instances and evaluating heuristic solutions. A review of operational harvesting
+planning tools \citep{jaffray2026}, in an adjacent but distinct planning domain, identifies
+limited reproducibility, site-specific implementations and limited independent validation.
+These findings motivate a reusable, inspectable software architecture rather than a claim
+that no spatial planning software previously existed.
 
-What the field still lacks is a tool that is spatial, reproducible, and built for scale at the same
-time. A systematic review of operational planning tools for forest harvesting searched Scopus and
-Web of Science under PRISMA protocols and found 23 peer-reviewed studies published between 2005 and
-2024, most of them mixed-integer programming or geographic information system models
-\citep{jaffray2026}. Its findings are the motivation for this work: the models are often hard-coded
-to specific sites, lack reproducibility, and are rarely open source; none of the included studies
-reported independent validation; and where a horizon was stated it ranged from two hours to one
-year, with a single rolling-horizon approach in twenty years. The review concludes that modular,
-transparent, user-centric tools would strengthen the connection between research and practice, and
-that adaptable frameworks should embed site-specificity as a structural element rather than a
-limitation \citep{jaffray2026}. Its practitioner checklist names inputs, constraints, solution
-approach, validation, user experience, and openness as the dimensions on which a tool should be
-judged.
-
-WS4 is built against that finding. It is a forest estate model in which spatial structure is part of
-the model: fragments are the decision units, blocks aggregate them at runtime, and adjacency, patch
-structure, and road access are enforced inside simulation and optimisation rather than allocated
-afterwards. A site is a compiled dataset with a manifest, not a hard-coded assumption, so a model can
-be inspected, validated, and rebuilt.
-
-The contribution of this paper is threefold. First, we describe the design that makes spatial
-structure part of the model rather than a filter on its output. Second, we report results on eight
-compiled timber supply areas in British Columbia, whose compiled datasets hold from 11,880 to
-1,131,884 fragments and cover from 216,217 to 5,741,212 hectares, of which 51,454 to 1,660,053
-hectares are managed, simulated over a century. Third, we report a search run that improves a
-shipped schedule on a real instance, and we state plainly what the search does not yet do.
-
-The experimental setting is a four-step loop. The user compiles a dataset from a recipe and a
-fragment inventory, validates it against its manifest, simulates a schedule over it or searches for
-one, and reads accounts from the resulting run directory. Each step is a command, each artifact is a
-file, and each run is reproducible from its inputs.
+The contribution of WS4 is the separation of forest development units, management units
+and landscape evaluation, linked through a compiled data model and a configurable
+schedule evaluator. We describe the architecture, demonstrate deterministic execution on
+eight British Columbia forest estates, and illustrate how a spatial target changes the
+search problem. These examples establish functionality and initial computational scale;
+they do not establish superiority over other spatial estate models.
 
 \section{Software description}
 
-\subsection{Architecture}
+\subsection{Conceptual model and architecture}
 
-WS4 separates ingestion from execution with a compiled dataset as the boundary between them
-(Figure~\ref{fig:architecture}). The ingestion side reads a recipe and a fragment inventory and
-writes a versioned, columnar dataset with a manifest. The execution side reads only that dataset.
-Four invariants follow, and the rest of the design depends on them.
+WS4 distinguishes three modelling levels: the fragments that retain forest state, the blocks
+on which management interventions are scheduled, and landscape structures evaluated from the
+evolving spatial state. Figure~\ref{fig:architecture} shows how compilation separates the
+model specification from its execution.
+
+Let $F$ be the set of fragments and $B$ the set of management blocks. A fragment $f$ has
+area $a_f$, development track $\tau_{f,t}$ and age $h_{f,t}$ at annual offset $t$. A block
+$B_b \subseteq F$ contains the fragments assigned to management unit $b$. The schedule
+specifies a treatment $u_{b,t}$ or no intervention for each block and offset. Fragment-level
+state transitions follow the model recipe:
+\[
+ s_{f,t+1} = T_t(s_{f,t},u_{b,t}),\qquad f\in B_b .
+\]
+Here $T_t$ denotes the combined treatment, growth and succession logic, not a new growth
+model. Treatment operability at block level is the intersection of the constituent
+fragment-level eligibility sets:
+\[
+ \mathcal U_{b,t}=\bigcap_{f\in B_b}\mathcal U_{f,t}.
+\]
+This preserves variation in stand development and eligibility within a management unit;
+aggregation may restrict the treatments available to that unit.
+
+An additive state account can be expressed schematically as
+\[
+ A_{k,t}=\sum_{f\in F}a_f q_k(s_{f,t}),
+\]
+where $q_k$ is the per-area attribute specified by the recipe. Treatment-dependent product
+accounts also depend on the scheduled action and the applicable state. Spatial accounts
+instead depend on configuration: $P_{k,t}=\Phi_k(S_t,G)$, where $S_t$ represents the
+landscape state and $G$ denotes the relevant topology or network. The same total area
+or volume can correspond to different values of $\Phi_k$.
+
+The ingestion layer compiles fragment-level tracks, curves, treatment options and account
+definitions from a recipe and an inventory. Execution reads the versioned columnar dataset
+and aggregates fragments to blocks at runtime. This separates the resolution of forest
+state from that of the treatment schedule. Runtime aggregation should not be confused
+with endogenous redesign of block boundaries by the optimiser; the examples below use
+supplied block configurations.
 
 \begin{figure}[!h]
 \centering
 \includegraphics[width=\linewidth]{fig_architecture.pdf}
-\caption{Data flow from inputs to accounts. The compiled dataset is the boundary between ingestion
-and execution: the simulator and the optimiser read only that dataset, and blocks are aggregated
-from fragments at runtime.}
+\caption{Compilation and execution in WS4. A compiled dataset retains fragment-level
+forest dynamics; simulation and optimisation aggregate to management blocks at runtime
+and evaluate the configured accounts.}
 \label{fig:architecture}
 \end{figure}
 
-First, launch control files start a run; they do not build one. A run is defined by the dataset it
-reads and the schedule it applies, so a run can be repeated without rebuilding anything. Second,
-compilation happens at the fragment level: tracks, curves, treatments, and features or products are
-compiled per fragment, which keeps the unit of compilation small and lets one dataset serve many
-block layouts. Third, blocks are a runtime aggregate of fragments, so product and feature attributes
-are summed to the block level while the model runs, and block geometry is not a compile-time input.
-Fourth, block treatment operability is the set intersection across a block's constituent fragments:
-when fragments differ in eligibility, a block's available treatment set can be narrow or empty, and
-the model reports that rather than hiding it.
+\subsection{Simulation, spatial evaluation and search}
 
-\subsection{Functionalities}
+The annual simulation engine applies scheduled treatments and follows compiled growth and
+succession rules. It records a pre-simulation snapshot and accounts for each annual offset.
+Area, inventory and product accounts describe forest composition and treatment outcomes.
+When supplied with topology and spatial account definitions, the evaluator also represents
+opening size, green-up, patch-size distributions and core area. Network-dependent accounts
+represent access, haul cost, destination eligibility and routing. These are optional components:
+their availability in the software is distinct from their use in a particular experiment.
 
-The command-line interface exposes fourteen commands. \texttt{build} compiles a dataset from a
-recipe and a fragment inventory, and \texttt{validate} checks a dataset against its manifest and its
-schema invariants. \texttt{simulate} runs a schedule over a compiled dataset and writes a run
-directory. \texttt{optimize} searches for a schedule that satisfies targets, with \texttt{solve-mip}
-providing an exact lane for small instances, \texttt{watch} reporting realised against target values
-while a search runs, and \texttt{calibrate} balancing target weights from a pilot search.
-\texttt{report} writes an account summary and a target status for a run, and \texttt{quality}
-inspects provenance and data-quality checks. \texttt{ingest} reads a legacy matrix dataset into the
-WS4 schema. \texttt{carbon} runs an optional carbon engine, \texttt{gcbm} reads a raw results
-database, and \texttt{disturbance} summarises a disturbance table without changing the model.
-\texttt{serve} exposes a read-only web API over a dataset and its runs, and requires an optional
-extra.
+WS4 represents planning preferences through weighted goal programming
+\citep{charnes1957}. For a schedule $x$ and realised account value $A_{k,t}(x)$, let
+$L_{k,t}$ and $U_{k,t}$ denote a specified lower and upper target. A schematic penalty
+representation is
+\[
+ J(x)=\sum_{k,t}
+ \left[w^-_{k,t}\phi^-_{k,t}([L_{k,t}-A_{k,t}(x)]_+)
+ +w^+_{k,t}\phi^+_{k,t}([A_{k,t}(x)-U_{k,t}]_+)\right],
+\]
+where $[z]_+=\max(0,z)$ and the functions represent configured penalty shapes.
+Absent bounds contribute no penalty. The expression illustrates the account-based
+objective; target priorities and additional spatial penalties are configured separately.
+Spatial account values can enter the same evaluation as additive resource accounts.
+Weights determine the relative importance of deviations and must be interpreted in
+relation to account units and penalty shapes.
 
-A compiled dataset carries the model in tables: fragments with their area, age, and track; blocks
-with their runtime grouping; tracks, strata, and treatments; the growth curves that drive them; and
-the feature and product definitions that the accounts are written against. Groups and messages
-carry the runtime structure and the diagnostics. The manifest records the schema version, the table
-map, and the sources with their checksums, which is what makes a dataset verifiable rather than
-merely present.
+A finite penalty is not a hard feasibility constraint. WS4 can report spatial violations
+and includes repair strategies, but a penalised or repaired schedule is not necessarily
+feasible. Neither the heuristic search nor its default settings guarantee optimality
+or an allowable annual cut.
 
-The simulation engine is annual, with growth and succession driven by the compiled curves,
-treatments that move a fragment between tracks, and block-level operability computed as the
-intersection of its fragments. It is deterministic for a given schedule, and it records a
-pre-simulation snapshot as well as one account row per offset, so a schedule can be audited year by
-year rather than summarised.
+A search starts from a supplied schedule or a generated starting solution. Candidate
+moves toggle, shift or swap interventions, or modify larger neighbourhoods
+\citep{shaw1998}. Optional cluster, merge and split operators alter groups of blocks;
+spatial evaluation does not depend on their activation. The incremental evaluator
+updates candidate account values rather than recompiling the estate. Search engines
+include simulated annealing \citep{kirkpatrick1983}, tabu search \citep{glover1989},
+iterated local search and threshold accepting, with optional multiple starts. A
+mixed-integer option-selection model provides a separate restricted formulation;
+it does not represent all spatial interactions handled by the simulator.
 
-The spatial subsystem carries block adjacency and topology, patch metrics and patch objectives, and
-core-area handling. What it writes is configurable: the simulator accepts a block topology, patch
-size-distribution accounts, patch membership, a core-area buffer and a minimum core area, a route
-model with its accounts, and optional edge-contrast elements. A run that supplies those inputs writes
-the corresponding accounts; a run that does not, such as the ones reported here, writes the area,
-volume, and product accounts only.
-
-The road and route subsystem models a network with access, haul cost, destination eligibility, and
-exclusive routing, so that the cost of reaching a stand is part of the schedule's evaluation rather
-than a later adjustment.
-
-The optimisation engine is weighted goal programming \citep{charnes1957} over a layered, pluggable
-search stack. A target names an account, a period, and a band: a minimum, a maximum, or both, each
-with its own weight, priority, and shape. A schedule is scored by the penalties its accounts incur
-outside those bands, and the search minimises the weighted total. Because the evaluator prices a
-candidate move incrementally, a large instance can be searched without rebuilding the model.
-
-The operators are \texttt{toggle}, \texttt{shift}, \texttt{swap}, and large-neighbourhood search
-\citep{shaw1998}. Three further operators, \texttt{cluster}, \texttt{merge}, and \texttt{split},
-move a patch-shaped set of blocks at once; they ship at weight zero, because the spatial rules live
-in the objective rather than in the move set. The move set is exposed rather than fixed, because the
-review of the field reports that heuristic results are sensitive to the types of decision choices or
-moves and to the parameters used \citep{baskent2024}. The engines are simulated annealing \citep{kirkpatrick1983}, tabu search
-\citep{glover1989}, iterated local search, and threshold accepting. A run may use several starts,
-serial or across a process pool, and keeps the best. Stochastic search records its seed, and the run
-directory records the schedule, the target report, and the search telemetry, so a search can be
-repeated and inspected.
+The software supports a common workflow of building and validating a dataset, simulating
+a schedule, searching for alternatives, and reporting realised accounts and target
+deviations. Optional components include carbon accounting and a read-only web interface.
+The present examples do not evaluate these extensions.
 
 \subsection{Implementation and reproducibility}
 
-The model is written in Python on columnar data \citep{mckinney2010,harris2020}: a compiled dataset is
-a manifest plus Parquet tables, and a run directory is account values, product values, the schedule,
-and a dataset descriptor. A search adds a target report, a constraint report, a data-quality
-sidecar, an ending-inventory table, and a telemetry stream. Every number in this paper comes from
-such a directory, and every one of them can be recomputed from the dataset and the schedule that
-produced it. The report command writes the account summary and the target status that a reader needs
-in order to check a claim without rerunning anything.
+The Python implementation uses columnar data \citep{mckinney2010,harris2020}. A dataset
+contains Parquet tables and a manifest recording schema version, source checksums and
+table mappings. A run directory records the schedule, accounts, product values and
+dataset descriptor; optimisation additionally records target and constraint reports
+and search telemetry. Stochastic searches record their seeds. Dataset validation checks
+structural integrity; it is not independent validation of ecological predictions or of
+the incremental evaluator.
 
-A complete loop, from a clean environment, is five commands:
+A minimal simulation workflow is:
 
 \begin{verbatim}
 pip install ws4==0.2.0
-ws4 build    --xml recipe.xml --fragments fragments.csv --out build/compiled
+ws4 build --xml recipe.xml --fragments fragments.csv --out build/compiled
 ws4 validate --dataset build/compiled
 ws4 simulate --dataset build/compiled --schedule schedule.csv --years 100 --out out/sim
-ws4 report   --run out/sim
+ws4 report --run out/sim
 \end{verbatim}
 
-Optional extras add geospatial input, LiDAR products, carbon accounting, a heavier optimisation
-stack, and a web surface. The core installs and runs without them, which keeps the reviewable surface
-small.
+Inputs and configuration must accompany the software version for a reproducible run.
+The illustrative examples below use the published release, v0.2.0.
 
-\section{Results}
+\section{Illustrative examples}
+
+\subsection{Basic model verification}
+
+A documented two-fragment test landscape was compiled and run in a clean environment
+using v0.2.0. With no treatments, the feature-volume account was 700 at offsets $-1$
+and 0, and 712.5 at offset 1, matching the release's expected values. A clearcut on
+the first block at offset 0 reduced the natural-track feature account to 340 and
+produced a product account of 360. These checks demonstrate the accounting and
+treatment-transition pathway; broader verification against independent implementations
+and tests of incremental spatial evaluation remain necessary.
 
 \subsection{Eight compiled forest estates}
 
 We simulated eight compiled timber supply areas with the published release, each with its own
-official schedule, over a 100-year horizon. The instances are British Columbia timber supply areas
+supplied schedule, over a 100-year horizon. The instances are British Columbia timber supply areas
 compiled from the provincial vegetation resource inventory and the timber harvestable land base, and
 they span two orders of magnitude in size (Table~\ref{tab:instances}). Together the compiled
 datasets hold 2.6 million fragments covering 12.0 million hectares, of which 4.9 million hectares are
@@ -306,22 +303,12 @@ annual value and the target, as a percentage of the target.}
 \label{tab:instances}
 \end{table}
 
-The accounts are more detailed than a single volume figure. TSA02's century of harvest totals 62.0
-million m$^3$, and the product accounts break it down by species group: Douglas-fir 29.9 percent,
-spruce 17.4 percent, western redcedar 16.3 percent, lodgepole pine 10.3 percent, hemlock 8.2
-percent, larch 7.3 percent, balsam 4.7 percent, and ponderosa pine 4.1 percent. A planner reading
-that breakdown is reading the schedule's composition rather than its total, which is the kind of
-question an aspatial model answers only after the map has been drawn.
-
-Six of the eight instances hold even flow: their annual harvest stays within 1.2 percent of the
-target across the century (Figure~\ref{fig:instances}). Two do not, and the reason is instructive.
-TSA31 overshoots by 8.9 percent in its worst decade. TSA27 overshoots by 139 percent, because its
-shipped schedule concentrates harvest in a single decade, five times the target, and leaves the
-remaining decades at or just above it. The instance's own summary reports that schedule as feasible,
-because the summary averages over the horizon. A model that reports per-decade accounts makes the
-difference visible, and a target with an upper bound makes it actionable, as the next section shows.
-We report the violation rather than quietly rescaling the numbers, because a reader who reproduces
-the run will see it.
+Six supplied schedules remain within 1.2 percent of their respective annualised
+decadal harvest targets (Figure~\ref{fig:instances}). TSA31 exceeds its target by
+8.9 percent in its worst decade; TSA27 exceeds its target by 139.5 percent,
+approximately 2.4 times the target volume. These are replay results, not newly
+optimised schedules or evidence of spatial feasibility. They show the value of
+period-specific accounts for auditing a supplied schedule.
 
 \begin{figure}[!h]
 \centering
@@ -331,159 +318,117 @@ whose range leaves the target are the two whose shipped schedules concentrate ha
 \label{fig:instances}
 \end{figure}
 
-\begin{figure}[!h]
-\centering
-\includegraphics[width=\linewidth]{fig_flow.pdf}
-\caption{Harvest per decade relative to the annual target, for three instances that hold even flow.
-Values at 1.0 meet the target exactly.}
-\label{fig:flow}
-\end{figure}
 
-\subsection{Search on a real instance}
 
-The paper's claim is that spatial structure participates in optimisation, so the search has to be
-exercised. We ran the optimiser on TSA27, the smallest instance, with an even-flow band of plus or
-minus five percent around the decadal target, warm-started from the instance's own schedule.
+\subsection{Spatial scheduling demonstration}
 
-In 20,000 iterations and 10.3 seconds, the search brought nine of the ten decades inside the band
-and cut the worst decade from 5.39 to 3.89 million m$^3$, a reduction of 28 percent
-(Figure~\ref{fig:search}). Measured as the penalty the targets assign, the shipped schedule incurs
-3.27 million m$^3$ of violation and the searched schedule 1.52 million, a reduction of 53 percent.
-The search did it by scheduling more blocks, 2,074 against the 1,449 in the shipped schedule, and by
-moving work out of the overloaded decade rather than by thinning the harvest. The remaining penalty,
-1.52 million m$^3$ in the second decade, is reported rather than hidden: one decade still sits above
-the band, and a longer run or a wider band would be needed to close it.
+We use TSA27 to distinguish timber-target evaluation from spatial schedule evaluation.
+The supplied schedule was used as a common warm start with a harvest band of $\pm5$
+percent around the decadal target. With only the harvest targets active, 20,000
+iterations reduced the largest decadal harvest from 5.39 to 3.89 million m$^3$ and
+the total band violation from 3.27 to 1.52 million m$^3$ in 10.3 seconds
+(Figure~\ref{fig:search}). Nine decades fell inside the band; one remained above it.
+A minimum-only target assigned zero penalty to the starting schedule despite the
+overshoot, illustrating why target definition matters.
 
 \begin{figure}[!h]
 \centering
 \includegraphics[width=\linewidth]{fig_search.pdf}
-\caption{TSA27: the shipped schedule and the searched schedule against the target band. The search
-flattens the second decade and leaves the other nine inside the band.}
+\caption{TSA27 harvest profile before and after a warm-started timber-target search.
+The remaining overshoot is outside the specified target band.}
 \label{fig:search}
 \end{figure}
 
-The run also shows what the search is optimising. With a minimum-only target, the same warm start
-met every minimum in 3,000 iterations and 3.9 seconds and then stopped, because the objective was
-already zero, even though one decade still harvested 5.39 million m$^3$ against a 2.25 million m$^3$
-minimum. Adding an upper bound turned the same schedule into a problem with something to solve, and
-the search spent its iterations flattening the profile rather than filling it.
+A second search included the topology derived from the supplied geometry (8,144 blocks
+and 5,355 touching edges), a 40-ha opening-size target and a ten-year green-up interval,
+with spatial penalty weight 1.0. The target band and warm start were unchanged. The
+search reduced total reported spatial violations from 109 to 54, eliminating all 16
+green-up violations and reducing opening violations from 93 to 54. The violating area
+declined from 11,574 to 8,515 ha, while the largest opening remained 1,148 ha.
+The 20,000-iteration run took 73.6 seconds. This demonstrates that spatial criteria
+can enter schedule search; it does not establish compliance with the opening-size
+requirement, nor isolate the effect of spatial penalties from stochastic search
+variation. The repair strategy was not enabled.
 
-The workflow is seed, then search. A starting schedule comes either from the greedy seeder, which
-builds one from the declared targets, or from a schedule the user already has; the search then
-improves it. The runs reported here use the second path, because the instances ship schedules.
+The mixed-integer option-selection model was also run on a 1,012-block subset of
+TSA27. Its proven optimum was 21,374,583, with simulator replay at 21,374,581;
+simulated annealing returned 21,374,450. These are scores from different
+evaluations, not a valid optimality-gap estimate. The option model omits green-up,
+core area, patch distributions, routes and spread connectivity. A full-instance
+option-model run did not finish within the 15-minute budget. The examples use
+supplied starting schedules; an anomalous greedy-seeding run is recorded in the
+reproducibility notes and excluded pending reconciliation of schedule and accounts.
 
-The exact lane answers the question the review of the field calls central, how good a heuristic
-solution is \citep{baskent2024}. It solves the option-selection model, and its report states what
-that model does not cover: green-up, core area, patch distribution, routes, and spread connectivity.
-On a 1,012-block subproblem of TSA27 the lane returns a proven optimum of 21,374,583 with 1,108
-variables, and replays it in the simulator at 21,374,581. Simulated annealing on the same dataset
-and the same targets reaches 21,374,450 in 20,000 iterations. The two differ by 0.0006 percent, and
-the difference is the option model rather than the search: the heuristic prices the simulator's
-account deltas, which the option model approximates. On the full instance the option model does not
-finish within fifteen minutes here.
+The experiments illustrate functionality, not an algorithm comparison. Establishing
+robust spatial trade-offs would require paired, replicated searches at controlled
+budgets, independent spatial account checks, and comparison of realised timber,
+habitat and transportation outcomes under alternative target configurations.
 
-Spatial structure enters the objective, not the move set. A run supplies a block topology, and the
-search then prices opening size, green-up, and core area on every candidate move, alongside the
-account targets. Patch-size, spread-connectivity, and route accounts and targets are configured the
-same way. The topology-aware move operators, which rechoose a connected cluster or merge and split
-patches, ship disabled: the objective already carries the structure, and a move that changes a
-patch-shaped set is an accelerator rather than a requirement.
+\subsection{Computational scale}
 
-We built a topology for TSA27 from the instance's own geometry, 8,144 blocks and 5,355 touching
-edges, and ran the same warm-started search with a 40 ha maximum opening and a ten-year green-up
-interval. The shipped schedule violates the rules 109 times, 93 of them opening size and 16 green-up,
-over 11,574 hectares. After 20,000 iterations the search removes every green-up violation, cuts the
-opening violations from 93 to 54, and reduces the violating area by 26 percent, at a cost of 74
-seconds rather than 10. It does not remove the largest opening, 1,148 hectares, because the run
-prices the rule rather than repairing it. That is a deliberate default: the violations are listed in
-the constraint report, and a user who wants the rules enforced rather than priced enables the repair
-strategy.
-
-\subsection{Run time}
-
-Run time grows with instance size but not monotonically (Figure~\ref{fig:scaling}): the largest
-instance by fragments, TSA08 with 1.13 million compiled fragments, simulates a century in 39 seconds,
-while TSA29, with 0.80 million fragments and twice the managed area, takes 75 seconds. The schedule size
-does not explain it either, because TSA08 schedules 230,767 blocks against TSA29's 69,274. We did
-not isolate the factors, and we report the observation rather than a mechanism we did not test. What
-the runs do establish is the order of magnitude: a century of a real forest estate, with per-stratum
-area accounts and per-species harvest volumes, in under a minute and a half on one machine.
+The eight supplied schedules were simulated for 100 years in 1.3--75.5 seconds.
+TSA08 (1.13 million fragments) took 39 seconds, whereas TSA29 (0.80 million fragments)
+took 75 seconds (Figure~\ref{fig:scaling}). These heterogeneous instances demonstrate
+the scale at which deterministic schedule replay was exercised, but do not establish
+an asymptotic scaling relationship or large-estate spatial optimisation performance.
+The simulation sweep did not activate patch or route accounts. Controlled scaling
+experiments would need to vary fragment count, management block count, topology,
+horizon and account complexity separately.
 
 \begin{figure}[!h]
 \centering
 \includegraphics[width=0.9\linewidth]{fig_scaling.pdf}
-\caption{Simulation run time against instance size, both on logarithmic axes.}
+\caption{Observed schedule-replay runtime across eight heterogeneous forest estates.
+Both axes are logarithmic; this is not a controlled complexity experiment.}
 \label{fig:scaling}
 \end{figure}
 
 \section{Impact}
 
-The review that motivates this work found a field whose tools are hard-coded to sites, rarely open
-source, and without independent validation \citep{jaffray2026}. WS4 answers that with a model whose
-site is a compiled dataset, whose runs are directories of accounts, and whose search records its
-seed. A reader can rebuild an instance, replay a schedule, and audit the result year by year.
+WS4 enables researchers to formulate questions about the interaction of management
+decisions with forest composition and landscape configuration: how opening and green-up
+policies change attainable harvest levels; how timber production competes with retained
+habitat and core area; and how access and haul costs change the location and timing of
+interventions. The distinction between fragment state and block decisions also motivates
+experiments on management-unit resolution. The examples in this paper establish a
+starting point for these analyses, not their scientific conclusions.
 
-The review that frames the field's methods does not discuss software at all: its text contains no
-occurrence of "software", "open source", or "platform" \citep{baskent2024}. It is a review of
-modelling approaches and solution techniques, and the software that implements them is outside its
-scope. That is the gap a software paper occupies, and it is where this paper sits.
+WS4 complements rather than replaces external growth models such as FVS
+\citep{herbert2023}, landscape disturbance models such as LANDIS \citep{he2005},
+spatial pattern analysis tools such as FRAGSTATS \citep{mcgarigal1995}, and conservation
+prioritisation tools such as Marxan \citep{ball2009}. Related landscape and decision
+support approaches include TRIM, Ocelet and multi-criteria spatial management
+\citep{tedder1987,degenne2016,suzuki2010}. Its focus is the execution and evaluation
+of estate-level treatment schedules; growth and yield curves are model inputs
+\citep{smith1983}. Extensions to carbon-related scheduling \citep{wang2022} motivate
+further evaluation, but are outside the experiments reported here.
 
-WS4 sits beside several established tools rather than replacing them. Landscape disturbance models
-such as LANDIS simulate forest dynamics across a landscape \citep{he2005}; growth and yield models
-such as the Forest Vegetation Simulator predict stand development \citep{herbert2023}, on growth
-theory that long predates the software \citep{smith1983}; timber supply projection models such as
-TRIM aggregate inventory into supply \citep{tedder1987}; conservation planning tools such as Marxan
-prioritise spatial allocation \citep{ball2009}; landscape simulation frameworks such as Ocelet model
-processes on graphs \citep{degenne2016}; multi-criteria decision support systems optimise the spatial
-distribution of management \citep{suzuki2010}; and pattern metrics such as FRAGSTATS quantify
-landscape structure \citep{mcgarigal1995}. WS4's niche is estate-level scheduling and
-optimisation under spatial constraints, with the compiled dataset as the contract between ingestion
-and execution. It is complementary to a growth and yield model rather than a substitute for one: the
-curves come from outside, and the model consumes them.
+The compiled dataset and run artifacts support reproducible model construction and
+scenario comparison. Public model-instance repositories include
+\url{https://github.com/UBC-FRESH/femic-tsa27-instance} and
+\url{https://github.com/UBC-FRESH/femic-tsa48-instance}; a public woodlot planning
+portal is maintained at \url{https://github.com/UBC-FRESH/fresh-woodlots}.
+The recorded December 2026 inventory identifies seven public dependent repositories,
+including five estate model instances. The WS3 paper identifies WS4 as a spatial
+extension \citep{ws3}. Independent published applications were not found in the
+recorded search; adoption beyond the developing group is not yet established.
 
-Use inside the intended user group is real and citable. Seven public repositories depend on WS4, and
-five of them are model instances for named forest estates; a public woodlot planning portal is built
-on it. Use outside that group is small, and we state it plainly: the package recorded 25 downloads in
-the month before this draft, the repository has one star and no forks, and four of its 933 issues were
-opened by accounts other than the maintainer's. No published study uses WS4 yet. On that evidence the
-software is a tool in active use by its own group and released for others, not a package with an
-external user community.
-
-The near-term significance follows from the instances. Each public instance is a complete,
-inspectable model of a real forest estate, with its inventory, its recipe, and its provenance, which
-is the step that turns a laboratory tool into a research instrument. The eight instances in this
-paper are the same kind of artifact, and every number in Table~\ref{tab:instances} can be reproduced
-from a compiled dataset and a schedule.
-
-The path from a clean machine to a checked number is short. Install the published package, compile
-or fetch a dataset, validate it against its manifest, simulate the schedule over a century, and read
-the accounts. On the smallest instance in this paper that takes under two seconds; on the largest,
-under a minute and a half. A reader who wants to audit a claim in this paper can therefore audit it
-in the time it takes to read the section that makes it, which is the property the review of the
-field found missing in most of the tools it surveyed \citep{jaffray2026}.
-
-We make no claim about carbon accounting, hydrology, or the optional web surface, and no claim about
-search performance beyond the run reported here. Work that couples harvest scheduling with carbon
-sequestration \citep{wang2022} is a natural next step for this model, and the instance repositories
-already carry the carbon packages that would support it, but nothing in this paper tests it.
+Current limitations include dependence on inventory and yield inputs, incomplete
+verification of spatial and network accounts, and the absence of demonstrated
+optimality bounds for the full spatial problem. The software permits investigation
+of spatial management trade-offs, but the accuracy and suitability of its model
+inputs, objectives and schedules must be evaluated for each application.
 
 \section{Conclusions}
 
-WS4 is a forest estate model in which spatial structure is part of the model rather than a
-post-processing step. Fragments are the decision units, blocks aggregate them at runtime, and
-adjacency, patch structure, and road access are enforced inside simulation and optimisation. The
-compiled dataset is the contract between ingestion and execution, which makes runs inspectable and
-repeatable.
-
-The results reported here are from real forest estates rather than a fixture: eight compiled timber
-supply areas, 2.6 million compiled fragments covering 12.0 million hectares, of which 4.9 million are
-managed, simulated over a century in 1.3 to 75 seconds each. Six hold even flow within 1.2 percent of target; two do not, and the per-decade
-accounts show why. A warm-started search brought nine of ten decades into a five percent band and cut
-the worst decade by 28 percent in ten seconds.
-
-The software is in active use inside its own group, through seven public dependent repositories and
-five public model instances, and its use outside that group is small. It is released under Apache-2.0
-so that others can build on it.
+WS4 provides an open-source architecture linking fragment-level forest development,
+block-level treatment decisions and landscape-level resource evaluation. Its compiled
+data model separates model construction from simulation and schedule search. The
+examples demonstrate execution of eight forest estates over a century and the use
+of opening-size and green-up penalties in a spatial search. The latter reduced
+violations but did not establish full feasibility. Independent verification,
+replicated multi-objective comparisons and controlled scaling experiments are
+needed to quantify the framework's scientific and computational advantages.
 
 \section*{Author contributions}
 
@@ -497,10 +442,10 @@ The author declares no competing interests.
 
 \section*{Data availability}
 
-No new data were generated for this paper. The eight compiled instances and their schedules are in
+The source inventories are pre-existing; the simulation and search results are new computational outputs. The eight compiled instances and their schedules are in
 the instance repositories of the UBC FRESH organisation, the software is at
-\url{https://github.com/UBC-FRESH/ws4}, and the result tables behind every figure are in the
-repository that holds this manuscript.
+\url{https://github.com/UBC-FRESH/ws4}, and the result tables and experiment scripts are in
+\url{https://github.com/UBC-FRESH/ws4-software-paper}.
 
 \section*{Acknowledgements}
 
@@ -512,11 +457,23 @@ The author used an AI coding agent, OpenCode with the MiniMax M4 model, in the p
 manuscript: to draft and revise the text, to run the simulations and the search reported here, and
 to check the software's documented behaviour against the published release. The same kind of agent
 was used, under the author's direction, in the development of the software that this paper
-describes. The author reviewed and edited the agent's output, ran the verification described in the
-paper, and takes responsibility for the accuracy and integrity of the work. The agent is not an
-author and is not cited as one.
+describes. ChatGPT (GPT-6.2) assisted with literature positioning, mathematical exposition, manuscript restructuring and planning further experiments; it did not execute the reported WS4 runs. The revised text requires the author's review and approval before submission.
 
 \begin{thebibliography}{00}
+
+\bibitem{nelsonerrico1993}
+J. D. Nelson, D. Errico, Multiple-pass harvesting and spatial constraints: an old
+technique applied to a new problem, Forest Science 39 (1993) 137--151.
+\url{https://doi.org/10.1093/forestscience/39.1.137}.
+
+\bibitem{liunelson2000}
+G. Liu, J. D. Nelson, A target-oriented approach to forest ecosystem design ---
+changing the rules of forest planning, Ecological Modelling (2000).
+\url{https://doi.org/10.1016/S0304-3800(99)00217-3}.
+
+\bibitem{patchworks}
+Spatial Planning Systems, Patchworks features, software documentation.
+\url{https://spatial.ca/patchworks/} (accessed 14 December 2026).
 
 \bibitem{ws3}
 G. Paradis, WS3: An open-source Python framework for integrated simulation and optimization of

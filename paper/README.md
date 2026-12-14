@@ -100,3 +100,8 @@ funding statement exists in the software repository, so there is nothing to carr
 The Phase 4 review records are `notes/review/template-check.md`, `notes/review/internal-review.md`,
 `notes/review/fresh-eyes.md`, `notes/review/benchmark-comparison.md`, and
 `notes/review/review-log.md`. The human fresh-eyes test and the author's own review are outstanding.
+
+
+## Scientific redevelopment (P4.3)
+
+The revised draft is a review-stage manuscript, retaining the SoftwareX format pending a venue decision. See `notes/review/scientific-redevelopment.md` for the proposed full methods paper, experiment backlog, claim sources and verification status. The earlier counts and compilation report above describe the preceding draft, not this revision. The redundant `fig_flow.pdf` is no longer included. No new benchmarks have been run.

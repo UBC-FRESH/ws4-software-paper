@@ -60,3 +60,8 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - Wrote the manuscript draft at the maintainer's direction, during Phase 2: `paper/paper.tex` and `paper/README.md`. The body is about 1,900 words against the 4,000-word limit, with four open items marked in the source.
 - Phase 1 is recorded as complete in this commit. The merge of pull request #18 and the close of issue #2 follow immediately.
 - The decision was made during Phase 0's queued state, so it is recorded now and P1.1's checkbox stays open until its remaining subtasks are done: the metrics from the primary sources, the generative AI declaration, the article processing charge funding, and the confirmation of ADR 0002.
+
+
+## 2026-12-14 — P4.3 scientific redevelopment
+
+- Reframed `paper/paper.tex`, documented alternative venue and experiment plan in `notes/review/scientific-redevelopment.md`, corrected the claim language and logged the review. Existing numerical evidence retained; no new simulations or source-code audit. Static citation and environment checks passed. Local dashboard and LaTeX compilation not run; CI and maintainer review pending. No phase closure or venue change.

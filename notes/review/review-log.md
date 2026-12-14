@@ -173,3 +173,8 @@ the software repository.
 - The author's own review and sign-off.
 - The funders.
 - The author's confirmation of the CRediT roles and the competing-interest declaration.
+
+
+## P4.3 scientific positioning and evidence review (2026-12-14)
+
+Revised the manuscript around fragment state, block decisions and landscape evaluation; added FSOS, Patchworks and spatial approximation predecessors; corrected penalty/feasibility, option-model and replay interpretations. Restored the documented small verification example and removed redundant even-flow figure. The proposed alternative venue and new experiments are recorded in `notes/review/scientific-redevelopment.md`. No new results or author sign-off. The SoftwareX ADR stays in force pending a decision.
