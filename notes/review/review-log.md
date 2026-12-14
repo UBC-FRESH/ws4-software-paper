@@ -114,6 +114,27 @@ conclusions, and the inventory note were corrected. The paper now states that a 
 hold more fragments than the inventory it was compiled from, and that dataset area and managed area
 are different measures.
 
+## Positioning against the 2024 review of spatial forest planning
+
+The maintainer asked for a deep dive into Başkent, Borges, and Kašpar (2024), *Current Forestry
+Reports* 10:299–321, and for WS4 to be positioned against it. The analysis is
+`notes/reference/baskent2024-positioning.md`.
+
+The review covers 2005 to 2023, finds exact techniques in 39 percent of the literature and heuristics
+in 30 percent, and concludes that heuristics remain the practical choice for large real-world
+problems. It names three drawbacks of exact techniques that WS4's design answers: resolution loss
+when a problem is scaled down, a priori re-stratification that limits exploring alternative spatial
+configurations, and the burden of pre-processing compilation. It names hybridising metaheuristics
+with exact algorithms as a future direction, which is the shape of WS4's search stack, and road
+networks among the operational constraints a model should carry, which WS4's route subsystem does.
+Its text contains no occurrence of "software", "open source", or "platform", which is the space a
+software paper occupies.
+
+The manuscript now carries a paragraph in the motivation section, a citation in the software
+description, three limits in the results section measured against the review's agenda, a sentence in
+the impact section, and the reference. The paper claims the alignment and states the gaps: no
+optimality gap, default parameters, a single-service objective, and no topology-aware moves.
+
 ## What is still open
 
 - The human fresh-eyes test, which the agent cannot run.

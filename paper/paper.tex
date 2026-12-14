@@ -104,6 +104,20 @@ and accounting engine that feeds specialised spatial tools \citep{ws3}. WS4 is s
 keeps the vocabulary that analysts already use: development strata, tracks, treatments, curves,
 products, and targets.
 
+A recent review of spatial forest planning, covering 2005 to 2023, places the field's methods in
+one frame \citep{baskent2024}. It finds exact techniques in 39 percent of the literature and
+heuristics in 30 percent, with mixed-integer programming, simulated annealing, integer and linear
+programming, and tabu search the most common individual methods, and it concludes that heuristics
+remain the practical choice for large real-world problems with many constraints. It also names what
+exact techniques cost: reconfiguring a forest to shrink the problem loses spatial detail,
+re-stratification happens a priori and so limits the exploration of alternative spatial
+configurations, and pre-processing compilation is a significant burden \citep{baskent2024}. WS4's
+design answers those three criticisms directly: fragments are compiled, blocks are aggregated at
+runtime rather than fixed in advance, and the compiled dataset is the boundary that later runs read
+rather than a per-solve enumeration. The same review names hybridising metaheuristics with exact
+algorithms as a future direction, which is the shape of WS4's search stack, and names road networks
+among the operational constraints that models should carry, which WS4's route subsystem does.
+
 What the field still lacks is a tool that is spatial, reproducible, and built for scale at the same
 time. A systematic review of operational planning tools for forest harvesting searched Scopus and
 Web of Science under PRISMA protocols and found 23 peer-reviewed studies published between 2005 and
@@ -212,7 +226,9 @@ candidate move incrementally, a large instance can be searched without rebuildin
 The operators are \texttt{toggle}, \texttt{shift}, \texttt{swap}, large-neighbourhood search
 \citep{shaw1998}, and three topology-aware operators, \texttt{cluster}, \texttt{merge}, and
 \texttt{split}, which move a patch-shaped set of blocks at once and therefore require a block
-topology. The engines are simulated annealing \citep{kirkpatrick1983}, tabu search
+topology. The move set is exposed rather than fixed, because the review of the field reports that
+heuristic results are sensitive to the types of decision choices or moves and to the parameters used
+\citep{baskent2024}. The engines are simulated annealing \citep{kirkpatrick1983}, tabu search
 \citep{glover1989}, iterated local search, and threshold accepting. A run may use several starts,
 serial or across a process pool, and keeps the best. Stochastic search records its seed, and the run
 directory records the schedule, the target report, and the search telemetry, so a search can be
@@ -352,8 +368,12 @@ already zero, even though one decade still harvested 5.39 million m$^3$ against 
 minimum. Adding an upper bound turned the same schedule into a problem with something to solve, and
 the search spent its iterations flattening the profile rather than filling it.
 
-Two limits are worth stating. First, a search from an empty schedule does not get far in a short
-run: 200 iterations produced 91 scheduled blocks against a target that needs more than a thousand,
+Three limits are worth stating, and they are the ones a review of the field would expect. First, we
+report no optimality gap: the review names the assessment of heuristic solution quality as a central
+open challenge \citep{baskent2024}, and although WS4 carries an exact lane that could bound a
+solution, this paper does not use it. Second, the runs used default parameters, and the same review
+names parameter determination as the other central challenge. Third, a search from an empty schedule
+does not get far in a short run: 200 iterations produced 91 scheduled blocks against a target that needs more than a thousand,
 with penalties above two million m$^3$ in every decade. The realistic use is to improve a schedule
 that already exists, which is what the warm start does. Second, the topology-aware operators, which
 are the ones that move patch-shaped sets of blocks, need a block topology file that these instances
@@ -384,6 +404,11 @@ The review that motivates this work found a field whose tools are hard-coded to 
 source, and without independent validation \citep{jaffray2026}. WS4 answers that with a model whose
 site is a compiled dataset, whose runs are directories of accounts, and whose search records its
 seed. A reader can rebuild an instance, replay a schedule, and audit the result year by year.
+
+The review that frames the field's methods does not discuss software at all: its text contains no
+occurrence of "software", "open source", or "platform" \citep{baskent2024}. It is a review of
+modelling approaches and solution techniques, and the software that implements them is outside its
+scope. That is the gap a software paper occupies, and it is where this paper sits.
 
 WS4 sits beside several established tools rather than replacing them. Landscape disturbance models
 such as LANDIS simulate forest dynamics across a landscape \citep{he2005}; growth and yield models
@@ -479,6 +504,11 @@ author and is not cited as one.
 G. Paradis, WS3: An open-source Python framework for integrated simulation and optimization of
 forest landscape and wood supply systems, Ecological Informatics (2026).
 \url{https://doi.org/10.1016/j.ecoinf.2026.103688}.
+
+\bibitem{baskent2024}
+E. Z. Ba\c{s}kent, J. G. Borges, J. Ka\v{s}par, An updated review of spatial forest planning:
+approaches, techniques, challenges, and future directions, Current Forestry Reports 10 (2024)
+299--321. \url{https://doi.org/10.1007/s40725-024-00222-8}.
 
 \bibitem{jaffray2026}
 R. Jaffray, K. Coupland, G. Paradis, Forest harvesting operational planning tools: a systematic

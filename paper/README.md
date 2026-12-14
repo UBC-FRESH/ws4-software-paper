@@ -62,6 +62,8 @@ search produced.
 | The topology-aware operators need a block topology the instances do not ship | The same record, and `ws4 simulate --help` |
 | WS3's spatial representation is a post-hoc allocation, and the WS3 paper names the WS4 prototype | The WS3 paper, DOI `10.1016/j.ecoinf.2026.103688`, read in its preprint |
 | The review's 23 studies, their site-specificity, and the absence of independent validation | The review, DOI `10.1080/14942119.2026.2662184`, read in its preprint |
+| The 2024 review's method mix, its three drawbacks of exact techniques, its heuristic challenges, and its silence on software | `notes/reference/baskent2024-positioning.md`, read from the publisher PDF supplied by the maintainer |
+| WS4's design answers re-stratification, resolution loss, and compilation burden | The same note, with the WS4 scope note |
 | Seven public repositories depend on WS4, five of them model instances | `notes/reference/impact-evidence.md` |
 | 25 downloads in the preceding month, one star, no forks | The same record |
 | No published study uses WS4 | The search record in the same file |
