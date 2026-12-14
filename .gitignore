@@ -37,3 +37,10 @@ Thumbs.db
 
 # Editor checkpoints
 .ipynb_checkpoints/
+
+# LaTeX build artifacts
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.pdf
+paper/*.synctex.gz

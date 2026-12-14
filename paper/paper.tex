@@ -1,0 +1,313 @@
+\documentclass[preprint,11pt]{elsarticle}
+
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\journal{SoftwareX}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{WS4: a spatially explicit forest estate model}
+
+\author[ubc]{Gregory Paradis}
+\ead{gregory.paradis@ubc.ca}
+
+\affiliation[ubc]{organization={Faculty of Forestry, University of British Columbia},
+                  addressline={2424 Main Mall},
+                  city={Vancouver},
+                  country={Canada}}
+
+\begin{abstract}
+Forest planning decisions are spatial, but most forest estate models solve an aspatial problem and
+allocate the result across a map afterwards. WS4 is a command-line forest estate model that makes
+spatial structure part of the model: fragments are the decision units, blocks aggregate them at
+runtime, and adjacency, patch structure, and road access are enforced inside simulation and
+optimization. The model compiles a versioned, columnar dataset from a recipe and a fragment
+inventory, simulates it deterministically, and searches for schedules under spatial constraints. We
+describe the design, demonstrate it on a small landscape, and report how it is used.
+\end{abstract}
+
+\begin{keyword}
+forest estate model \sep spatial optimization \sep harvest scheduling \sep Python \sep open source
+\end{keyword}
+
+\end{frontmatter}
+
+\section*{Required Metadata}
+
+\section*{Current code version}
+
+\begin{table}[!h]
+\centering
+\begin{tabular}{|l|p{5.2cm}|p{6.3cm}|}
+\hline
+\textbf{Nr.} & \textbf{Code metadata description} & \textbf{Value} \\
+\hline
+C1 & Current code version & v0.2.0 \\
+\hline
+C2 & Permanent GitHub link to code/repository used for this code version & \url{https://github.com/UBC-FRESH/ws4/tree/v0.2.0} \\
+\hline
+C3 & Legal code license & Apache-2.0 \\
+\hline
+C4 & Code versioning system used & git \\
+\hline
+C5 & Software code languages, tools, and services used & Python 3.11 or newer; optional extras for geospatial input, LiDAR products, carbon accounting, optimization, and a web surface \\
+\hline
+C6 & Compilation requirements, operating environments and dependencies & Linux; \texttt{pydantic}, \texttt{typer}, \texttt{rich}, \texttt{pandas}, \texttt{numpy}, \texttt{pyarrow}, \texttt{pyyaml} \\
+\hline
+C7 & If available, link to developer documentation/manual & \url{https://ubc-fresh.github.io/ws4/} \\
+\hline
+C8 & Support email for questions & gregory.paradis@ubc.ca \\
+\hline
+\end{tabular}
+\caption{Code metadata.}
+\end{table}
+
+\section{Motivation and significance}
+
+Forest planning decisions are spatial. Which stands to harvest, in what order, and how the resulting
+openings relate to one another, to water, to viewsheds, and to the road network all depend on where
+things are. Most estate models answer the ``how much'' question well and treat the ``where''
+question as a post-processing step: solve an aspatial problem, then scatter the result across a map
+\citep{ws3,jaffray2026}.
+
+That order of operations has consequences. A schedule that is feasible in aggregate can be
+infeasible on the ground, because the openings it implies are adjacent, or too large, or too far
+from a road. When spatial structure is applied afterwards, the model cannot trade those constraints
+against the objective it is optimizing, and the analyst is left reconciling two answers that were
+never jointly optimized. The result is a planning conversation in which the map is a picture of a
+decision rather than a part of it.
+
+WS4 is a forest estate model that makes space part of the problem. Fragments are the decision units,
+blocks aggregate them at runtime, and adjacency, patch structure, and road access are enforced
+inside simulation and optimization rather than allocated afterwards. The model is command-line first
+and built for multi-core Linux hosts, so it can run large landscapes, many scenarios, and long
+horizons without a desktop environment.
+
+The software is for four kinds of user. Analysts build a model from a landscape inventory and a
+management recipe, run scenarios, and compare outcomes. Planners set objectives, such as wood flow,
+habitat, patch size, and cost, and need a defensible schedule. Researchers extend the model with new
+treatments, growth behaviour, spatial constraints, or solvers. Automated agents operate the command
+line, inspect datasets, and report results with evidence.
+
+The experimental setting is a four-step loop. The user compiles a dataset from a recipe and a
+fragment inventory; validates it against its manifest; simulates a schedule over it, or searches for
+one; and reads accounts from the resulting run directory. Each step is a command, each artifact is a
+file, and each run is reproducible from its inputs.
+
+Related work divides into two groups. The first is the aspatial lineage that WS4 departs from: WS3
+\citep{ws3} is an aspatial estate model with an exact optimizer and a post-hoc raster allocator, and
+it remains the reference for the aspatial formulation and for the domain vocabulary that WS4 keeps,
+namely development strata, tracks, treatments, curves, products, and targets. The second is the
+wider field of forest harvesting operational planning tools, which a recent systematic review
+surveys \citep{jaffray2026}. \todo{Add one sentence on the established commercial estate-modelling
+systems that a reader in the field will expect, verified against \citet{jaffray2026} and vendor
+documentation before submission.}
+
+\section{Software description}
+
+\subsection{Architecture}
+
+WS4 separates ingestion from execution with a compiled dataset as the boundary between them. The
+ingestion side reads a recipe and a fragment inventory and writes a versioned, columnar dataset with
+a manifest. The execution side reads only that dataset. Four consequences follow, and they are the
+invariants the rest of the design depends on.
+
+First, launch control files start a run; they do not build one. A run is defined by the dataset it
+reads and the schedule it applies, so a run can be repeated without rebuilding anything.
+
+Second, compilation happens at the fragment level. Tracks, curves, treatments, and features or
+products are compiled per fragment, which keeps the unit of compilation small and lets one dataset
+serve many block layouts.
+
+Third, blocks are a runtime aggregate of fragments. Product and feature attributes are summed to the
+block level while the model runs, so block geometry is not a compile-time input and the same
+compiled dataset can be aggregated differently without recompilation.
+
+Fourth, block treatment operability is the set intersection across a block's constituent fragments.
+When fragments differ in eligibility, a block's available treatment set can be narrow or empty, and
+the model reports that rather than hiding it.
+
+\subsection{Functionalities}
+
+The command-line interface exposes fourteen commands, grouped by the step they serve. \texttt{build}
+compiles a dataset from a recipe and a fragment inventory, and \texttt{validate} checks a dataset
+against its manifest and its schema invariants. \texttt{simulate} runs a schedule over a compiled
+dataset and writes a run directory. \texttt{optimize} searches for a schedule that satisfies
+targets, with \texttt{solve-mip} providing an exact lane for small instances, \texttt{watch}
+reporting realized against target values while a search runs, and \texttt{calibrate} balancing target
+weights from a pilot search. \texttt{report} writes an account summary and a target status for a run,
+and \texttt{quality} inspects provenance and data-quality checks. \texttt{ingest} reads a legacy
+matrix dataset into the WS4 schema. \texttt{carbon} runs an optional carbon engine, \texttt{gcbm}
+reads a raw results database, and \texttt{disturbance} summarizes a disturbance table without
+changing the model. \texttt{serve} exposes a read-only web API over a dataset and its runs, and
+requires an optional extra.
+
+The simulation engine is annual, with growth, succession, treatments, and block-level operability. It
+is deterministic for a given schedule, and it records a pre-simulation snapshot as well as one
+account row per offset.
+
+The spatial subsystem carries block adjacency and topology, patch metrics and patch objectives, and
+core-area handling. The road and route subsystem models a network with access, haul cost,
+destination eligibility, and exclusive routing, so that a schedule is evaluated with the cost of
+reaching it.
+
+The optimization engine is weighted goal programming over a layered, pluggable search stack, with a
+mixed-integer bound lane, warm starts, constraint repair, and a portfolio layer. Stochastic search
+records its seed, so a search can be repeated.
+
+\subsection{Reproducibility and extension}
+
+Every run writes its inputs and outputs as files: the compiled dataset as Parquet tables and a
+manifest, the run directory as account and product values, the schedule, and a dataset descriptor.
+The repository ships an \texttt{examples} directory with a synthetic landscape, an estate fixture,
+and notebooks.
+
+Optional extras add geospatial input, LiDAR products, carbon accounting, a heavier optimization
+stack, and a web surface. The core installs and runs without them, which keeps the reviewable surface
+small.
+
+\todo{Add the architecture figure. The figure must match the v0.2.0 module layout, and the six-figure
+limit leaves room for it.}
+
+\section{Illustrative examples}
+
+The repository ships a synthetic landscape of two fragments on two blocks, both on the natural track:
+fragment 1 on block 1 with 3.0 ha at age 40, and fragment 2 on block 2 with 2.0 ha at age 60. The
+recipe defines a natural track and a managed track, one clearcut treatment that moves a fragment
+from the natural track to the managed track, one feature on the natural track, and one product. The
+release documents the expected account values for this landscape, which makes the example a check as
+well as a demonstration.
+
+The example was run from a clean environment against the published release, in five commands:
+install the package, build the dataset, validate it, simulate a schedule over it, and report on the
+run. The build wrote a manifest and nine Parquet tables, and the validator accepted the dataset.
+
+With an empty schedule, the simulator wrote one account row per offset, including the pre-simulation
+snapshot at offset $-1$:
+
+\begin{table}[!h]
+\centering
+\begin{tabular}{rlr}
+\toprule
+Offset & Account & Value \\
+\midrule
+$-1$ & \texttt{feature.Volume} & 700.0 \\
+0 & \texttt{feature.Volume} & 700.0 \\
+1 & \texttt{feature.Volume} & 712.5 \\
+2 & \texttt{feature.Volume} & 725.0 \\
+\bottomrule
+\end{tabular}
+\caption{Synthetic landscape with no schedule. The first three rows are the values the release
+documents for this landscape.}
+\end{table}
+
+The values match the documented ones exactly. The first row is the pre-simulation snapshot; the
+second is the first simulation year; the third shows growth applied to both fragments.
+
+Applying the clearcut treatment to block 1 in the first year shows the second behaviour the design
+depends on. Fragment 1 leaves the natural track, so the natural-track feature account drops and a
+product account appears in the same year:
+
+\begin{table}[!h]
+\centering
+\begin{tabular}{rlr}
+\toprule
+Offset & Account & Value \\
+\midrule
+$-1$ & \texttt{feature.Volume} & 700.0 \\
+0 & \texttt{feature.Volume} & 340.0 \\
+0 & \texttt{product.Volume} & 360.0 \\
+1 & \texttt{feature.Volume} & 360.0 \\
+\bottomrule
+\end{tabular}
+\caption{Synthetic landscape with a clearcut on block 1 at offset 0. The documented value for
+\texttt{feature.Volume} at offset 0 is 340.0.}
+\end{table}
+
+The example is small, and it is chosen because its expected values are published with the release.
+It demonstrates the parts of the design that matter for the claim: a dataset compiles from a recipe
+and fragments, the simulator aggregates fragments to blocks at runtime, a treatment moves a fragment
+between tracks and changes both the feature and the product accounts, and the run is reproducible
+from its inputs.
+
+\section{Impact}
+
+WS4 changes which questions can be asked of a forest estate, because spatial constraints participate
+in the optimization instead of filtering its output afterwards. Three kinds of question become
+tractable in one model: how adjacency and maximum opening size trade against wood flow; how patch
+structure and core area trade against harvest volume; and how road access and haul cost change which
+stands are worth harvesting at all. In an aspatial-then-allocate workflow, each of those is a
+post-processing question about a schedule that was optimized without them.
+
+The software also changes daily practice for the group that builds it. A model is a dataset with a
+manifest rather than a directory of inputs, so a run can be validated, inspected, and repeated.
+Accounts are written per offset, so a schedule can be audited year by year rather than summarized.
+The command line is scriptable, which is what lets an automated agent operate the model and report
+results with evidence.
+
+Use inside the intended user group is real and citable. Seven public repositories in the
+organization depend on WS4, and five of them are model instances for named forest estates: Great
+Bear Rainforest North and South, the Revelstoke TSA, the North Island TSA, and the North Island area
+of interest. A public woodlot planning portal is built on it, and a carbon lookup client is used by
+its carbon accounts.
+
+Use outside that group is small, and the paper states it plainly. The package recorded 25 downloads
+in the month before submission, one in the week before, and none in the day before. The repository
+has one star and no forks. Four of the 933 issues in its tracker were opened by accounts other than
+the maintainer's. On that evidence the software is a tool in active use by its own group and
+released for others, not a package with an external user community.
+
+The near-term significance follows from the instances rather than from the download counts. Each
+public instance is a complete, inspectable model of a real forest estate, with its inventory, its
+recipe, and its provenance. That makes the model reproducible by a reader who has never met the
+authors, which is the step that turns a lab tool into a research instrument.
+
+\todo{When one of the group's WS4 research manuscripts is published, cite it here with its DOI. Until
+then this section makes no claim about published research results.}
+
+\section{Conclusions}
+
+WS4 is a forest estate model in which spatial structure is part of the model rather than a
+post-processing step. Fragments are the decision units, blocks aggregate them at runtime, and
+adjacency, patch structure, and road access are enforced inside simulation and optimization. The
+compiled dataset is the contract between ingestion and execution, which makes runs inspectable and
+repeatable. The command-line interface covers the loop from building a dataset to reporting on a run,
+and the illustrative example reproduces the values that the release documents for its own test
+landscape. The software is in active use inside its own group, through seven public dependent
+repositories and five public model instances, and its use outside that group is small. It is
+released under Apache-2.0 so that others can build on it.
+
+\section*{Acknowledgements}
+
+\todo{The author supplies the funders and the grants. No funding statement exists in the software
+repository, so there is nothing to carry forward.}
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+
+The author used an AI coding agent, OpenCode with the MiniMax M4 model, in the preparation of this
+manuscript: to draft and revise the text, to check the software's documented behaviour against the
+published release, and to run the illustrative example. The same kind of agent was used, under the
+author's direction, in the development of the software that this paper describes. The author
+reviewed and edited the agent's output, ran the verification described in the paper, and takes
+responsibility for the accuracy and integrity of the work. The agent is not an author and is not
+cited as one.
+
+\begin{thebibliography}{00}
+
+\bibitem{ws3}
+G. Paradis and the UBC FRESH Lab, WS3: Wood Supply Simulation System, \url{https://github.com/UBC-FRESH/ws3}.
+
+\bibitem{jaffray2026}
+R. Jaffray et al., Forest harvesting operational planning tools: a systematic review, International
+Journal of Forest Engineering, 2026, \url{https://doi.org/10.1080/14942119.2026.2662184}.
+
+\end{thebibliography}
+
+\end{document}
