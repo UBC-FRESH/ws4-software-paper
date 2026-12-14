@@ -110,8 +110,8 @@ Goal: confirm the details of the SoftwareX decision, and fix the scope, the auth
   - [x] Triage the related work, including the lab's 2026 review of forest harvesting operational planning tools
   - [x] List the claims the paper will not make
 - [ ] P1.3 Decide authorship and the acknowledgements (#15)
-  - [ ] Apply the lab's co-authorship guidelines, which the maintainer supplies
-  - [ ] Confirm that every co-author agrees to be listed
+  - [x] Apply the lab's co-authorship guidelines, which the maintainer supplies
+  - [x] Confirm that every co-author agrees to be listed
   - [ ] Record the contributions in CRediT terms, and the acknowledgements
 - [ ] P1.4 Choose the manuscript license and the repository license (#16)
   - [ ] Choose the license for the paper text, which the venue publishes under CC BY or CC BY-NC

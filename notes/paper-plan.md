@@ -132,9 +132,9 @@ charge of USD 1,920 is budgeted instead.
 
 1. Is a companion domain paper wanted later, for the forestry audience and for a comparison with
    existing protocols? It would strengthen this paper's impact section rather than compete with it.
-2. Who are the authors, and who is acknowledged? The lab's co-authorship guidelines govern this, and
-   the agent could not read the guidelines document in the workspace. P1.3 needs the maintainer to
-   supply the applicable version.
+2. Who is acknowledged? The author list is settled: the maintainer is the sole author, stated on
+   2026-12-14 and recorded in `notes/authorship.md`. The acknowledgements, the funders, and the
+   check on the two other accounts that appear in the WS4 repository are still open.
 3. Which funders and grants are acknowledged?
 4. How is the article processing charge funded?
 5. Which release does the paper describe: `v0.2.0`, or a later release made during P2?
