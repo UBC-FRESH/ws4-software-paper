@@ -62,6 +62,7 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - The decision was made during Phase 0's queued state, so it is recorded now and P1.1's checkbox stays open until its remaining subtasks are done: the metrics from the primary sources, the generative AI declaration, the article processing charge funding, and the confirmation of ADR 0002.
 
 
-## 2026-12-14 — P4.3 scientific redevelopment
+## 2026-12-14
 
 - Reframed `paper/paper.tex`, documented alternative venue and experiment plan in `notes/review/scientific-redevelopment.md`, corrected the claim language and logged the review. Existing numerical evidence retained; no new simulations or source-code audit. Static citation and environment checks passed. Local dashboard and LaTeX compilation not run; CI and maintainer review pending. No phase closure or venue change.
+- P4.3 Initial CI run `49423023501` failed because this changelog heading did not conform to the required date-only format. Corrected the heading without changing any quality gate; replacement CI is pending.
