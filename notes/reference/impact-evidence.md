@@ -40,6 +40,29 @@ are not listed here, because this repository is public and they cannot be cited 
 | Issues opened against WS4 | 933 | `gh api "search/issues?q=repo:UBC-FRESH/ws4+type:issue&per_page=1"` | 2026-12-12 |
 | Issues authored by accounts other than the maintainer | 4 | The same search, across all pages | 2026-12-14 |
 
+## Published work that names WS4
+
+| Item | Value |
+| --- | --- |
+| Paper | Paradis, G. (2026). WS3: An open-source Python framework for integrated simulation and optimization of forest landscape and wood supply systems |
+| Journal | Ecological Informatics |
+| DOI | `10.1016/j.ecoinf.2026.103688`, confirmed through the Crossref API on 2026-12-14 |
+| What it says about WS4 | Its spatial representation is a post-hoc raster allocation step that does not enforce adjacency, road-building, or block-shape constraints; those dynamics are the motivation for ongoing spatial extensions, naming the WS4 prototype; users who need spatial optimisation should treat WS3 as an engine that feeds specialised spatial tools |
+
+The sentence was read in the EarthArXiv preprint of the same paper, dated 2025-10-22, because the
+published version is behind a paywall. The claim it supports is attributed to the published version
+in the manuscript.
+
+## Searches that found no study using WS4
+
+| Search | Result | Date |
+| --- | --- | --- |
+| Crossref bibliographic query for a WS4 spatially explicit forest estate model | No relevant work | 2026-12-14 |
+| Crossref bibliographic query for WS4 with fragments and blocks | No relevant work | 2026-12-14 |
+| Crossref bibliographic query for the Wood Supply Simulation System, spatially explicit | No relevant work | 2026-12-14 |
+| Web search for a published paper using WS4 | Only the WS3 paper above | 2026-12-14 |
+| Web search for a WS4 preprint on EarthArXiv or arXiv | No relevant work | 2026-12-14 |
+
 ## What this means for the paper
 
 - **Use inside the intended user group is real and citable**: seven public repositories depend on

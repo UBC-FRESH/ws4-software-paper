@@ -1,0 +1,10 @@
+case,offset,account,value
+no schedule,-1,feature.Volume,700.0
+no schedule,0,feature.Volume,700.0
+no schedule,1,feature.Volume,712.5
+no schedule,2,feature.Volume,725.0
+clearcut on block 1 at offset 0,-1,feature.Volume,700.0
+clearcut on block 1 at offset 0,0,feature.Volume,340.0
+clearcut on block 1 at offset 0,0,product.Volume,360.0
+clearcut on block 1 at offset 0,1,feature.Volume,360.0
+clearcut on block 1 at offset 0,2,feature.Volume,380.0

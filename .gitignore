@@ -38,9 +38,10 @@ Thumbs.db
 # Editor checkpoints
 .ipynb_checkpoints/
 
-# LaTeX build artifacts
+# LaTeX build artifacts (the figure PDFs are sources, not build output)
 paper/*.aux
 paper/*.log
 paper/*.out
-paper/*.pdf
+paper/paper.pdf
 paper/*.synctex.gz
+paper/*.spl

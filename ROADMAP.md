@@ -13,7 +13,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 | P0 Bootstrap | #1 | `feature/p0-bootstrap` | complete |
 | P1 Scope and design | #2 | `feature/p1-scope-design` | complete |
 | P2 Evidence and readiness | #3 | `feature/p2-evidence-readiness` | complete |
-| P3 Manuscript | #4 | `feature/p3-manuscript` | planned |
+| P3 Manuscript | #4 | `feature/p3-manuscript` | complete |
 | P4 Internal review | #5 | `feature/p4-internal-review` | planned |
 | P5 Submission and review | #6 | `feature/p5-submission` | planned |
 | P6 Publication and maintenance | #7 | `feature/p6-publication` | planned |
@@ -168,38 +168,38 @@ Acceptance criteria:
 
 Parent issue: #4
 Branch: `feature/p3-manuscript`
-Status: planned
+Status: complete
 
 Goal: write the Original Software Publication in the journal's template, with every claim traced to a record.
 
-- [ ] P3.1 Draft the motivation and significance section
-  - [ ] Write the scientific background and the exact problems the software solves
-  - [ ] Describe the experimental setting, meaning how a user works with WS4
-  - [ ] Introduce the related work, citing the domain literature
-- [ ] P3.2 Draft the software description section
-  - [ ] Describe the architecture, with a pictorial overview
-  - [ ] Present the major functionalities
-  - [ ] Add the sample code snippets that help a reader
-- [ ] P3.3 Build the illustrative example
-  - [ ] Write up the example that P2.4 ran, with its recorded output
-  - [ ] Produce the figures the example needs
-  - [ ] Check that a reader can reproduce it from the repository
-- [ ] P3.4 Draft the impact section
-  - [ ] List the new research questions the software enables
-  - [ ] Show how it improves existing questions, citing publications that use it
-  - [ ] Record how widespread the use is, inside and outside the intended user group
-- [ ] P3.5 Draft the conclusions, the abstract, and the keywords
-  - [ ] Write the mandatory conclusions section
-  - [ ] Write the abstract of about 100 words, and the keywords
-  - [ ] Check the word count against the 4,000-word limit
-- [ ] P3.6 Complete the code metadata table and the reference list
-  - [ ] Fill the mandatory metadata table, including the support email and the documentation link
-  - [ ] Build the reference list and check the citation style
-  - [ ] Check that every reference is cited and every citation resolves
-- [ ] P3.7 Assemble the paper in the template
-  - [ ] Keep to six figures and six pages of main text
-  - [ ] Assemble the manuscript in the journal's template
-  - [ ] Check that the five sections and the metadata table are present
+- [x] P3.1 Draft the motivation and significance section (#26)
+  - [x] Write the scientific background and the exact problems the software solves
+  - [x] Describe the experimental setting, meaning how a user works with WS4
+  - [x] Introduce the related work, citing the domain literature
+- [x] P3.2 Draft the software description section (#27)
+  - [x] Describe the architecture, with a pictorial overview
+  - [x] Present the major functionalities
+  - [x] Add the sample code snippets that help a reader
+- [x] P3.3 Build the illustrative example (#28)
+  - [x] Write up the example that P2.4 ran, with its recorded output
+  - [x] Produce the figures the example needs
+  - [x] Check that a reader can reproduce it from the repository
+- [x] P3.4 Draft the impact section (#29)
+  - [x] List the new research questions the software enables
+  - [x] Show how it improves existing questions, citing publications that use it
+  - [x] Record how widespread the use is, inside and outside the intended user group
+- [x] P3.5 Draft the conclusions, the abstract, and the keywords (#30)
+  - [x] Write the mandatory conclusions section
+  - [x] Write the abstract of about 100 words, and the keywords
+  - [x] Check the word count against the 4,000-word limit
+- [x] P3.6 Complete the code metadata table and the reference list (#31)
+  - [x] Fill the mandatory metadata table, including the support email and the documentation link
+  - [x] Build the reference list and check the citation style
+  - [x] Check that every reference is cited and every citation resolves
+- [x] P3.7 Assemble the paper in the template (#32)
+  - [x] Keep to six figures and six pages of main text
+  - [x] Assemble the manuscript in the journal's template
+  - [x] Check that the five sections and the metadata table are present
 
 Acceptance criteria:
 
