@@ -13,7 +13,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 | P0 Bootstrap | #1 | `feature/p0-bootstrap` | complete |
 | P1 Scope and design | #2 | `feature/p1-scope-design` | complete |
 | P2 Evidence and readiness | #3 | `feature/p2-evidence-readiness` | complete |
-| P3 Manuscript | #4 | `feature/p3-manuscript` | active |
+| P3 Manuscript | #4 | `feature/p3-manuscript` | complete |
 | P4 Internal review | #5 | `feature/p4-internal-review` | planned |
 | P5 Submission and review | #6 | `feature/p5-submission` | planned |
 | P6 Publication and maintenance | #7 | `feature/p6-publication` | planned |
@@ -168,7 +168,7 @@ Acceptance criteria:
 
 Parent issue: #4
 Branch: `feature/p3-manuscript`
-Status: active
+Status: complete
 
 Goal: write the Original Software Publication in the journal's template, with every claim traced to a record.
 

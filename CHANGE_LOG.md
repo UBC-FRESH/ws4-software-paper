@@ -41,6 +41,8 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - P3.6 The reference list cites the published WS3 paper and the published review, with DOIs confirmed through Crossref.
 - P3.7 The manuscript compiles with the publisher's document class, generated from the CTAN package, in nine pages.
 - P2.3 All five Phase 2 tasks are complete.
+- All seven Phase 3 tasks are complete, and the close-out report is `notes/reports/p3-closeout.md`.
+- Phase 3 is recorded as complete in this commit. The merge of pull request #33 and the close of issue #4 follow immediately.
 - Phase 2 is recorded as complete in this commit. The merge of pull request #25 and the close of issue #3 follow immediately. The close-out report is `notes/reports/p2-closeout.md`.
 - P2.3 Opened `UBC-FRESH/ws4#1457` for the support email, which the maintainer supplied as `gregory.paradis@ubc.ca`. The change belongs to that repository's own workflow.
 - P2.4 Ran the synthetic landscape end to end from a clean environment against `v0.2.0`. The run reproduced the documented values exactly, and the record is `notes/reference/verification-run.md`. The route-event cache speedup is dropped from the paper, because it could not be re-measured here.
