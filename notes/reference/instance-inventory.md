@@ -83,7 +83,35 @@ Three optimisation runs were made on TSA27, the smallest instance, with the publ
 The band targets are in the run directory used for the search, and the before and after profiles are
 in `paper/search_results.csv`.
 
+## The spatial run
+
+WS4 prices spatial rules in the objective: a run supplies a block topology and the search prices
+opening size, green-up, and core area on every candidate move, alongside the account targets.
+
+- The topology was built by `paper/build_topology.py` from the instance's own geometry,
+  `tsa27_model_universe_official.gpkg`, which is in a projected metric coordinate system. It holds
+  8,144 blocks and 5,355 touching edges, in the `src_block,dst_block,distance_m` format WS4 reads.
+- The run used the same warm start and band targets as the search above, with a 40 ha maximum
+  opening, a ten-year green-up interval, and a spatial weight of 1.0.
+
+| Measure | Shipped schedule | After 20,000 iterations |
+| --- | --- | --- |
+| Objective, targets plus spatial penalty | 3,275,570 | 1,530,921 |
+| Blocks scheduled | 1,449 | 2,054 |
+| Violations | 109, of which 93 opening and 16 green-up | 54, all opening |
+| Total violating area | 11,573.5 ha | 8,514.9 ha |
+| Largest opening | 1,148.4 ha | 1,148.4 ha |
+| Run time | not applicable | 73.6 s |
+
+The search removes every green-up violation and cuts the violating area by 26 percent. It does not
+remove the largest opening, because the run prices the rule rather than repairing it; the violations
+are listed in the constraint report, and the repair strategy is available and disabled by default.
+
 ## What is not yet shown
+
+- A bound on solution quality. The runs report penalties and violations, not an optimality gap.
+- Patch-size, spread-connectivity, and route targets in a run. They are configured the same way as
+  the opening and green-up rules, and this paper does not exercise them.## What is not yet shown
 
 - The topology-aware operators. They need a block topology file, which these instances do not ship,
   so the search runs exercised the schedule operators and the target evaluator, not the adjacency

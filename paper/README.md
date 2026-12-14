@@ -59,7 +59,10 @@ search produced.
 | TSA02's harvest by species group, 62.0 million m$^3$ over the century | `paper/species_mix.csv` |
 | TSA27's search: 20,000 iterations, 10.3 s, penalty 3.27 down to 1.52 million m$^3$, worst decade 5.39 down to 3.89, blocks 1,449 up to 2,074 | `paper/search_results.csv` and `notes/reference/instance-inventory.md` |
 | The from-scratch search reaches 91 blocks in 200 iterations | `notes/reference/instance-inventory.md` |
-| The topology-aware operators need a block topology the instances do not ship | The same record, and `ws4 simulate --help` |
+| The spatial rules are priced in the objective over a block topology | `notes/reference/instance-inventory.md`, `paper/build_topology.py`, and the optimiser documentation |
+| The TSA27 topology has 8,144 blocks and 5,355 touching edges | The build script and the instance geometry |
+| The spatial run cuts violations from 109 to 54, removes every green-up violation, and reduces violating area by 26 percent | The spatial run record in `notes/reference/instance-inventory.md` |
+| The topology-aware operators ship at weight zero | The optimiser documentation and `ws4 optimize --help` |
 | WS3's spatial representation is a post-hoc allocation, and the WS3 paper names the WS4 prototype | The WS3 paper, DOI `10.1016/j.ecoinf.2026.103688`, read in its preprint |
 | The review's 23 studies, their site-specificity, and the absence of independent validation | The review, DOI `10.1080/14942119.2026.2662184`, read in its preprint |
 | The 2024 review's method mix, its three drawbacks of exact techniques, its heuristic challenges, and its silence on software | `notes/reference/baskent2024-positioning.md`, read from the publisher PDF supplied by the maintainer |

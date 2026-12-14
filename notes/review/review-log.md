@@ -135,6 +135,24 @@ description, three limits in the results section measured against the review's a
 the impact section, and the reference. The paper claims the alignment and states the gaps: no
 optimality gap, default parameters, a single-service objective, and no topology-aware moves.
 
+## The spatial-rules correction
+
+The maintainer challenged three limits in the results section and the fourth, which said the paper
+had no topology-aware moves. The challenge was correct on all four.
+
+| What the draft said | What is true |
+| --- | --- |
+| "We report no optimality gap" | Accurate, but stated as a limit rather than as what the run reports. The runs report penalties and violations; a bound would need the exact lane, which the paper does not use |
+| "The runs used default parameters" | The parameters are recorded in the run manifest, so the run repeats. Not tuning them is not a defect |
+| "A single-service objective" | The runs optimise a harvest band; the objective carries many accounts and targets, and the spatial run adds opening and green-up rules |
+| "No topology-aware moves" | Wrong framing. Spatial structure enters the objective through accounts, targets, and state penalties; the topology-aware operators are an optional accelerator that ships disabled |
+
+The topology-aware operators exist because a move that changes a patch-shaped set can reach
+configurations that single-block moves reach slowly. They ship at weight zero because the simplest
+design that works is the objective carrying the structure. The paper now says that, and the claim is
+demonstrated: a topology was built from the instance's own geometry, and the search removed every
+green-up violation and cut the violating area by 26 percent with plain moves.
+
 ## What is still open
 
 - The human fresh-eyes test, which the agent cannot run.

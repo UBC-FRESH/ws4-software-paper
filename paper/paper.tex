@@ -223,12 +223,12 @@ with its own weight, priority, and shape. A schedule is scored by the penalties 
 outside those bands, and the search minimises the weighted total. Because the evaluator prices a
 candidate move incrementally, a large instance can be searched without rebuilding the model.
 
-The operators are \texttt{toggle}, \texttt{shift}, \texttt{swap}, large-neighbourhood search
-\citep{shaw1998}, and three topology-aware operators, \texttt{cluster}, \texttt{merge}, and
-\texttt{split}, which move a patch-shaped set of blocks at once and therefore require a block
-topology. The move set is exposed rather than fixed, because the review of the field reports that
-heuristic results are sensitive to the types of decision choices or moves and to the parameters used
-\citep{baskent2024}. The engines are simulated annealing \citep{kirkpatrick1983}, tabu search
+The operators are \texttt{toggle}, \texttt{shift}, \texttt{swap}, and large-neighbourhood search
+\citep{shaw1998}. Three further operators, \texttt{cluster}, \texttt{merge}, and \texttt{split},
+move a patch-shaped set of blocks at once; they ship at weight zero, because the spatial rules live
+in the objective rather than in the move set. The move set is exposed rather than fixed, because the
+review of the field reports that heuristic results are sensitive to the types of decision choices or
+moves and to the parameters used \citep{baskent2024}. The engines are simulated annealing \citep{kirkpatrick1983}, tabu search
 \citep{glover1989}, iterated local search, and threshold accepting. A run may use several starts,
 serial or across a process pool, and keeps the best. Stochastic search records its seed, and the run
 directory records the schedule, the target report, and the search telemetry, so a search can be
@@ -368,18 +368,30 @@ already zero, even though one decade still harvested 5.39 million m$^3$ against 
 minimum. Adding an upper bound turned the same schedule into a problem with something to solve, and
 the search spent its iterations flattening the profile rather than filling it.
 
-Three limits are worth stating, and they are the ones a review of the field would expect. First, we
-report no optimality gap: the review names the assessment of heuristic solution quality as a central
-open challenge \citep{baskent2024}, and although WS4 carries an exact lane that could bound a
-solution, this paper does not use it. Second, the runs used default parameters, and the same review
-names parameter determination as the other central challenge. Third, a search from an empty schedule
-does not get far in a short run: 200 iterations produced 91 scheduled blocks against a target that needs more than a thousand,
-with penalties above two million m$^3$ in every decade. The realistic use is to improve a schedule
-that already exists, which is what the warm start does. Second, the topology-aware operators, which
-are the ones that move patch-shaped sets of blocks, need a block topology file that these instances
-do not ship, so this run exercised the schedule operators and the target evaluator rather than the
-adjacency machinery. The claim that adjacency participates in optimisation therefore rests on the
-design and the operator set, not on the run reported here.
+Two things about these runs need saying plainly. We report penalties and violations, not a bound, so
+we make no claim about how close a schedule is to optimal; the review of the field names that
+assessment as a central open challenge \citep{baskent2024}, and WS4's exact lane could supply a bound
+that this paper does not use. And a search from an empty schedule does not get far in a short run:
+200 iterations produced 91 scheduled blocks against a target that needs more than a thousand, with
+penalties above two million m$^3$ in every decade. The realistic use is to improve a schedule that
+already exists, which is what the warm start does.
+
+Spatial structure enters the objective, not the move set. A run supplies a block topology, and the
+search then prices opening size, green-up, and core area on every candidate move, alongside the
+account targets. Patch-size, spread-connectivity, and route accounts and targets are configured the
+same way. The topology-aware move operators, which rechoose a connected cluster or merge and split
+patches, ship disabled: the objective already carries the structure, and a move that changes a
+patch-shaped set is an accelerator rather than a requirement.
+
+We built a topology for TSA27 from the instance's own geometry, 8,144 blocks and 5,355 touching
+edges, and ran the same warm-started search with a 40 ha maximum opening and a ten-year green-up
+interval. The shipped schedule violates the rules 109 times, 93 of them opening size and 16 green-up,
+over 11,574 hectares. After 20,000 iterations the search removes every green-up violation, cuts the
+opening violations from 93 to 54, and reduces the violating area by 26 percent, at a cost of 74
+seconds rather than 10. It does not remove the largest opening, 1,148 hectares, because the run
+prices the rule rather than repairing it. That is a deliberate default: the violations are listed in
+the constraint report, and a user who wants the rules enforced rather than priced enables the repair
+strategy.
 
 \subsection{Run time}
 
@@ -418,7 +430,7 @@ TRIM aggregate inventory into supply \citep{tedder1987}; conservation planning t
 prioritise spatial allocation \citep{ball2009}; landscape simulation frameworks such as Ocelet model
 processes on graphs \citep{degenne2016}; multi-criteria decision support systems optimise the spatial
 distribution of management \citep{suzuki2010}; and pattern metrics such as FRAGSTATS quantify
-landscape structure \citep{mcgarigal1995,mcgarigal2012}. WS4's niche is estate-level scheduling and
+landscape structure \citep{mcgarigal1995}. WS4's niche is estate-level scheduling and
 optimisation under spatial constraints, with the compiled dataset as the contract between ingestion
 and execution. It is complementary to a growth and yield model rather than a substitute for one: the
 curves come from outside, and the model consumes them.
@@ -608,10 +620,6 @@ distribution of forest management, Journal of Forest Planning 16 (2010).
 \bibitem{wang2022}
 J. Wang, Harvest scheduling and carbon sequestration, in: Forest and Biomass Harvest and Logistics
 (2022). \url{https://doi.org/10.1007/978-3-031-12946-9_18}.
-
-\bibitem{mcgarigal2012}
-K. McGarigal, Landscape pattern metrics, in: Encyclopedia of Environmetrics (2012).
-\url{https://doi.org/10.1002/9780470057339.val006.pub2}.
 
 \end{thebibliography}
 
