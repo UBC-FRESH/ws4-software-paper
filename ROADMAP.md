@@ -14,7 +14,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 | P1 Scope and design | #2 | `feature/p1-scope-design` | complete |
 | P2 Evidence and readiness | #3 | `feature/p2-evidence-readiness` | complete |
 | P3 Manuscript | #4 | `feature/p3-manuscript` | complete |
-| P4 Internal review | #5 | `feature/p4-internal-review` | planned |
+| P4 Internal review | #5 | `feature/p4-internal-review` | active |
 | P5 Submission and review | #6 | `feature/p5-submission` | planned |
 | P6 Publication and maintenance | #7 | `feature/p6-publication` | planned |
 
@@ -212,23 +212,23 @@ Acceptance criteria:
 
 Parent issue: #5
 Branch: `feature/p4-internal-review`
-Status: planned
+Status: active
 
 Goal: have the paper reviewed by people who did not write it, before it is submitted.
 
-- [ ] P4.1 Check the draft against the journal's template and guide
+- [ ] P4.1 Check the draft against the journal's template and guide (#34)
   - [ ] Walk the hard requirements in `notes/reference/softwarex-requirements.md` item by item
   - [ ] Record the evidence for each item in `notes/`
   - [ ] List the items that are not yet satisfied
-- [ ] P4.2 Run a fresh-eyes install and usage test
+- [ ] P4.2 Run a fresh-eyes install and usage test (#35)
   - [ ] Ask a colleague who is not an author to install WS4 and run the documented example
   - [ ] Record what confused them, in their words
   - [ ] Fix each problem in `UBC-FRESH/ws4`, or record why it stays
-- [ ] P4.3 Run the co-author review
+- [ ] P4.3 Run the co-author review (#36)
   - [ ] Circulate the draft together with the evidence records
   - [ ] Collect the comments in one place
   - [ ] Record the decision for each comment
-- [ ] P4.4 Revise the manuscript and record the review log
+- [ ] P4.4 Revise the manuscript and record the review log (#37)
   - [ ] Apply the accepted changes
   - [ ] Re-run the claim check after the revision
   - [ ] Record the review log in `notes/`
