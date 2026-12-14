@@ -29,8 +29,8 @@ afterwards, so spatial constraints cannot trade against the objective. WS4 makes
 model: fragments are the decision units, blocks aggregate them at runtime, and adjacency, patch
 structure, and road access are enforced inside simulation and optimisation. We describe the design
 and report results on eight compiled British Columbia timber supply areas, from 11,880 to 1,131,884
-fragments. Six hold even flow within 1.2 percent of target across a century, and a search run cuts
-the worst decade of a shipped schedule by 28 percent in ten seconds.
+compiled fragments. Six hold even flow within 1.2 percent of target across a century, and a search
+run cuts the worst decade of a shipped schedule by 28 percent in ten seconds.
 \end{abstract}
 
 \begin{keyword}
@@ -126,8 +126,9 @@ be inspected, validated, and rebuilt.
 
 The contribution of this paper is threefold. First, we describe the design that makes spatial
 structure part of the model rather than a filter on its output. Second, we report results on eight
-compiled timber supply areas in British Columbia, from 11,880 to 1,131,884 fragments and from 51,454
-to 1,660,053 hectares, simulated over a century. Third, we report a search run that improves a
+compiled timber supply areas in British Columbia, whose compiled datasets hold from 11,880 to
+1,131,884 fragments and cover from 216,217 to 5,741,212 hectares, of which 51,454 to 1,660,053
+hectares are managed, simulated over a century. Third, we report a search run that improves a
 shipped schedule on a real instance, and we state plainly what the search does not yet do.
 
 The experimental setting is a four-step loop. The user compiles a dataset from a recipe and a
@@ -248,32 +249,44 @@ small.
 We simulated eight compiled timber supply areas with the published release, each with its own
 official schedule, over a 100-year horizon. The instances are British Columbia timber supply areas
 compiled from the provincial vegetation resource inventory and the timber harvestable land base, and
-they span two orders of magnitude in size (Table~\ref{tab:instances}). Together they hold 2.6
-million fragments and 4.9 million hectares of managed forest. Each schedule is decadal: treatments
+they span two orders of magnitude in size (Table~\ref{tab:instances}). Together the compiled
+datasets hold 2.6 million fragments covering 12.0 million hectares, of which 4.9 million hectares are
+managed.
+
+Two size measures need care. The compiled fragment count is not the inventory polygon count: these
+instances' own fragment inventories hold 1.54 million polygons, and compilation derives 2.60 million
+model fragments from them, so a compiled dataset can hold more fragments than the inventory it came
+from. And the dataset area is not the managed area: TSA27's dataset covers 216,217 hectares, of which
+51,454 are managed, because the rest is outside the harvestable land base. We report both, because a
+reader who multiplies fragments by area will otherwise draw the wrong conclusion about scale. Each schedule is decadal: treatments
 are assigned at offsets 0, 10, 20, and so on to year 90, and the harvest reported for a decade is
 the volume removed in that period.
 
 \begin{table}[!h]
 \centering
-\small
-\begin{tabular}{lrrrrrrr}
+\footnotesize
+\begin{tabular}{lrrrrrrrr}
 \toprule
-Instance & Fragments & Area (ha) & Standing (Mm$^3$) & Target (m$^3$/yr) & Achieved (m$^3$/yr) & Deviation & Run (s) \\
+Instance & Compiled & Source & Dataset & Managed & Standing & Target & Achieved & Dev. \\
+        & fragments & polygons & area (ha) & area (ha) & (Mm$^3$) & (m$^3$/yr) & (m$^3$/yr) & \\
 \midrule
-TSA27 & 11,880 & 51,454 & 38.6 & 225,000 & 225,112--538,836 & 139.5\% & 1.5 \\
-TSA31 & 26,911 & 93,152 & 47.9 & 368,276 & 368,628--401,042 & 8.9\% & 4.5 \\
-TSA02 & 70,103 & 272,286 & 111.2 & 619,746 & 619,761--622,324 & 0.42\% & 4.8 \\
-TSA18 & 120,881 & 592,687 & 212.1 & 1,200,000 & 1,200,016--1,206,890 & 0.57\% & 7.1 \\
-TSA23 & 186,383 & 670,372 & 248.8 & 967,805 & 967,921--971,057 & 0.34\% & 12.5 \\
-TSA13 & 253,933 & 168,501 & 61.9 & 550,000 & 550,008--556,185 & 1.12\% & 17.1 \\
-TSA29 & 796,532 & 1,660,053 & 627.6 & 2,937,509 & 2,937,580--2,956,536 & 0.65\% & 84.8 \\
-TSA08 & 1,131,884 & 1,432,269 & 315.1 & 2,582,350 & 2,582,352--2,583,118 & 0.03\% & 53.9 \\
+TSA27 & 11,880 & 8,144 & 216,217 & 51,454 & 38.6 & 225,000 & 225,112--538,836 & 139.5\% \\
+TSA31 & 26,911 & 15,130 & 266,646 & 93,152 & 47.9 & 368,276 & 368,628--401,042 & 8.9\% \\
+TSA02 & 70,103 & 70,073 & 406,433 & 272,286 & 111.2 & 619,746 & 619,761--622,324 & 0.42\% \\
+TSA18 & 120,881 & 90,680 & 805,857 & 592,687 & 212.1 & 1,200,000 & 1,200,016--1,206,890 & 0.57\% \\
+TSA23 & 186,383 & 136,401 & 839,789 & 670,372 & 248.8 & 967,805 & 967,921--971,057 & 0.34\% \\
+TSA13 & 253,933 & 126,976 & 675,024 & 168,501 & 61.9 & 550,000 & 550,008--556,185 & 1.12\% \\
+TSA29 & 796,532 & 527,992 & 3,098,168 & 1,660,053 & 627.6 & 2,937,509 & 2,937,580--2,956,536 & 0.65\% \\
+TSA08 & 1,131,884 & 565,942 & 5,741,212 & 1,432,269 & 315.1 & 2,582,350 & 2,582,352--2,583,118 & 0.03\% \\
 \bottomrule
 \end{tabular}
-\caption{Eight compiled instances simulated over 100 years with their official schedules. Achieved
-is the range of annual harvest across the ten decades, obtained by dividing each decade's harvest by
-its ten-year width. Deviation is the largest absolute difference between an annual value and the
-target, as a percentage of the target.}
+\caption{Eight compiled instances simulated over 100 years with their official schedules. Compiled
+fragments are the rows of the compiled dataset, which is what the model simulates; source polygons
+are the rows of the instance's own fragment inventory, from which the dataset was compiled. Dataset
+area is the sum of the compiled fragment areas; managed area is the harvestable portion reported by
+the instance. Achieved is the range of annual harvest across the ten decades, obtained by dividing
+each decade's harvest by its ten-year width. Deviation is the largest absolute difference between an
+annual value and the target, as a percentage of the target.}
 \label{tab:instances}
 \end{table}
 
@@ -351,8 +364,8 @@ design and the operator set, not on the run reported here.
 \subsection{Run time}
 
 Run time grows with instance size but not monotonically (Figure~\ref{fig:scaling}): the largest
-instance by fragments, TSA08 with 1.13 million fragments, simulates a century in 54 seconds, while
-TSA29, with 0.80 million fragments and twice the managed area, takes 85 seconds. The schedule size
+instance by fragments, TSA08 with 1.13 million compiled fragments, simulates a century in 39 seconds,
+while TSA29, with 0.80 million fragments and twice the managed area, takes 75 seconds. The schedule size
 does not explain it either, because TSA08 schedules 230,767 blocks against TSA29's 69,274. We did
 not isolate the factors, and we report the observation rather than a mechanism we did not test. What
 the runs do establish is the order of magnitude: a century of a real forest estate, with per-stratum
@@ -420,8 +433,8 @@ compiled dataset is the contract between ingestion and execution, which makes ru
 repeatable.
 
 The results reported here are from real forest estates rather than a fixture: eight compiled timber
-supply areas, 2.6 million fragments, 4.9 million hectares, simulated over a century in 1.5 to 85
-seconds each. Six hold even flow within 1.2 percent of target; two do not, and the per-decade
+supply areas, 2.6 million compiled fragments covering 12.0 million hectares, of which 4.9 million are
+managed, simulated over a century in 1.3 to 75 seconds each. Six hold even flow within 1.2 percent of target; two do not, and the per-decade
 accounts show why. A warm-started search brought nine of ten decades into a five percent band and cut
 the worst decade by 28 percent in ten seconds.
 

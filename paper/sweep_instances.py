@@ -80,6 +80,44 @@ def harvest_by_offset(product_csv: Path) -> dict[int, float]:
     return totals
 
 
+def dataset_area(dataset: Path) -> float:
+    """Sum the fragment areas of a compiled dataset.
+
+    Parameters
+    ----------
+    dataset : Path
+        The compiled dataset directory.
+
+    Returns
+    -------
+    float
+        The total area of the compiled fragments, in hectares.
+    """
+    table = pq.read_table(dataset / "fragments.parquet", columns=["area_ha"])
+    return float(sum(table.column("area_ha").to_pylist()))
+
+
+def source_fragment_count(instance: Path, name: str) -> int:
+    """Count the fragments in the instance's own source inventory.
+
+    Parameters
+    ----------
+    instance : Path
+        The instance directory.
+    name : str
+        Instance name, such as ``tsa02``.
+
+    Returns
+    -------
+    int
+        The number of rows in the source fragment file, or ``-1`` when the file is absent.
+    """
+    candidate = instance / "output" / f"{name}_ws4_fragments_official.parquet"
+    if candidate.exists():
+        return pq.read_metadata(candidate).num_rows
+    return -1
+
+
 def managed_area(account_csv: Path) -> float:
     """Read the managed area from a run's account values.
 
@@ -156,6 +194,8 @@ def run_instance(ws4: Path, workspace: Path, scratch: Path, name: str) -> dict[s
         "instance": name,
         "fragments": pq.read_metadata(dataset / "fragments.parquet").num_rows,
         "blocks": pq.read_metadata(dataset / "blocks.parquet").num_rows,
+        "source_fragments": source_fragment_count(instance, name),
+        "dataset_area_ha": round(dataset_area(dataset)),
         "managed_area_ha": round(managed_area(out / "account_values.csv")),
         "initial_standing_m3": round(float(summary["initial_managed_standing_m3"])),
         "target_m3_per_year": round(target),

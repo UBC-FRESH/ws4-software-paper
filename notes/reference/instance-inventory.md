@@ -18,8 +18,8 @@ was made to prove they work with the published release.
 | Blocks in the official schedule | 721 to 230,767 |
 | Schedule feasibility | All 34 summaries report `feasible: true` |
 
-Each instance directory holds `output/ws4_official/` with the compiled dataset, `output/schedules/`
-with the schedule, and `output/ws4_schedule_summary_official.json` with the summary read above.
+Managed area is the harvestable portion reported by each instance. It is not the area of the
+compiled dataset: for TSA27 the compiled dataset covers 216,217 ha, of which 51,454 ha are managed.
 
 ## The verified run
 
@@ -56,7 +56,19 @@ of the target across the horizon. A 20-year run of the same instance took 1.45 s
 Eight instances were run through `paper/sweep_instances.py`, which records one row per instance in
 `paper/instance_results.csv` and the per-decade harvest in `paper/flow_series.csv`. The instances
 are TSA27, TSA31, TSA02, TSA18, TSA23, TSA13, TSA29, and TSA08, chosen to span the size range. Run
-times range from 1.5 to 84.8 seconds for a 100-year horizon.
+times range from 1.3 to 75.5 seconds for a 100-year horizon.
+
+The results file records three size measures, and they are not interchangeable:
+
+| Measure | Meaning | Total across the eight |
+| --- | --- | --- |
+| Compiled fragments | rows of the compiled dataset, which is what the model simulates | 2,598,507 |
+| Source polygons | rows of each instance's own fragment inventory | 1,541,338 |
+| Dataset area | sum of the compiled fragment areas | 12,049,346 ha |
+| Managed area | the harvestable portion reported by the instance | 4,940,774 ha |
+
+A compiled dataset can hold more fragments than the inventory it was compiled from, so the compiled
+count must not be read as a polygon count.
 
 ## The search runs
 

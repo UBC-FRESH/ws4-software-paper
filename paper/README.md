@@ -54,7 +54,8 @@ search produced.
 | --- | --- |
 | The command line exposes fourteen commands | `notes/reference/verification-run.md` |
 | A dataset compiles to a manifest and Parquet tables, and validates | The same record |
-| Eight instances, their scale, their even-flow results, and their run times | `paper/instance_results.csv`, `paper/flow_series.csv`, and `notes/reference/instance-inventory.md` |
+| Eight instances, their compiled fragments, source polygons, dataset area, managed area, even-flow results, and run times | `paper/instance_results.csv`, `paper/flow_series.csv`, and `notes/reference/instance-inventory.md` |
+| A compiled dataset can hold more fragments than its source inventory | The same records; the source counts are read from each instance's own fragment file |
 | TSA02's harvest by species group, 62.0 million m$^3$ over the century | `paper/species_mix.csv` |
 | TSA27's search: 20,000 iterations, 10.3 s, penalty 3.27 down to 1.52 million m$^3$, worst decade 5.39 down to 3.89, blocks 1,449 up to 2,074 | `paper/search_results.csv` and `notes/reference/instance-inventory.md` |
 | The from-scratch search reaches 91 blocks in 200 iterations | `notes/reference/instance-inventory.md` |

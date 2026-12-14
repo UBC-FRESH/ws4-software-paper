@@ -98,6 +98,22 @@ Measured before and after:
 | Example | two fragments, 5 ha | eight real estates, 2.6 million fragments, 4.9 million hectares |
 | Optimiser evidence | none | three runs, with the limits stated |
 
+## Correction after the rebuild
+
+The maintainer challenged the reported fragment count for TSA27. The challenge was correct, and the
+check exposed two errors in the results table.
+
+| Error | What the table said | What the data says |
+| --- | --- | --- |
+| The area column was the managed area, presented as the instance area | "51,454 ha" for TSA27 | The compiled dataset covers 216,217 ha, of which 51,454 ha are managed |
+| The fragment count was the compiled dataset's count, presented as the instance's | "11,880 fragments" for TSA27 | The instance's own fragment inventory holds 8,144 polygons, and the compiled dataset holds 11,880 model fragments |
+
+The sweep script now records compiled fragments, source polygons, dataset area, and managed area as
+separate columns, the runs were repeated, and the table, the abstract, the results section, the
+conclusions, and the inventory note were corrected. The paper now states that a compiled dataset can
+hold more fragments than the inventory it was compiled from, and that dataset area and managed area
+are different measures.
+
 ## What is still open
 
 - The human fresh-eyes test, which the agent cannot run.
