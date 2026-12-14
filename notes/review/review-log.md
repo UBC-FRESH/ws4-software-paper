@@ -73,6 +73,31 @@ the CRediT roles, and the declaration that there are no competing interests. Bot
   across pages 3 to 9, and the references on page 10. The template asks that the word limit take
   priority over the page count, and the submission template may paginate differently.
 
+## The rebuild, P4.5 to P4.9
+
+The review found the draft below the standard of published SoftwareX papers, and the maintainer
+directed a rebuild. The comparison is `notes/review/benchmark-comparison.md`, the plan is
+`notes/manuscript-rebuild-plan.md`, and the outcome is recorded here.
+
+| Task | Outcome |
+| --- | --- |
+| P4.5 | The two-fragment example is gone. Eight real instances were swept and recorded in `paper/instance_results.csv` and `paper/flow_series.csv`, with two results figures |
+| P4.6 | Three search runs on TSA27 are recorded in `notes/reference/instance-inventory.md`, with a before-and-after figure. The paper states the two limits: a from-scratch search is slow, and the topology-aware operators were not exercised |
+| P4.7 | The reference list holds 25 verified works, every one cited, with two self-citations, against two self-citations out of two before |
+| P4.8 | The prose leads with results. The abstract states the scale and the search result, the impact section cites the field's own review, and the sentences that described the paper are gone |
+| P4.9 | The template check, the claim check, the figure script, and the compile were re-run on the rebuilt draft |
+
+Measured before and after:
+
+| Measure | Before | After |
+| --- | --- | --- |
+| Main text words | 2,240 | about 3,300 |
+| References | 2 | 25 |
+| Self-citations | 100 percent | 8 percent |
+| Figures | 2 | 5 |
+| Example | two fragments, 5 ha | eight real estates, 2.6 million fragments, 4.9 million hectares |
+| Optimiser evidence | none | three runs, with the limits stated |
+
 ## What is still open
 
 - The human fresh-eyes test, which the agent cannot run.

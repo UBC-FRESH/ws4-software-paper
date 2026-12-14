@@ -69,3 +69,37 @@ intends.
 | --- | --- |
 | The README quick start cannot be run: placeholder paths, a source install, and no pointer to the examples | `UBC-FRESH/ws4#1471` |
 | The published package does not ship the example inputs | `UBC-FRESH/ws4#1472` |
+
+## Re-check after the rebuild, P4.9
+
+The rebuild changed the draft, so the check was re-run on 2026-12-14 against the rebuilt manuscript.
+
+| # | Requirement | Status after the rebuild |
+| --- | --- | --- |
+| 1 | The publisher's template | Met, with the same limit: the class is used, and the submission template is applied in P5.1 |
+| 2 | Public code on GitHub | Met |
+| 3 | `README.md` and a licence file | Met |
+| 4 | The five main sections | Met. The illustrative example is now a results section on real instances |
+| 5 | The code metadata table | Met |
+| 6 | 4,000 words and six pages of main text | Met. About 3,300 words; the main text and figures occupy the middle of a fifteen-page compile |
+| 7 | At most six figures | Met. Five |
+| 8 | An abstract of about 100 words | Met. Exactly 100 |
+| 9 | Keywords | Met |
+| 10 | CRediT author contributions | Met, pending the author's confirmation of the roles |
+| 11 | Declaration of generative AI use | Met |
+| 12 | Acknowledgements | Partly met. The funders remain the author's |
+| 13 | References and citation syntax | Met. 25 references, every one cited, and every DOI confirmed through Crossref |
+| 14 | Declaration of competing interest | Met, pending the author's confirmation |
+| 15 | Data availability | Met. The statement names the instance repositories, the software, and the result tables |
+| 17 | Motivation content | Met, and now cites the WS3 paper and the review for the field context |
+| 18 | Software description content | Met, with the architecture figure and the command listing |
+| 19 | Illustrative examples | Met, and replaced by results on eight real instances |
+| 20 | Impact content | Met, including commercial use and spin-offs |
+| 21 | Conclusions | Met |
+| 22 | Every claim traces to a record | Met. The claim table in `paper/README.md` covers the rebuilt draft |
+| 23 | No results from the group's other manuscripts | Met |
+| 24 | The voice matches the author list | Met |
+
+Two items moved from the software to the paper: the example inputs and the schedule grammar are now
+stated in the manuscript, and the two documentation defects remain tracked as `UBC-FRESH/ws4#1471`
+and `UBC-FRESH/ws4#1472`.

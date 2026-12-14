@@ -51,12 +51,30 @@ of the target across the horizon. A 20-year run of the same instance took 1.45 s
 - The claim basis does not change. The run used `ws4==0.2.0`, which is the release the paper already
   describes.
 
+## The sweep
+
+Eight instances were run through `paper/sweep_instances.py`, which records one row per instance in
+`paper/instance_results.csv` and the per-decade harvest in `paper/flow_series.csv`. The instances
+are TSA27, TSA31, TSA02, TSA18, TSA23, TSA13, TSA29, and TSA08, chosen to span the size range. Run
+times range from 1.5 to 84.8 seconds for a 100-year horizon.
+
+## The search runs
+
+Three optimisation runs were made on TSA27, the smallest instance, with the published release.
+
+| Run | Targets | Start | Iterations | Time | Result |
+| --- | --- | --- | --- | --- | --- |
+| From scratch | minimum only | empty | 200 | 2.8 s | 91 blocks scheduled, penalties above 2.2 million m$^3$ in every decade |
+| Warm start | minimum only | shipped schedule | 3,000 | 3.9 s | Every minimum met, penalty 0, and the search stopped |
+| Warm start | plus or minus 5 percent band | shipped schedule | 20,000 | 10.3 s | Nine of ten decades inside the band, penalty 3.27 million down to 1.52 million m$^3$, worst decade 5.39 down to 3.89 million m$^3$, blocks 1,449 up to 2,074 |
+
+The band targets are in the run directory used for the search, and the before and after profiles are
+in `paper/search_results.csv`.
+
 ## What is not yet shown
 
-- No optimisation run. The instances ship schedules and summaries, not target and weight files, so
-  `ws4 optimize` needs inputs that have to be built. The paper's central claim is about optimisation
-  under spatial constraints, so this gap matters.
-- No spatial metrics were reported in the run above: patch size, adjacency, core area, and route
-  accounts were not written, because the run passed no topology, patch, or route configuration.
-- One instance was run, not several. A table across instances needs the runs to be scripted and
-  recorded.
+- The topology-aware operators. They need a block topology file, which these instances do not ship,
+  so the search runs exercised the schedule operators and the target evaluator, not the adjacency
+  machinery.
+- Spatial metrics in a run: patch size, adjacency, core area, and route accounts were not written,
+  because the runs passed no topology, patch, or route configuration.

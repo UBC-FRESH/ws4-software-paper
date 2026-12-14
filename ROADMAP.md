@@ -232,26 +232,26 @@ Goal: have the paper reviewed by people who did not write it, before it is submi
   - [x] Apply the accepted changes
   - [x] Re-run the claim check after the revision
   - [x] Record the review log in `notes/`
-- [ ] P4.5 Replace the illustrative example with real instances (#39)
-  - [ ] Script a sweep over instances that span the size range, and record fragments, area, standing volume, target and achieved harvest, scheduled blocks, horizon, and wall clock
-  - [ ] Produce a results table across the instances
-  - [ ] Produce two results figures, and reduce or remove the synthetic example
-- [ ] P4.6 Show the optimiser on a real instance (#40)
-  - [ ] Build target and weight files for at least one instance
-  - [ ] Run `ws4 optimize` and record the objective, the constraints, the spatial accounts, and the schedule it produced
-  - [ ] If a search cannot be run here, narrow the claim in the paper to what the evidence supports
-- [ ] P4.7 Rebuild the reference list (#41)
-  - [ ] Collect 25 to 30 references across estate modelling, spatial harvest scheduling, optimisation methods, comparable tools, dependencies, and data sources
-  - [ ] Verify every reference through Crossref
-  - [ ] Cite every reference in the text, and measure the self-citation share
-- [ ] P4.8 Rewrite the prose to the benchmark standard (#42)
-  - [ ] Lead with what the software does and achieves, and cut sentences that describe the paper
-  - [ ] Put the number and its source in every claim
-  - [ ] Add a comparison against the alternatives a reader would weigh, and make the impact section evidence-led
-- [ ] P4.9 Re-run the checks after the rebuild (#43)
-  - [ ] Re-run the template and guide check
-  - [ ] Re-run the claim check against the records
-  - [ ] Re-run the figure script and the compile with the publisher's class
+- [x] P4.5 Replace the illustrative example with real instances (#39)
+  - [x] Script a sweep over instances that span the size range, and record fragments, area, standing volume, target and achieved harvest, scheduled blocks, horizon, and wall clock
+  - [x] Produce a results table across the instances
+  - [x] Produce two results figures, and reduce or remove the synthetic example
+- [x] P4.6 Show the optimiser on a real instance (#40)
+  - [x] Build target and weight files for at least one instance
+  - [x] Run `ws4 optimize` and record the objective, the constraints, the spatial accounts, and the schedule it produced
+  - [x] If a search cannot be run here, narrow the claim in the paper to what the evidence supports
+- [x] P4.7 Rebuild the reference list (#41)
+  - [x] Collect 25 to 30 references across estate modelling, spatial harvest scheduling, optimisation methods, comparable tools, dependencies, and data sources
+  - [x] Verify every reference through Crossref
+  - [x] Cite every reference in the text, and measure the self-citation share
+- [x] P4.8 Rewrite the prose to the benchmark standard (#42)
+  - [x] Lead with what the software does and achieves, and cut sentences that describe the paper
+  - [x] Put the number and its source in every claim
+  - [x] Add a comparison against the alternatives a reader would weigh, and make the impact section evidence-led
+- [x] P4.9 Re-run the checks after the rebuild (#43)
+  - [x] Re-run the template and guide check
+  - [x] Re-run the claim check against the records
+  - [x] Re-run the figure script and the compile with the publisher's class
 
 Acceptance criteria:
 
