@@ -1,18 +1,17 @@
 # WS4 software paper plan
 
 Status: draft, for maintainer review
-Date: 2026-12-12
-Related: `ROADMAP.md` (P0.2), `notes/adr/0003-target-venue.md`,
-`notes/adr/0002-manuscript-location.md`, `notes/reference/venue-comparison.md`,
-`notes/reference/ws4-evidence-inventory.md`,
-`notes/reference/joss-requirements.md`
+Date: 2026-12-14
+Related: `ROADMAP.md`, `notes/adr/0004-softwarex-venue.md`, `notes/adr/0002-manuscript-location.md`,
+`notes/reference/softwarex-requirements.md`, `notes/reference/venue-comparison.md`,
+`notes/reference/ws4-evidence-inventory.md`
 
 ## 1. The paper in one paragraph
 
-A short software paper that announces WS4, the UBC FRESH Lab's spatially explicit forest estate
-model. It says what the software does, who it is for, why it exists, how it is designed, and what
-research already depends on it. It is written for a reader who has never heard of WS4 and who will
-decide, in a few minutes, whether to install it and cite it.
+An Original Software Publication in SoftwareX that announces WS4, the UBC FRESH Lab's spatially
+explicit forest estate model. It says what the software does, who it is for, why it exists, how it
+is designed, and what research already depends on it. It is an accompanying note for readers and
+potential users, not a research article.
 
 ## 2. The claim the paper defends
 
@@ -20,54 +19,61 @@ WS4 makes spatial structure part of a forest estate model instead of a post-proc
 fragments are the decision units, blocks aggregate them at runtime, and adjacency, patch structure,
 and road access are enforced inside simulation and optimization rather than allocated afterwards.
 
-Everything else in the paper supports that sentence: the statement of need explains what breaks when
-space is bolted on afterwards, the software design section explains the trade-offs that make the
-sentence true, and the research impact statement shows that real analyses already run on it.
+Everything else supports that sentence: the motivation section explains what breaks when space is
+bolted on afterwards, the software description explains the trade-offs that make the sentence true,
+and the impact section shows that real analyses already run on it.
 
 ## 3. Audience
 
 - Forest planning analysts and researchers who already use aspatial estate models and need spatial
   answers.
-- Reviewers and readers of software papers who are not forest modellers and need the problem stated
-  without jargon.
+- Readers of software papers who are not forest modellers and need the problem stated without
+  jargon, which is most of the SoftwareX readership.
 - Prospective contributors, who need to see how the software is structured and how to extend it.
 
 ## 4. What the paper will not do
 
-- It will not report results from the lab's other WS4 manuscripts. A domain venue may require this
-  paper's own validation and comparison, which P2.4 and P2.5 produce; that evidence belongs here.
-- It will not quote unpublished text or figures from the lab's other manuscripts.
+- It will not report results from the lab's other WS4 manuscripts. The impact section asks for
+  citable publications that use the software; cite them, and do not restate their results.
+- It will not quote unpublished text or figures from those manuscripts.
 - It will not claim performance, adoption, or comparison results that are not backed by a record in
   `notes/reference/`.
-- It will not restate the documentation. The paper is short; the documentation carries the detail.
+- It will not restate the documentation. The template asks for supporting detail in the repository
+  `README.md`.
 
 ## 5. Section plan
 
-The list below is the one the first venue proposal used. P1.2 rewrites it for the venue chosen in
-P1.1, because the section list, the length, and the evidence bar all follow the venue. The
-comparison in `notes/reference/venue-comparison.md` says what changes.
+The venue fixes the structure. The template requires the five sections below, and states that a
+paper is returned or rejected if they are missing.
 
 | Section | Content | Source | Task |
 | --- | --- | --- | --- |
-| Summary | What WS4 does, for a non-specialist reader | `UBC-FRESH/ws4` `README.md` and documentation | P3.1 |
-| Statement of need | The problem with aspatial-then-allocate estate modelling, the audience, and the relation to existing work | WS4 scope and architecture notes in the software repository | P3.1 |
-| State of the field | How WS4 compares with the tools a reader would otherwise reach for, with a build-versus-contribute justification | Comparator triage, started in P1.2 and written in P3.2 | P3.2 |
-| Software design | The trade-offs behind fragment-level compilation, runtime block aggregation, the compiled-dataset contract, and the layered search stack | WS4 architecture decision records | P3.3 |
-| Research impact statement | Evidence that the software is used for research: instances, portals, and manuscripts, each in a citable form | Evidence set assembled in P2.2 | P3.4 |
-| AI usage disclosure | Tools and versions, where they were used, the nature of the assistance, and the human review assertion | A running record kept as the work happens | P3.5 |
-| Acknowledgements | Funders, the lab, and contributors who are not authors | Maintainer input | P3.5 |
-| References | The software, the comparators, the datasets, and the methods WS4 builds on | Bibliography built in P3.6 | P3.6 |
+| Motivation and significance | The scientific background, the exact problems the software solves, how it contributes to discovery with a cited paper that uses it, the experimental setting, and the related work | WS4 scope and architecture notes; the domain literature, including the lab's 2026 review of forest harvesting operational planning tools | P3.1 |
+| Software description | The architecture with a pictorial overview, the major functionalities, and sample code snippets | WS4 architecture decision records and documentation | P3.2 |
+| Illustrative examples | At least one example that demonstrates the major functions, with its recorded output and the figures it needs | The clean-environment run in P2.4 | P3.3 |
+| Impact | The new research questions the software enables, how it improves existing ones with citations, how it changes daily practice, and how widespread its use is inside and outside the intended user group | The evidence set assembled in P2.2 | P3.4 |
+| Conclusions | The mandatory summary | The sections above | P3.5 |
 
-Word budget: it follows the venue. A JOSS paper is about a thousand words. A Canadian Journal of
-Forest Research Methods Paper is limited to 5000 words including references, tables, and figures.
-An Environmental Modelling & Software research article is longer. P1.2 fixes the budget.
+Around those sections the template requires:
+
+- an abstract of about 100 words and keywords;
+- the mandatory code metadata table: current code version, permanent GitHub link, legal licence,
+  versioning system, languages and services, compilation requirements and dependencies, link to
+  developer documentation, and a support email;
+- acknowledgements, which are optional;
+- the reference list;
+- CRediT author contribution roles.
+
+Limits: 4,000 words, at most six pages of main text, at most six figures. The template says the word
+limit matters more than the page count, and that flexibility on either must be agreed with the
+publisher before submission.
 
 ## 6. Claim and evidence discipline
 
 Every sentence in the manuscript that asserts behaviour, performance, or adoption traces to a record
 in `notes/reference/`, with the command that produced it, the date, and the output. A claim without
-a record is cut, not softened. The reason is that the venue's reviewers are asked to confirm
-functional claims and performance claims, so an unverified claim costs a review round.
+a record is cut, not softened. The reason is that the impact section is the one reviewers weight
+most, and an unverified adoption or performance claim there is the most expensive kind of error.
 
 Three claim classes need special care:
 
@@ -76,59 +82,55 @@ Three claim classes need special care:
 - **Performance claims.** WS4's own notes record speedups such as the route-event cache. The paper
   may only cite a number that P2.4 re-measures, with hardware, versions, and the exact command.
 - **Adoption claims.** "Used by" means a citable artifact: a public instance, a published paper, a
-  preprint, or a public portal. A private workflow does not count unless the editorial team is told
-  about it directly.
+  preprint, or a public portal, with a DOI, a URL, or a repository reference.
 
 ## 7. Evidence still needed
 
 The evidence inventory records what exists today. These gaps are the work of P2:
 
-- A research-impact evidence set in citable form, with a DOI, URL, or repository reference for each
-  item (P2.2).
-- A gap audit of WS4 against the chosen venue's gates and review checklist (P2.1).
-- A clean-environment install and usage run that confirms the functional claims (P2.4).
-- A documented example that solves a real analysis problem, not a toy one (P2.3).
-- An archive DOI for the release that the paper describes (P5.4, after acceptance).
+- An impact evidence set in citable form, with the spread of use inside and outside the intended
+  user group (P2.2).
+- A check of WS4 against the venue's hard requirements, including the licence file name the fork
+  expects (P2.1).
+- A real support email in the WS4 package metadata, which the metadata table needs (P2.3).
+- A clean-environment install and one end-to-end example whose output is recorded (P2.4).
+- The named release, commit, and permanent link that the metadata table needs (P2.5).
 
 ## 8. Proposed schedule
 
-The schedule is a proposal. P1.5 sets the dates. The April 2027 gate applies only if a JOSS paper
-stays in the plan; a domain venue has no public-history gate.
+The venue has no public-development-history gate, so the date is set by evidence readiness and the
+review cycle. P1.5 fixes the dates; the windows below are a proposal.
 
 | Window | Phase | Outcome |
 | --- | --- | --- |
 | December 2026 | P0 Bootstrap | This repository, the issue tree, and the plan of record |
-| January 2027 | P1 Scope and design | Venue, claims, authorship, license, and dates decided |
-| February to March 2027 | P2 Evidence and readiness | Evidence set assembled, gaps closed or recorded |
-| March to April 2027 | P3 Manuscript | A complete draft with every claim traced to evidence |
-| April 2027 | P4 Internal review | Checklist self-audit, fresh-eyes install, co-author sign-off |
-| May 2027 | P5 Submission and review | Submitted to the venue chosen in P1.1, then reviewer response |
+| January 2027 | P1 Scope and design | Venue details confirmed, section plan, authorship, license, and dates |
+| February to March 2027 | P2 Evidence and readiness | Impact evidence, the worked example, the support contact, and the named release |
+| March to April 2027 | P3 Manuscript | A complete draft in the template |
+| April to May 2027 | P4 Internal review | Template check, fresh-eyes install, and co-author sign-off |
+| May to June 2027 | P5 Submission and review | Submitted, reviewed, answered, and accepted |
 | After acceptance | P6 Publication and maintenance | Citation metadata updated, announcement, cadence |
 
 ## 9. Risks
 
 | Risk | Evidence | Mitigation |
 | --- | --- | --- |
-| The public-history gate delays or blocks a JOSS companion paper | Oldest public commit on `main` is 2026-10-13; pre-rewrite branches are not on the remote | Applies only if JOSS stays in the plan; submit no earlier than 2027-04-14; keep developing in public; confirm the history question in P1.1 |
-| The venue is chosen late and the plan has to be rewritten | The first plan was built on the JOSS section list, length, and evidence bar | P1.1 fixes the venue and P1.2 rewrites the section plan before P3 starts |
-| A companion software paper doubles the writing work | Two venues mean two papers from one evidence base | P1.5 decides whether the companion track runs at all, and schedules it if it does |
-| Weak external engagement | One contributor on `main`; 97 of the 100 most recent issues are from the maintainer | P2.1 audit, P2.3 community guidelines and support statement, and a colleague install test in P4.2 |
-| The research-impact evidence is not citable | The instances and manuscripts exist but have not been inventoried in citable form | P2.2 produces one row per artifact with a URL or DOI |
-| The paper drifts into reporting research results | Several WS4 research manuscripts are in progress in the organisation | Section 4 of this plan; the P4.1 checklist self-audit checks it |
-| The paper describes software that has moved on | WS4's own scope note predates the 0.2.0 feature set, which added a web surface, carbon, hydrology screening, and disturbance reporting | P2.3 reconciles the description with the released software; P3 drafts against the release the paper names |
-| The AI usage disclosure is incomplete | Agent-assisted development is used across the lab's projects | Keep a running record from P0 onward; P3.5 writes the section from it; the maintainer approves the wording |
-| Two copies of the manuscript drift apart | The submission copy must live with the software | P5.1 records the commit in each repository |
+| The journal prefers domain-independent software, and WS4 is domain-specific | The aims and scope welcome cross-cutting and domain-independent tools, and ask authors to write with reuse in mind | The impact section argues reuse beyond forestry: the compiled-dataset contract, the fragment and block model, and the pluggable search stack. Precedent exists for domain-specific environmental software |
+| A wide deviation from the template is desk-rejected | The template says so, and says the paper is returned if the five sections or the metadata are missing | P3.7 assembles the paper in the template, and P4.1 checks every hard requirement |
+| The impact evidence is thin | The instances, portals, and manuscripts exist but are not yet in citable form | P2.2 produces one row per artifact with a DOI, a URL, or a repository reference |
+| The paper describes software that has moved on | WS4's own scope note predates the 0.2.0 feature set | P2.5 freezes the release the paper describes, and P3 drafts against that release |
+| The paper drifts into reporting research results | Several WS4 research manuscripts are in progress | Section 4 of this plan, and the P4.1 check |
+| The article processing charge is not funded | USD 1,560, with an institutional agreement not yet checked | P1.1 confirms the funding route before the submission date is fixed |
+| The metrics are read from aggregators that disagree | The impact factor is reported as both 1.9 and 2.4 | P1.1 reads the Web of Science entry, the impact factor, and the CiteScore from the primary sources |
 
 ## 10. Open questions for the maintainer
 
-1. Which venue, and one paper or two? The recommended default is a Canadian Journal of Forest
-   Research Methods Paper as the primary, with an optional short software paper as a companion
-   (ADR 0003, evidence in `notes/reference/venue-comparison.md`).
-2. Should the manuscript be merged into the WS4 default branch after acceptance, or left on a
-   short-lived branch? (ADR 0002)
-3. Who are the authors, and who is acknowledged? The lab's co-authorship guidelines govern this, and
+1. Is a companion domain paper wanted later, for the forestry audience and for a comparison with
+   existing protocols? It would strengthen this paper's impact section rather than compete with it.
+2. Who are the authors, and who is acknowledged? The lab's co-authorship guidelines govern this, and
    the agent could not read the guidelines document in the workspace. P1.3 needs the maintainer to
    supply the applicable version.
-4. Which funders and grants are acknowledged?
-5. Should a preprint be posted before submission?
-6. Which release does the paper describe: `v0.2.0`, or a later release made during P2?
+3. Which funders and grants are acknowledged?
+4. How is the article processing charge funded?
+5. Which release does the paper describe: `v0.2.0`, or a later release made during P2?
+6. Should a preprint be posted before submission?

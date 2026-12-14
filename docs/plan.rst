@@ -28,20 +28,19 @@ manuscripts, and it does not claim performance or adoption that is not backed by
 Venue and timing
 ----------------
 
-The venue is the maintainer's decision in P1.1, and the evidence is in
-``notes/reference/venue-comparison.md``. The recommended default is a Methods Paper in the Canadian
-Journal of Forest Research, with an optional short software paper as a companion. The first proposal
-named the Journal of Open Source Software; that journal is not in Web of Science or Scopus, and its
-six-month public-history gate would delay submission to mid-April 2027. The proposal is in
-``notes/adr/0003-target-venue.md``.
+The paper is an Original Software Publication in SoftwareX. The maintainer chose it on
+2026-12-14, and the decision is in ``notes/adr/0004-softwarex-venue.md``. The requirements are in
+``notes/reference/softwarex-requirements.md``, and the comparison with the other venues is in
+``notes/reference/venue-comparison.md``. SoftwareX is in Scopus and listed in Web of Science, it has
+no public-development-history gate, and it asks for a 4,000-word paper with five mandatory sections
+and a code metadata table. The submission date is set by evidence readiness, not by a venue gate.
 
 Where the manuscript lives
 --------------------------
 
-The manuscript is drafted here. JOSS requires the paper to be hosted together with the software, so
-the submission copy is synced into the WS4 repository when JOSS is part of the plan. A domain
-journal does not require that, although the described release still needs an archive DOI. See
-``notes/adr/0002-manuscript-location.md``.
+The manuscript is drafted here and submitted from here. The journal requires the software to be on
+GitHub, because it forks the repository, and the paper's metadata table points at the WS4 repository
+and the named code version. See ``notes/adr/0002-manuscript-location.md``.
 
 Phases
 ------
@@ -61,16 +60,16 @@ Phases
      - Venue, claims, authorship, license, and dates are decided
    * - P2
      - Evidence and readiness
-     - Every claim has a record, and every venue gap is closed or recorded
+     - Every claim has a record, the worked example runs, and every venue requirement is met
    * - P3
      - Manuscript
-     - A complete draft with every required section
+     - A complete draft in the journal's template, within 4,000 words
    * - P4
      - Internal review
-     - Checklist self-audit, fresh-eyes install, and co-author sign-off
+     - Template check, fresh-eyes install, and co-author sign-off
    * - P5
      - Submission and review
-     - Submitted, reviewed, answered, and archived with a DOI
+     - Submitted, reviewed, answered, and the tagged release matches the metadata table
    * - P6
      - Publication and maintenance
      - The software cites the paper, the announcement is out, and the cadence is set

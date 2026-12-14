@@ -2,9 +2,9 @@
 
 This roadmap is the plan of record and the issue tracker map for the WS4 software paper. Keep it in step with the GitHub issues, `CHANGE_LOG.md`, and `notes/`. `scripts/check_workflow.py` parses the phase headers, status lines, and checkboxes below, so keep their format.
 
-Every phase starts as `planned` with `Parent issue: TBD`. Activate a phase only after its parent issue exists and the maintainer approves it.
+Every phase starts as `planned`. Activate a phase only after its parent issue exists and the maintainer approves it.
 
-The plan behind these phases is in `notes/paper-plan.md`. The venue decision is in `notes/adr/0003-target-venue.md`, with its evidence in `notes/reference/venue-comparison.md`, and the decision about where the manuscript lives is in `notes/adr/0002-manuscript-location.md`.
+The plan behind these phases is in `notes/paper-plan.md`. The venue decision is in `notes/adr/0004-softwarex-venue.md`: the paper is an Original Software Publication in SoftwareX. Its requirements are in `notes/reference/softwarex-requirements.md`, the comparison with the other venues is in `notes/reference/venue-comparison.md`, and the decision about where the manuscript lives is in `notes/adr/0002-manuscript-location.md`.
 
 ## Issue Tracker Map
 
@@ -25,9 +25,9 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 | Bootstrap | P0 | The plan of record, the notes, and the issue tree exist, and the dashboard is green |
 | Scope and design | P1 | Venue, claims, authorship, license, and dates are decided and recorded |
 | Evidence | P2 | Every claim the paper will make has a record, and every venue gap is closed or recorded |
-| Write | P3 | A complete draft exists with every required section and a traced claim for each assertion |
-| Review | P4 | The checklist self-audit, the fresh-eyes install, and the co-author sign-off are recorded |
-| Submit | P5 | The paper is submitted, the review is answered, and the archive DOI exists |
+| Write | P3 | A complete draft exists in the journal's template, with a traced claim for each assertion |
+| Review | P4 | The template check, the fresh-eyes install, and the co-author sign-off are recorded |
+| Submit | P5 | The paper is submitted, the review is answered, and the tagged release matches the metadata table |
 | Publish and maintain | P6 | The software cites the paper, the announcement is out, and the review cadence is set |
 
 ## Conventions
@@ -76,23 +76,25 @@ Parent issue: #2
 Branch: `feature/p1-scope-design`
 Status: planned
 
-Goal: decide the venue, the claims, the authorship, the license, and the dates, so that the evidence and writing phases have a fixed target.
+Goal: confirm the details of the SoftwareX decision, and fix the scope, the authorship, the license, and the dates, so that the evidence and writing phases have a fixed target.
 
-- [ ] P1.1 Confirm the venue and the submission window
-  - [ ] Accept, amend, or reject ADR 0003 and ADR 0002, and amend ADR 0002 for the venue
-  - [ ] Confirm the article type, the indexing, and the fees of the chosen venue from its own pages
-  - [ ] If a JOSS paper stays in the plan, confirm what the public history of `UBC-FRESH/ws4` was before 2026-10-13
-  - [ ] Record the earliest eligible submission date
-- [ ] P1.2 Write the paper scope and the claim list
-  - [ ] Write the statement of need in `notes/`
-  - [ ] Triage the comparator set for the state-of-the-field section
+- [ ] P1.1 Confirm the venue details and the submission window
+  - [ ] Confirm the Web of Science entry, the impact factor, and the CiteScore from the primary sources
+  - [ ] Confirm whether the publisher requires a declaration of generative AI use
+  - [ ] Confirm how the article processing charge is funded, including any institutional agreement
+  - [ ] Accept or amend ADR 0002 for the SoftwareX rules
+  - [ ] Record the submission window
+- [ ] P1.2 Write the section plan and the claim list against the SoftwareX template
+  - [ ] Map the five mandatory sections to the content each one needs
+  - [ ] Write the statement of need, which becomes the motivation and significance section
+  - [ ] Triage the related work, including the lab's 2026 review of forest harvesting operational planning tools
   - [ ] List the claims the paper will not make
 - [ ] P1.3 Decide authorship and the acknowledgements
   - [ ] Apply the lab's co-authorship guidelines, which the maintainer supplies
   - [ ] Confirm that every co-author agrees to be listed
-  - [ ] Record the contributions and the acknowledgements
+  - [ ] Record the contributions in CRediT terms, and the acknowledgements
 - [ ] P1.4 Choose the manuscript license and the repository license
-  - [ ] Choose the license for the paper text
+  - [ ] Choose the license for the paper text, which the venue publishes under CC BY or CC BY-NC
   - [ ] Choose the license for the notes and scripts in this repository
   - [ ] Add the license files
 - [ ] P1.5 Set the target dates and the review cadence
@@ -101,9 +103,9 @@ Goal: decide the venue, the claims, the authorship, the license, and the dates, 
 
 Acceptance criteria:
 
-- Both ADRs are accepted, and the earliest eligible submission date is recorded.
-- The scope note names what the paper claims, what it omits, and the comparators it will discuss.
-- The author list is agreed in writing, and the acknowledgements are recorded.
+- The venue details are confirmed from primary sources, and the submission window is recorded.
+- The section plan names what each of the five mandatory sections contains, and the claim list is written.
+- The author list is agreed in writing, with CRediT roles, and the acknowledgements are recorded.
 - License files exist, and the dates in this roadmap match the plan note.
 
 ## Phase 2: Evidence and readiness
@@ -112,35 +114,35 @@ Parent issue: #3
 Branch: `feature/p2-evidence-readiness`
 Status: planned
 
-Goal: assemble the evidence the paper will cite, and close or record every gap that would fail the venue's pre-review.
+Goal: assemble the evidence the impact section needs, and close every gap that would get the paper returned.
 
-- [ ] P2.1 Audit WS4 against the venue's pre-review gates and review checklist
-  - [ ] Record the public-history and commit-distribution evidence
-  - [ ] Record the open-source-practice indicators
-  - [ ] List every gap with the task that closes it
-- [ ] P2.2 Assemble the research-impact evidence set
+- [ ] P2.1 Check WS4 against the SoftwareX hard requirements
+  - [ ] Confirm the repository is public, on GitHub, with a documented `README.md` and a licence file
+  - [ ] Confirm the licence file name the journal's fork expects
+  - [ ] Record every gap with the task that closes it
+- [ ] P2.2 Assemble the impact evidence set
   - [ ] Inventory the public instances, portals, and manuscripts that use WS4
   - [ ] Give each item a citable form: a DOI, a URL, or a repository reference
-  - [ ] Write the evidence table that the impact statement will cite
-- [ ] P2.3 Close the documentation and community-guideline gaps in WS4
-  - [ ] Reconcile the description of WS4 with the released feature set
-  - [ ] Check the installation instructions, the example usage, and the support statement
+  - [ ] Record how widespread the use is, inside and outside the intended user group
+- [ ] P2.3 Close the support and documentation gaps in WS4
+  - [ ] Set a real support email in the package metadata, which the metadata table needs
+  - [ ] Check the installation instructions, the example usage, and the documentation link
   - [ ] Open the issues in `UBC-FRESH/ws4` that close the remaining gaps
 - [ ] P2.4 Verify the functional and performance claims
-  - [ ] Install WS4 from a clean environment and run the documented example
-  - [ ] Confirm each functional claim the paper will make
-  - [ ] Re-measure or drop each performance number
+  - [ ] Install WS4 from a clean environment and run the documented example end to end
+  - [ ] Record the output of that run, which becomes the illustrative example
+  - [ ] Confirm each functional claim the paper will make, and re-measure or drop each performance number
 - [ ] P2.5 Freeze the claim basis for the release the paper describes
   - [ ] Name the release and the commit that the paper describes
+  - [ ] Record the permanent GitHub link the metadata table needs
   - [ ] Record the feature set and the limits that the paper states
-  - [ ] Record what changed since the previous release, and what the paper therefore omits
 
 Acceptance criteria:
 
-- Every venue gate and checklist item has a recorded status with evidence.
-- Every item in the research-impact evidence set is citable.
-- Every functional and performance claim in the draft has a verification record, or is removed.
-- The release the paper describes is named, with its commit.
+- Every hard requirement of the venue has a recorded status with evidence.
+- Every item in the impact evidence set is citable.
+- The illustrative example runs end to end from a clean environment, and its output is recorded.
+- The release the paper describes is named, with its commit and its permanent link.
 
 ## Phase 3: Manuscript
 
@@ -148,39 +150,43 @@ Parent issue: #4
 Branch: `feature/p3-manuscript`
 Status: planned
 
-Goal: write the paper to the sections that P1.2 writes for the venue chosen in P1.1, with every claim traced to a record.
+Goal: write the Original Software Publication in the journal's template, with every claim traced to a record.
 
-- [ ] P3.1 Draft the summary and the statement of need
-  - [ ] Write the summary for a non-specialist reader
-  - [ ] Write the statement of need from the WS4 scope and architecture notes
-  - [ ] Check both against the word budget
-- [ ] P3.2 Draft the state-of-the-field section
-  - [ ] Describe each comparator from the P1.2 triage
-  - [ ] Write the build-versus-contribute justification
-  - [ ] Cite every comparator
-- [ ] P3.3 Draft the software design section
-  - [ ] Draw the trade-offs from the WS4 architecture decision records
-  - [ ] Explain fragment-level compilation and runtime block aggregation
-  - [ ] Explain the compiled-dataset contract and the layered search stack
-- [ ] P3.4 Draft the research impact statement
-  - [ ] Write from the P2.2 evidence table
-  - [ ] Separate realised impact from near-term significance
-  - [ ] Cite every item
-- [ ] P3.5 Write the AI usage disclosure and the acknowledgements
-  - [ ] Write the disclosure from the running record of agent assistance
-  - [ ] Name the tools and versions, where they were used, and the nature of the assistance
-  - [ ] Write the acknowledgements from the P1.3 record
-- [ ] P3.6 Assemble the figures, the references, and the bibliography
-  - [ ] Produce the figures the paper needs, each from a recorded run
-  - [ ] Build the bibliography and check the citation syntax
+- [ ] P3.1 Draft the motivation and significance section
+  - [ ] Write the scientific background and the exact problems the software solves
+  - [ ] Describe the experimental setting, meaning how a user works with WS4
+  - [ ] Introduce the related work, citing the domain literature
+- [ ] P3.2 Draft the software description section
+  - [ ] Describe the architecture, with a pictorial overview
+  - [ ] Present the major functionalities
+  - [ ] Add the sample code snippets that help a reader
+- [ ] P3.3 Build the illustrative example
+  - [ ] Write up the example that P2.4 ran, with its recorded output
+  - [ ] Produce the figures the example needs
+  - [ ] Check that a reader can reproduce it from the repository
+- [ ] P3.4 Draft the impact section
+  - [ ] List the new research questions the software enables
+  - [ ] Show how it improves existing questions, citing publications that use it
+  - [ ] Record how widespread the use is, inside and outside the intended user group
+- [ ] P3.5 Draft the conclusions, the abstract, and the keywords
+  - [ ] Write the mandatory conclusions section
+  - [ ] Write the abstract of about 100 words, and the keywords
+  - [ ] Check the word count against the 4,000-word limit
+- [ ] P3.6 Complete the code metadata table and the reference list
+  - [ ] Fill the mandatory metadata table, including the support email and the documentation link
+  - [ ] Build the reference list and check the citation style
   - [ ] Check that every reference is cited and every citation resolves
+- [ ] P3.7 Assemble the paper in the template
+  - [ ] Keep to six figures and six pages of main text
+  - [ ] Assemble the manuscript in the journal's template
+  - [ ] Check that the five sections and the metadata table are present
 
 Acceptance criteria:
 
-- The draft has every section the venue requires, in the venue's order.
+- The draft has the five mandatory sections, the metadata table, the abstract, and the keywords.
 - Every assertion in the draft traces to a record in `notes/reference/`.
-- The reference list is complete, and the citation syntax matches the venue's.
-- The draft fits the word budget, with detail left in the WS4 documentation.
+- The draft fits 4,000 words, six pages of main text, and six figures.
+- The illustrative example is reproducible from the repository.
 
 ## Phase 4: Internal review
 
@@ -190,8 +196,8 @@ Status: planned
 
 Goal: have the paper reviewed by people who did not write it, before it is submitted.
 
-- [ ] P4.1 Run the checklist self-audit
-  - [ ] Walk the venue's review checklist item by item
+- [ ] P4.1 Check the draft against the journal's template and guide
+  - [ ] Walk the hard requirements in `notes/reference/softwarex-requirements.md` item by item
   - [ ] Record the evidence for each item in `notes/`
   - [ ] List the items that are not yet satisfied
 - [ ] P4.2 Run a fresh-eyes install and usage test
@@ -209,10 +215,10 @@ Goal: have the paper reviewed by people who did not write it, before it is submi
 
 Acceptance criteria:
 
-- Every checklist item has evidence, and the unsatisfied items are listed with a reason.
+- Every template requirement has evidence, and the unsatisfied items are listed with a reason.
 - The fresh-eyes test is recorded, and its findings are fixed or explicitly accepted.
 - Every co-author has signed off on the revised draft.
-- The revised draft still traces every claim to a record.
+- The revised draft still traces every claim to a record, and still fits the template limits.
 
 ## Phase 5: Submission and review
 
@@ -220,34 +226,34 @@ Parent issue: #6
 Branch: `feature/p5-submission`
 Status: planned
 
-Goal: submit the paper from the software repository, answer the review, and obtain the archive DOI.
+Goal: submit the paper, answer the review, and record the acceptance.
 
-- [ ] P5.1 Sync the manuscript into the WS4 repository
-  - [ ] Create the submission branch from the WS4 default branch
-  - [ ] Copy `paper.md`, the bibliography, and the figures
-  - [ ] Record the commit in each repository
+- [ ] P5.1 Prepare the submission package
+  - [ ] Re-read the guide for authors and record the date
+  - [ ] Assemble the manuscript, the figures, and any supplementary video
+  - [ ] Write the cover letter and the declarations the guide requires
 - [ ] P5.2 Submit the paper
-  - [ ] Re-read the venue's requirements and record the date
-  - [ ] Submit through the venue's submission form
-  - [ ] Record the pre-review issue and the handling editor
+  - [ ] Submit through the journal's submission system
+  - [ ] Record the submission number and the handling editor
+  - [ ] Post a progress comment on the parent issue
 - [ ] P5.3 Respond to the review
-  - [ ] Answer each reviewer question within the venue's response window
-  - [ ] Make the requested changes in the submission repository
+  - [ ] Answer each reviewer question within the journal's response window
+  - [ ] Make the requested changes in this repository
   - [ ] Record the review thread
-- [ ] P5.4 Make the tagged release and deposit the archive
+- [ ] P5.4 Tag the release the paper describes
   - [ ] Tag the release in `UBC-FRESH/ws4`
-  - [ ] Deposit the tagged release with an archiving service and record the DOI
-  - [ ] Post the version and the DOI in the review thread
+  - [ ] Record the permanent link the metadata table needs
+  - [ ] Deposit an archive copy and record the DOI, if the maintainer approves it
 - [ ] P5.5 Record the acceptance and close the review
   - [ ] Record the acceptance and the paper DOI
   - [ ] Archive the review thread in `notes/`
-  - [ ] Close the review issue
+  - [ ] Close the review
 
 Acceptance criteria:
 
-- The submitted paper is hosted with the software, and both commits are recorded.
+- The submission package matches the guide, and the submission is recorded.
 - Every reviewer question is answered, and every requested change is made or declined with a reason.
-- The archive DOI exists for the tagged release, and it is posted in the review thread.
+- The tagged release and its permanent link match the metadata table.
 - The acceptance and the paper DOI are recorded in `notes/`.
 
 ## Phase 6: Publication and maintenance
@@ -263,7 +269,7 @@ Goal: make the published paper discoverable from the software, announce it, and 
   - [ ] Add the paper to the documentation's citation page
   - [ ] Check that the released metadata matches the published paper
 - [ ] P6.2 Announce the paper through the lab's channels
-  - [ ] Draft the announcement from the paper's own summary
+  - [ ] Draft the announcement from the paper's own abstract
   - [ ] Post it through the channels the maintainer approves
   - [ ] Record where it was posted
 - [ ] P6.3 Set the post-publication review cadence
@@ -279,8 +285,8 @@ Acceptance criteria:
 
 ## Detailed Next Steps Notes
 
-1. Create the parent issue for every phase and the child issues for Phase 0, then record their numbers here. This needs maintainer approval.
-2. Activate Phase 0 by setting its parent issue number and its status to `active`, here and in the tracker map.
-3. Answer the open questions in `notes/paper-plan.md`. The venue, the authorship, and the dates are the ones that block P1.
-4. If a JOSS paper stays in the plan, confirm the public history of `UBC-FRESH/ws4` before 2026-10-13. The answer sets the earliest eligible submission date for that paper.
-5. Choose the repository license. The repository is public and still has no license file, so P1.4 should not wait for the rest of the phase.
+1. Approve the close-out report for Phase 0, so that pull request #12 merges and Phase 1 can start.
+2. In P1.1, confirm the Web of Science entry, the impact factor, and the CiteScore from the primary sources; confirm whether the publisher requires a declaration of generative AI use; and confirm how the article processing charge is funded.
+3. In P1.2, write the section plan against the five mandatory SoftwareX sections.
+4. Choose the repository license. The repository is public and still has no license file, so P1.4 should not wait for the rest of the phase.
+5. Supply the lab's co-authorship guidelines for P1.3.

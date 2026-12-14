@@ -95,15 +95,19 @@ Every issue body was validated with `python scripts/check_workflow.py --files tm
 
 ## 6. Next phase
 
-P1 Scope and design decides the venue, the claims, the authorship, the license, and the dates. Its tasks are P1.1 to P1.5, its acceptance criteria are in `ROADMAP.md`, and its parent issue is #2. Five child issues are created when the phase is activated.
+P1 Scope and design confirms the venue details and fixes the scope, the authorship, the license, and the dates. Its tasks are P1.1 to P1.5, its acceptance criteria are in `ROADMAP.md`, and its parent issue is #2. Five child issues are created when the phase is activated.
 
-Recommended defaults for the open choices, each with its reason:
+The venue is decided. On 2026-12-14 the maintainer chose SoftwareX, recorded in `notes/adr/0004-softwarex-venue.md`, which supersedes ADR 0003. The plan note, the roadmap, the docs page, and the agent contract were aligned with that decision on the same day, during Phase 0's queued state, so P1 starts with the venue fixed.
 
-- **Venue and window**: the Journal of Open Source Software, submitted no earlier than 2027-04-14. Reason: its pre-review gate requires more than six months of public development history, and the oldest public commit on the WS4 default branch is dated 2026-10-13.
-- **Manuscript location**: drafted here and synced into `UBC-FRESH/ws4` at submission. Reason: the venue requires the paper to be hosted together with the software.
-- **Authorship**: the maintainer supplies the lab's co-authorship guidelines, and every co-author confirms in writing. Reason: the agent could not read the guidelines document, and the venue holds the authors responsible for the list.
-- **License**: the venue publishes under a Creative Commons license; P1.4 confirms the exact license from the venue's own page and chooses this repository's license.
-- **Preprint**: optional, and compatible with the venue's policy. Reason: the venue does not treat a preprint as prior publication.
+What P1 still has to settle, each with the reason it is open:
+
+- **Venue details**: the Web of Science entry, the impact factor, and the CiteScore from the primary sources, because the aggregator figures disagree.
+- **Generative AI declaration**: whether the publisher requires one, because the requirement was not found in the pages read.
+- **Article processing charge**: how the USD 1,560 is funded, including any institutional agreement, because it was not read.
+- **Manuscript location**: ADR 0002 is amended for the SoftwareX rules and stays `proposed` until the maintainer confirms it.
+- **Authorship**: the maintainer supplies the lab's co-authorship guidelines, and every co-author confirms in writing, because the agent could not read the guidelines document.
+- **License**: the venue publishes under CC BY or CC BY-NC, and this repository has no license file yet.
+- **Companion paper**: whether a domain methods paper follows later for the forestry audience.
 
 ## 7. Decision
 
