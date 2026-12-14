@@ -98,24 +98,24 @@ Status: active
 
 Goal: confirm the details of the SoftwareX decision, and fix the scope, the authorship, the license, and the dates, so that the evidence and writing phases have a fixed target.
 
-- [ ] P1.1 Confirm the venue details and the submission window (#13)
+- [x] P1.1 Confirm the venue details and the submission window (#13)
   - [x] Confirm the Web of Science entry, the impact factor, and the CiteScore from the primary sources
   - [x] Confirm whether the publisher requires a declaration of generative AI use
   - [x] Confirm how the article processing charge is funded, including any institutional agreement
-  - [ ] Accept or amend ADR 0002 for the SoftwareX rules
+  - [x] Accept or amend ADR 0002 for the SoftwareX rules
   - [x] Record the submission window
 - [x] P1.2 Write the section plan and the claim list against the SoftwareX template (#14)
   - [x] Map the five mandatory sections to the content each one needs
   - [x] Write the statement of need, which becomes the motivation and significance section
   - [x] Triage the related work, including the lab's 2026 review of forest harvesting operational planning tools
   - [x] List the claims the paper will not make
-- [ ] P1.3 Decide authorship and the acknowledgements (#15)
+- [x] P1.3 Decide authorship and the acknowledgements (#15)
   - [x] Apply the lab's co-authorship guidelines, which the maintainer supplies
   - [x] Confirm that every co-author agrees to be listed
-  - [ ] Record the contributions in CRediT terms, and the acknowledgements
-- [ ] P1.4 Choose the manuscript license and the repository license (#16)
-  - [ ] Choose the license for the paper text, which the venue publishes under CC BY or CC BY-NC
-  - [ ] Choose the license for the notes and scripts in this repository
+  - [x] Record the contributions in CRediT terms, and the acknowledgements
+- [x] P1.4 Choose the manuscript license and the repository license (#16)
+  - [x] Choose the license for the paper text, which the venue publishes under CC BY or CC BY-NC
+  - [x] Choose the license for the notes and scripts in this repository
   - [x] Add the license files
 - [x] P1.5 Set the target dates and the review cadence (#17)
   - [x] Set the submission window and the internal review date

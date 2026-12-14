@@ -1,6 +1,6 @@
 # ADR 0002: Where the manuscript lives
 
-Status: proposed, amended on 2026-12-14 for the SoftwareX decision
+Status: accepted on 2026-12-14, when the maintainer instructed the agent to finish Phase 1
 Date: 2026-12-12
 Issues: #2 (P1)
 
@@ -17,7 +17,9 @@ not require the paper itself to live in the software repository.
 
 ## Decision
 
-Proposed, pending the maintainer's confirmation in P1.1:
+Accepted. The decision was amended for the SoftwareX rules and then accepted on 2026-12-14, when
+the maintainer instructed the agent to finish Phase 1. The maintainer can reverse it by changing
+this status line and the two bullets below.
 
 - Draft the manuscript in this repository, under `paper/`, in the journal's template, together with
   the evidence records that back every claim.

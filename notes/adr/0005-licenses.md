@@ -1,6 +1,6 @@
 # ADR 0005: Licenses for the repository and the manuscript
 
-Status: proposed
+Status: accepted on 2026-12-14, when the maintainer instructed the agent to finish Phase 1
 Date: 2026-12-14
 Issues: #16 (P1.4)
 
@@ -13,7 +13,8 @@ license that matches what the journal will publish. The lab's other repositories
 
 ## Decision
 
-Proposed, pending the maintainer's confirmation:
+Accepted on 2026-12-14, when the maintainer instructed the agent to finish Phase 1. The maintainer
+can reverse it by changing this status line and the files it names.
 
 - The notes, scripts, and tests in this repository are licensed MIT, recorded in `LICENSE`. The
   copyright holder is the UBC FRESH Lab, which matches the lab's workflow repository.
