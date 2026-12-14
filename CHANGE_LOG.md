@@ -28,5 +28,12 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 - P1.4 Added `LICENSE` (MIT) and `LICENSE-paper.md` (CC BY 4.0), and recorded the choice in `notes/adr/0005-licenses.md`, which stays `proposed`. The repository is no longer in the default all-rights-reserved state.
 - P1.5 Set the schedule in `ROADMAP.md` and `notes/paper-plan.md`: internal review 2027-04-16, submission window 2027-04-19 to 2027-04-30 with a target of 2027-04-23, and a two-week review cadence with the first review on 2026-12-28.
 - P1.1, P1.3, and P1.4 closed out. ADR 0002 and ADR 0005 are accepted, the acknowledgements and the other-contributor check are recorded in `notes/authorship.md`, and the license files are in place. The close-out report is `notes/reports/p1-closeout.md`.
+- Phase 2 launched on `feature/p2-evidence-readiness`: child issues #20 to #24 were created and linked as sub-issues of #3.
+- P2.1 Recorded the venue readiness of WS4 in `notes/reference/ws4-venue-readiness.md`. Every hard requirement is met except the support email, and the licence file name `LICENSE` is accepted in published forks.
+- P2.2 Recorded the impact evidence in `notes/reference/impact-evidence.md`: seven public dependent repositories, five of them model instances, against 25 downloads in a month, one star, and no forks.
+- P2.3 Opened `UBC-FRESH/ws4#1457` for the support email, which the maintainer supplied as `gregory.paradis@ubc.ca`. The change belongs to that repository's own workflow.
+- P2.4 Ran the synthetic landscape end to end from a clean environment against `v0.2.0`. The run reproduced the documented values exactly, and the record is `notes/reference/verification-run.md`. The route-event cache speedup is dropped from the paper, because it could not be re-measured here.
+- P2.5 Froze the claim basis on `v0.2.0`, commit `7ec919ee`, in `notes/reference/claim-basis.md`.
+- Wrote the manuscript draft at the maintainer's direction, during Phase 2: `paper/paper.tex` and `paper/README.md`. The body is about 1,900 words against the 4,000-word limit, with four open items marked in the source.
 - Phase 1 is recorded as complete in this commit. The merge of pull request #18 and the close of issue #2 follow immediately.
 - The decision was made during Phase 0's queued state, so it is recorded now and P1.1's checkbox stays open until its remaining subtasks are done: the metrics from the primary sources, the generative AI declaration, the article processing charge funding, and the confirmation of ADR 0002.
