@@ -30,6 +30,26 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 | Submit | P5 | The paper is submitted, the review is answered, and the tagged release matches the metadata table |
 | Publish and maintain | P6 | The software cites the paper, the announcement is out, and the review cadence is set |
 
+## Schedule
+
+Set in P1.5 on 2026-12-14. The venue has no submission gate, so the dates are set by evidence
+readiness. They are a proposal, and the review cadence revisits them.
+
+| Phase | Window | Note |
+| --- | --- | --- |
+| Phase 1 Scope and design | to 2026-12-19 | The remaining items are the maintainer's: authorship, the license choice, the confirmation of ADR 0002, and the discount percentage |
+| Phase 2 Evidence and readiness | 2026-12-22 to 2027-02-12 | The impact evidence, the worked example, the support contact, and the named release |
+| Phase 3 Manuscript | 2027-02-15 to 2027-03-26 | The draft in the journal's template |
+| Phase 4 Internal review | 2027-03-29 to 2027-04-16 | The internal review date is 2027-04-16 |
+| Phase 5 Submission and review | submission window 2027-04-19 to 2027-04-30, target 2027-04-23 | The publisher states about 98 days from submission to acceptance |
+| Phase 6 Publication and maintenance | after acceptance, to 2027-09-30 | Citation metadata, announcement, and cadence |
+
+The plan is reviewed every two weeks. The first review is 2026-12-28.
+
+One date dependency is open: the institutional discount agreement listed by UBC covers 2024 to 2026,
+so a 2027 submission depends on a renewal. If the renewal is not confirmed, the full article
+processing charge of USD 1,920 is budgeted instead.
+
 ## Conventions
 
 - A phase is `P<n>`. A task is `P<n>.<m>`. A subtask is a checklist item inside the task's issue body. Three levels at most.
@@ -79,16 +99,16 @@ Status: active
 Goal: confirm the details of the SoftwareX decision, and fix the scope, the authorship, the license, and the dates, so that the evidence and writing phases have a fixed target.
 
 - [ ] P1.1 Confirm the venue details and the submission window (#13)
-  - [ ] Confirm the Web of Science entry, the impact factor, and the CiteScore from the primary sources
-  - [ ] Confirm whether the publisher requires a declaration of generative AI use
-  - [ ] Confirm how the article processing charge is funded, including any institutional agreement
+  - [x] Confirm the Web of Science entry, the impact factor, and the CiteScore from the primary sources
+  - [x] Confirm whether the publisher requires a declaration of generative AI use
+  - [x] Confirm how the article processing charge is funded, including any institutional agreement
   - [ ] Accept or amend ADR 0002 for the SoftwareX rules
-  - [ ] Record the submission window
-- [ ] P1.2 Write the section plan and the claim list against the SoftwareX template (#14)
-  - [ ] Map the five mandatory sections to the content each one needs
-  - [ ] Write the statement of need, which becomes the motivation and significance section
-  - [ ] Triage the related work, including the lab's 2026 review of forest harvesting operational planning tools
-  - [ ] List the claims the paper will not make
+  - [x] Record the submission window
+- [x] P1.2 Write the section plan and the claim list against the SoftwareX template (#14)
+  - [x] Map the five mandatory sections to the content each one needs
+  - [x] Write the statement of need, which becomes the motivation and significance section
+  - [x] Triage the related work, including the lab's 2026 review of forest harvesting operational planning tools
+  - [x] List the claims the paper will not make
 - [ ] P1.3 Decide authorship and the acknowledgements (#15)
   - [ ] Apply the lab's co-authorship guidelines, which the maintainer supplies
   - [ ] Confirm that every co-author agrees to be listed
@@ -96,10 +116,10 @@ Goal: confirm the details of the SoftwareX decision, and fix the scope, the auth
 - [ ] P1.4 Choose the manuscript license and the repository license (#16)
   - [ ] Choose the license for the paper text, which the venue publishes under CC BY or CC BY-NC
   - [ ] Choose the license for the notes and scripts in this repository
-  - [ ] Add the license files
-- [ ] P1.5 Set the target dates and the review cadence (#17)
-  - [ ] Set the submission window and the internal review date
-  - [ ] Record the dates here and in `notes/paper-plan.md`
+  - [x] Add the license files
+- [x] P1.5 Set the target dates and the review cadence (#17)
+  - [x] Set the submission window and the internal review date
+  - [x] Record the dates here and in `notes/paper-plan.md`
 
 Acceptance criteria:
 
