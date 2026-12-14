@@ -10,8 +10,8 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 
 | Phase | Parent issue | Branch | Status |
 | --- | --- | --- | --- |
-| P0 Bootstrap | #1 | `feature/p0-bootstrap` | pr-open |
-| P1 Scope and design | #2 | `feature/p1-scope-design` | planned |
+| P0 Bootstrap | #1 | `feature/p0-bootstrap` | complete |
+| P1 Scope and design | #2 | `feature/p1-scope-design` | active |
 | P2 Evidence and readiness | #3 | `feature/p2-evidence-readiness` | planned |
 | P3 Manuscript | #4 | `feature/p3-manuscript` | planned |
 | P4 Internal review | #5 | `feature/p4-internal-review` | planned |
@@ -41,7 +41,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 
 Parent issue: #1
 Branch: `feature/p0-bootstrap`
-Status: pr-open
+Status: complete
 
 Goal: turn the seed into the plan of record for the WS4 software paper, and make the first pull request reviewable.
 
@@ -74,30 +74,30 @@ Acceptance criteria:
 
 Parent issue: #2
 Branch: `feature/p1-scope-design`
-Status: planned
+Status: active
 
 Goal: confirm the details of the SoftwareX decision, and fix the scope, the authorship, the license, and the dates, so that the evidence and writing phases have a fixed target.
 
-- [ ] P1.1 Confirm the venue details and the submission window
+- [ ] P1.1 Confirm the venue details and the submission window (#13)
   - [ ] Confirm the Web of Science entry, the impact factor, and the CiteScore from the primary sources
   - [ ] Confirm whether the publisher requires a declaration of generative AI use
   - [ ] Confirm how the article processing charge is funded, including any institutional agreement
   - [ ] Accept or amend ADR 0002 for the SoftwareX rules
   - [ ] Record the submission window
-- [ ] P1.2 Write the section plan and the claim list against the SoftwareX template
+- [ ] P1.2 Write the section plan and the claim list against the SoftwareX template (#14)
   - [ ] Map the five mandatory sections to the content each one needs
   - [ ] Write the statement of need, which becomes the motivation and significance section
   - [ ] Triage the related work, including the lab's 2026 review of forest harvesting operational planning tools
   - [ ] List the claims the paper will not make
-- [ ] P1.3 Decide authorship and the acknowledgements
+- [ ] P1.3 Decide authorship and the acknowledgements (#15)
   - [ ] Apply the lab's co-authorship guidelines, which the maintainer supplies
   - [ ] Confirm that every co-author agrees to be listed
   - [ ] Record the contributions in CRediT terms, and the acknowledgements
-- [ ] P1.4 Choose the manuscript license and the repository license
+- [ ] P1.4 Choose the manuscript license and the repository license (#16)
   - [ ] Choose the license for the paper text, which the venue publishes under CC BY or CC BY-NC
   - [ ] Choose the license for the notes and scripts in this repository
   - [ ] Add the license files
-- [ ] P1.5 Set the target dates and the review cadence
+- [ ] P1.5 Set the target dates and the review cadence (#17)
   - [ ] Set the submission window and the internal review date
   - [ ] Record the dates here and in `notes/paper-plan.md`
 
