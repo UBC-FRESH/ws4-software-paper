@@ -92,7 +92,7 @@ Blocks reported by the process runs: [1000], against 1000 unique block identifie
 
 Verdict: **pass**.
 
-The runs report `fragments` as [1797] against 1797 fragment rows in the dataset. That field counts cohort rows, not fragments, so it is not a spatial inconsistency, but the label misleads anyone reading the run metadata. It is filed as `UBC-FRESH/ws4#1482`.
+The run metadata reports `fragments` as [1797] against 1797 fragment rows in the dataset, and `cohorts` as [3778]. The fragment count is checked, so a run whose metadata disagrees with the dataset fails this check. The cohort count is reported for reference; the metadata defect `UBC-FRESH/ws4#1482`, which reported cohort rows under `fragments`, is fixed.
 
 ## 4. State conservation
 
