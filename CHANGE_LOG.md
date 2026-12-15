@@ -86,3 +86,8 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 ## 2026-12-14
 
 - P4.3 Prior unified-architecture CI `49428864862` passed. Maintainer emphasized hybrid workflows enabled by the common compiled representation. Updated manuscript and E9 protocol to prioritize conventional schedule generation followed by native process ensemble evaluation/ranking, controlled interchange audit, conditional multi-fidelity refinement and adaptive restart. No new runs or local compilation; no claim of zero translation noise or implemented general adaptive optimizer. CI pending; no merge.
+
+
+## 2026-12-14
+
+- P4.3 Hybrid-workflow CI `49429257770` passed. Audited historical C5 verification notes P8–P13/P17 and performance records; recorded public-safe evidence and restricted sample boundary in `notes/reference/c5-patchworks-verification.md`. E1c now prioritizes the existing C5 differential benchmark and targeted regression, with separate public reproducibility. Updated LaTeX and planning documents. No proprietary data accessed or redistributed, no new runs or TeX compilation. CI pending; no merge.
