@@ -31,3 +31,7 @@ Unifying conventional deterministic spatial forest estate modelling with native 
 ## Hybrid workflow contribution
 
 Coexistence is the enabling design; composability is the scientific value. The primary workflow generates spatial schedules with the conventional optimizer and evaluates/ranks them using native stochastic process ensembles from the same compiled dataset. E9 adds a controlled handoff audit to distinguish translation discrepancies from structural model differences. Process search refinement, process-informed surrogate/target iteration, and rolling-horizon adaptation are conditional on supported state and objective bridges, not assumed implemented. The paper should quantify decision value and interoperability costs rather than assert zero translation noise.
+
+## Conventional model reference evidence
+
+C5 is the primary restricted Patchworks differential verification benchmark, with a substantial pre-existing campaign; E1c calls for targeted current-release regression, not rebuilding the campaign. Public fixtures/Gavin Lake and FEMIC experiments preserve public reproducibility. See `notes/reference/c5-patchworks-verification.md`. No redistribution of proprietary vendor materials.
