@@ -354,6 +354,28 @@ The preliminary examples below use the published release, v0.2.0.
 % See notes/ems-simulation-plan.md. Existing results are pilot evidence only.
 \section{Preliminary computational evidence}
 
+\subsection{Reference-model verification}
+
+The conventional estate path has an established differential verification programme
+against the C5 demonstration model distributed with Spatial Planning Systems'
+Patchworks software \citep{ws4c5}. Earlier comparisons used a shared schedule and
+aligned accounting periods, rather than comparing the schedules selected by two
+different optimizers. The recorded 2026 reference comparisons reproduce 1,323
+comparable account-period values for each of the no-treatment and reference
+treatment schedules; the extended comparison includes flow accounts. Growth,
+network routing and derived spatial quantities were also compared. This work
+identified discrepancies in compilation and accounting semantics and documented
+remaining differences in patch and route selection. These historical results
+require a focused regression check against the frozen release used for the new
+experiments; they do not establish complete model equivalence or biological
+validation.
+
+The proprietary C5 sample is available only under the applicable Patchworks
+licence. UBC teaching and research access does not permit redistribution of
+the bundled dataset. The public verification harness and independent public
+fixtures complement this restricted reference benchmark. The C5 dataset and
+vendor-derived records are not part of the paper's reproducibility archive.
+
 \subsection{Basic model verification}
 
 A documented two-fragment test landscape was compiled and run in a clean environment
@@ -549,6 +571,13 @@ The author declares no competing interests.
 
 \section*{Data availability}
 
+The proprietary Patchworks C5 demonstration dataset and vendor-derived records
+cannot be redistributed under the author's teaching and research access.
+The verification procedure uses the public WS4 acceptance harness and legally
+obtained reference inputs; independent public fixtures and the FEMIC experiments
+provide a separate reproducibility route. Publication of aggregate C5 comparison
+results is subject to the applicable rights.
+
 The source inventories are pre-existing; the simulation and search results are new computational outputs. The eight compiled instances and their schedules are in
 the instance repositories of the UBC FRESH organisation, the software is at
 \url{https://github.com/UBC-FRESH/ws4}, and the result tables and experiment scripts are in
@@ -567,6 +596,11 @@ was used, under the author's direction, in the development of the software that 
 describes. ChatGPT (GPT-6.2) assisted with literature positioning, mathematical exposition, manuscript restructuring and planning further experiments; it did not execute the reported WS4 runs. The revised text requires the author's review and approval before submission.
 
 \begin{thebibliography}{00}
+
+\bibitem{ws4c5}
+UBC FRESH Lab, WS4 reference-model verification: parity harness and phase
+close-out reports (2026).
+\url{https://github.com/UBC-FRESH/ws4/blob/884876971c3d5cf5116d8dab937063ea615500f7/notes/design/ws4-parity-harness.md}.
 
 \bibitem{ws4ecosystem}
 UBC FRESH Lab, WS4 ecosystem process implementation and reference documentation,
