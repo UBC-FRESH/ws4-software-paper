@@ -9,8 +9,7 @@ Configuration: `experiments/configs/e9d_hybrid.yaml`, frozen before any tape was
 ## What was run
 
 A conventional portfolio of 16 schedules was ranked twice: once by the deterministic conventional
-replay (H0) and once by a process ensemble over 20 common stochastic realizations (H1). The two
-selected schedules were then compared on 30 independent held-out realizations. In all, 440 process
+replay (H0) and once by a process ensemble over 20 common stochastic realizations (H1). The common winner and ensemble runner-up were then compared on 30 independent held-out realizations. In all, 440 process
 runs were made at the pinned revision: 320 training runs, 60 held-out runs, and 60 runs
 reproducing the earlier milestone.
 
@@ -24,14 +23,14 @@ historical fire record, and the public bundle ships none.
 
 | Pull request | Capability | State |
 | --- | --- | --- |
-| [#1487](https://github.com/UBC-FRESH/ws4/pull/1487) | five named burned-area measures, run metadata, schedule conversion message | green, merge requested |
-| [#1489](https://github.com/UBC-FRESH/ws4/pull/1489) | harvested volume from the compiled treatment and product definitions | green, merge requested |
-| [#1490](https://github.com/UBC-FRESH/ws4/pull/1490) | documented FWI inputs for the fire-behaviour path | green, merge requested |
-| [#1492](https://github.com/UBC-FRESH/ws4/pull/1492) | export of a realized cohort state as a compiled dataset | green, merge requested |
-| [#1494](https://github.com/UBC-FRESH/ws4/pull/1494) | fire fuel cache keyed by frame content | green, merge requested |
+| [#1487](https://github.com/UBC-FRESH/ws4/pull/1487) | five named burned-area measures, run metadata, schedule conversion message | merged (see audit below) |
+| [#1489](https://github.com/UBC-FRESH/ws4/pull/1489) | harvested volume from the compiled treatment and product definitions | merged (see audit below) |
+| [#1490](https://github.com/UBC-FRESH/ws4/pull/1490) | documented FWI inputs for the fire-behaviour path | merged (see audit below) |
+| [#1492](https://github.com/UBC-FRESH/ws4/pull/1492) | export of a realized cohort state as a compiled dataset | merged (see audit below) |
+| [#1494](https://github.com/UBC-FRESH/ws4/pull/1494) | fire fuel cache keyed by frame content | merged (see audit below) |
 
-The dependency order is #1487 first; #1489, #1490, #1492 and #1494 retarget to `main` once it
-lands. The merge request is on #1487. Nothing is merged.
+The five PRs were merged after individual green CI, retaining dependency ancestry. The
+final merged revision and execution-pin caveat are recorded in the editorial audit below.
 
 ### 1.2 Two defects found and fixed
 
@@ -149,12 +148,13 @@ implies.
 
 - The deterministic and the process-ensemble ranking select the same schedule on this portfolio, so
   the decision is unchanged.
-- The process ensemble reorders the runners-up, and its ordering is confirmed on held-out tapes.
+- The process ensemble reorders the runners-up; the held-out comparison supports the ordering of its top two candidates only.
 - Under this regime the realized harvest is about 44 percent of the conventional harvest, and the
   conventional band is not attainable on the process path. That is a property of the scenario, not
   of the accounting.
-- The paired comparison is sound: the random draws are common, and the only difference in the
-  disturbance opportunity comes from the schedule's own effect on fuel.
+- The severity check at seed 301 agrees on shared burned fragment-years. Different ignition sets
+  are compatible with management-dependent fuel eligibility; this does not independently verify
+  every random draw or prove the cause of every unmatched ignition.
 
 ## 4. Limitations
 
@@ -162,7 +162,7 @@ implies.
   calibrated; the public bundle ships no historical fire-size sample.
 - The portfolio is 16 schedules on one 1,000-block subset, with five seeds for the milestone and
   20 training tapes for the experiment. The plan allows up to 20 schedules and asks for 20 training
-  tapes; this run uses the minimum of that range for the portfolio.
+  tapes; this run uses 16 of the permitted 12--20 candidates.
 - The held-out comparison covers two schedules, because H0 and H1 selected the same one.
 - The runs were made on a pre-merge integration revision. If any of the five pull requests changes,
   the experiment has to be re-run.
@@ -201,3 +201,36 @@ The experiment was executed by an AI coding agent in an OpenCode session on 2026
 wrote the decision scripts in `experiments/scripts/`, ran every command recorded here, opened the
 issues and pull requests listed above, and drafted this note. The scripts and results have not yet
 been reviewed by a human co-author.
+
+
+## 2026-12-15 editorial reconciliation and merge status
+
+| WS4 PR | Merge commit |
+| --- | --- |
+| #1487 | `e6e746b0840562a23c1a1cf5442439df06ba9840` |
+| #1489 | `f3325e60643369e7060e6675f703fb80ebf63c24` |
+| #1490 | `aba6a3bc18f52ee8fdf040bc5671c210fe8be10d` |
+| #1492 | `e153e63f645cdef29f204cd1735c0d5a99abef5a` |
+| #1494 | `0274027af77a5af7682bf6a4e516ed330139b18c` |
+
+The final `main` commit is `0274027af77a5af7682bf6a4e516ed330139b18c`; individual PR CI was green at the reviewed head SHAs.
+Combined post-merge CI was pending at audit time. The experiment actually ran at the pinned local
+integration commit `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42`, which is not currently retrievable from GitHub (422).
+Publication of the exact commit and tree comparison against `main` remain required. A merge is
+not proof that code trees are identical. If the trees differ, rerun the affected experiments.
+
+The editor recomputed the held-out means and standard errors from all 30 paired CSV rows and
+checked 320 training and 60 held-out recorded rows. Spearman rank correlation is 0.911765;
+the mean of candidate-specific realized/conventional harvest ratios is 0.437143. The held-out
+mean harvests are 56,530.736 and 47,118.093 m3; empirical lower-tail means (lowest six of 30)
+are 49,416.697 and 40,250.130 m3. The paired harvest difference is 9,412.644 (SE 850.269),
+positive in 29 pairs. Biomass difference is 2,834.119 (SE 2,243.791), and footprint difference
+20.285 (SE 24.686): a positive footprint difference is not a benefit. Both selections are
+identical across H0 and H1, so no method advantage is demonstrated. The alternate held-out
+comparison verifies two candidates, not the entire ordering. The portfolio builder checks
+all three replayed timber bands and distinct schedules; it does not independently validate
+post-filter spatial feasibility, so the manuscript does not claim that. The CRN diagnostic
+checks severity on shared fragment-years at one seed, not every stochastic draw. Archive
+per-candidate per-tape training outcomes and the pre-scoring configuration provenance before
+final publication; ranking summaries and run records alone do not permit full independent
+recalculation of H1 from the committed files. No independent model execution was performed.

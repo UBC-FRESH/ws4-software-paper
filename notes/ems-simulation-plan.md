@@ -175,3 +175,14 @@ E0 then E1 are the next executable tasks; E7, E8 and E9 required before final ar
 ## Executed minimum-viable E9 milestone (handoff)
 
 TSA23 materialization and schedule-transfer pilot completed; see `notes/reference/e0-e9-milestone-evidence.md`, `experiments/instances.lock.yaml` and current `paper/results/`. Conventional work at `88487697`, corrected process lanes at `a1a65cfa` (tree-identical to `07054c10`). This is E0 partial and E9 initial pilot, not completion of the E9d-hybrid portfolio/ranking study. Four arms, five common seeds, two lanes, ten-year process horizon. Remaining: public TSR crosswalk and other instances, process harvested-volume/account semantics, issues 1481–1484 and open greedy-seeding issue 1480, calibration/FBP input path, L1/L2/L4, and confirmatory portfolio and held-out evaluation. Prioritize documented process configurations and supported common outcomes before expanding run counts.
+
+
+### 2026-12-15 Stage A/B update (supersedes prior pilot status)
+
+TSA23 E9d-hybrid pilot executed: 16 distinct replay-verified timber-band candidates, 20 training
+seeds per candidate, 30 held-out seeds for the common winner and H1 runner-up. See
+`notes/reference/e9d-hybrid-evidence.md`. H0 and H1 selected the same schedule. Five WS4 PRs are
+merged; publish exact execution revision and compare source trees before final reproducibility
+sign-off. Remaining E0 and flagship confirmation, documented calibration limits, independent
+spatial feasibility checks, raw training outcomes archive, L1/L2 and raster lane constraints stay
+open. No general H1 decision advantage or adaptive reoptimization claim.

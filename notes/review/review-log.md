@@ -198,3 +198,10 @@ Inspected WS4 main at 884876971c3d5cf5116d8dab937063ea615500f7, ecosystem source
 ## E0/E9 milestone editorial reconciliation
 
 Incorporated the corrected TSA23 pilot into abstract, methods/results, discussion, conclusion and data/AI statements. Used current CSVs and the verification report, checked source commit tree equality, and documented the discrepancy in the handoff's burned-area mean in the evidence note. Four passes, one pass with defect and one recorded account-semantics check; partial E0 and pilot E9 only. No scientific ranking, fire calibration, completed portfolio study or process-path harvest target claim. Existing historical conventional benchmarks retained as such. No simulations or local compilation. Author review outstanding.
+
+
+## E9d-hybrid editorial review, 2026-12-15
+
+- Recalculated 60 milestone rows, 16 ranking summaries, and 30 held-out pairs from committed CSVs at `4c26ccd7f7fb5735f13328812911542e6aa6b5e3`. Verified all five PR mergers and individual CI. The exact integration commit is not publicly retrievable yet; final tree equivalence and combined CI remain outstanding.
+- Accept the identical H0/H1 choice as a null decision result. Report the fallback paired comparison, not an H1-versus-H0 improvement. Correct the S3 default-fire biomass row and actual harvested areas. Do not reuse stale trajectory figures. Correct the biomass-SE characterization, distinguish positive footprint differences from preference, and bound the CRN check to seed 301 and shared fragment-years.
+- Timber band feasibility is demonstrated by portfolio acceptance; independent post-filter spatial feasibility is not. Treatment age windows and uncalibrated regimes remain limitations. The raw training outcome matrix and integration revision must be archived for final reproduction. No new simulations; author review outstanding.

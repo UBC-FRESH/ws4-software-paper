@@ -20,6 +20,8 @@ the run was made. Nothing in this file was downloaded into the paper repository.
 | Python | 3.12.3 |
 | numpy / pandas / pyarrow | 2.5.5 / 3.1.2 / 26.0.1 |
 | scipy / numba / networkx | 1.18.1 / 0.68.1 / 3.7 |
+| WS4 final merged main, not the execution pin | `0274027af77a5af7682bf6a4e516ed330139b18c` (five PR merges on 2026-12-15; combined CI and tree equivalence remain to be checked) |
+| Exact execution revision availability | GitHub could not resolve `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42` during manuscript audit; publish that commit and compare Git trees before treating main as equivalent. |
 | Why the integration revision | It carries the named burned-area measures (#1487), harvested-volume accounting from the compiled treatment and product definitions (#1489), documented FWI inputs for the fire-behaviour path (#1490), the restart export (#1492), and the fuel-cache fix (#1494). The dashboard is green on the integration branch |
 | If a pull request changes | The process lanes have to be re-run; this row records the exact commit the numbers came from |
 

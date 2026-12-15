@@ -19,9 +19,8 @@ something does. In the fire-off lane the harvested volume of each schedule equal
 conventional replay to the cubic metre. In the default fire lane the same schedules harvest
 about 40 percent of that, because fire mortality removes the stock before the harvest.
 
-It does not demonstrate the E9d-hybrid decision experiment. That experiment needs a portfolio of
-12 to 20 schedules, 20 training tapes per candidate, an H0 against H1 ranking and 30 held-out
-tapes. The protocol's lanes L1 and L2 were not run, and the raster fire-growth sources cannot run
+This milestone alone does not demonstrate the E9d-hybrid decision experiment; the subsequent
+16-candidate experiment is recorded separately in `notes/reference/e9d-hybrid-evidence.md`. The protocol's lanes L1 and L2 were not run, and the raster fire-growth sources cannot run
 on this instance. The estate's documented harvest target was not available, so the harvest
 reference is a pilot value derived from the subset. The fire lanes are the engine's regime with a
 documented fire-weather parameterization, not a calibrated regime.
@@ -43,7 +42,7 @@ documented fire-weather parameterization, not a calibrated regime.
 
 The revision was chosen because it carries `ws4/ecosystem/`, which the v0.2.0 release does not.
 The process lanes ran on a pre-merge integration revision; `experiments/instances.lock.yaml`
-records it, and the lanes have to be re-run if any of the four pull requests changes.
+records it, and the lanes have to be re-run if any of the five pull requests changes.
 
 E0 is not complete. The protocol's E0 also requires the reference, pilot, flagship and scale
 instances and the public TSR crosswalk; only the TSA23 transfer instance was materialised here.
@@ -138,10 +137,10 @@ band each schedule was optimised against can now be checked on the process path.
 | C0 | 312,083 (301,665 to 321,549) | 403,540 (391,449 to 427,071) | 0 | 19,243 (18,283 to 19,749) | 9,959 (9,868 to 10,045) | 966,332 (943,890 to 977,965) |
 | S1 | 311,137 (298,124 to 322,135) | 384,860 (369,718 to 408,020) | 35,847 (30,618 to 38,446) | 18,853 (18,336 to 19,526) | 9,917 (9,826 to 10,003) | 949,204 (927,580 to 960,281) |
 | S2 | 314,945 (304,324 to 323,109) | 379,221 (360,865 to 400,667) | 42,854 (35,696 to 46,873) | 18,858 (18,231 to 19,622) | 9,842 (9,660 to 10,021) | 947,503 (928,274 to 961,596) |
-| S3 | 311,243 (294,618 to 326,667) | 391,533 (376,874 to 414,948) | 29,092 (24,422 to 32,822) | 18,881 (18,371 to 19,607) | 9,882 (9,694 to 10,018) | 948,998 (923,409 to 963,648) |
+| S3 | 312,669 (301,750 to 326,667) | 391,598 (377,081 to 414,948) | 29,092 (24,422 to 32,822) | 18,772 (18,139 to 19,607) | 9,875 (9,694 to 10,018) | 948,937 (923,409 to 963,648) |
 
 Fire mortality removes the stock before the harvest, so the realized harvest is about 40 percent
-of the conventional one. The arms are still not distinguishable from the control: the seed spread
+of the conventional one. The descriptive control seed spread is larger than the spread of the arm means: the seed spread
 of final biomass in the control (19,884 t) is larger than the spread of the four arm means
 (3,808 t).
 
@@ -217,7 +216,7 @@ further and therefore evaluates more fire events.
 
 ## 9. Limitations and what was not verified
 
-- The pilot ran on a pre-merge integration revision. If any of the four pull requests changes,
+- The pilot ran on a pre-merge integration revision. If any of the five pull requests changes,
   the lanes have to be re-run.
 - Five seeds, not the protocol's 20 training and 30 held-out tapes.
 - One horizon, ten years. The schedules are 30-year schedules; only their first decade was
@@ -232,7 +231,7 @@ further and therefore evaluates more fire events.
 - The restart export preserves area, age, track, block and group, and re-derives biomass, fuel,
   snags and species composition. It cannot reproduce an uninterrupted run's ecological trajectory.
 - Lanes L1 and L2 were not run.
-- No claim is made about seed sensitivity or about ranking schedules; `ws4#1480` is still open and
+- No claim is made here about optimizer seed sensitivity; `ws4#1480` is still open and
   the runs used no greedy seeding.
 - The E0 freeze is partial: only the TSA23 instance was materialised.
 
@@ -295,3 +294,25 @@ that set, and the columns it names (`engine_burned_ha`, `distinct_burned_ha`) ar
 `paper/results/milestone_results.csv`.
 
 The manuscript editor independently recomputed arithmetic means and extrema from the 20 current rows of each lane at paper commit `7f849a1d5bf06f863a031eaec8830384013d9f0e`, not the superseded directories. Biomass means and harvested areas agree with the per-arm summary to rounding. Across the 20 fire-on rows, `engine_burned_ha` averages 36,329.64935 ha and `distinct_burned_ha` averages 18,943.4033 ha. The latter counts each fragment once per offset and sums offsets, not once per decade. The handoff's 35,882 ha engine mean does not match these CSV rows; 18,944 ha is approximate. Use the current CSV means. The whole-run distinct fragment area in `paper/results/verification_report.md` ranges from 9,379.2 to 10,060.5 ha; its denominator differs from the per-offset sums. The earlier verification summary's 1.89–1.97 per-run ratio is not a reliable description of the current rows (CSV ratio range 1.487–2.540; whole-run ratios differ). No raw run outputs changed. The seed-range comparison is descriptive, not a formal equivalence or significance test. The GitHub commit objects for `a1a65cfa` and `07054c10` were checked and both report tree `336929d14a006d52fe8ae582ddad571005a5c9f6`. No repeat runs needed for tree-identical merge; no new execution by the manuscript editor.
+
+
+## 2026-12-15 integration and editorial audit
+
+At manuscript commit `4c26ccd7f7fb5735f13328812911542e6aa6b5e3`, the editor independently inspected the 60-row
+`paper/results/milestone_results.csv`, not the superseded result sets. All 60 rows succeeded,
+with 60 unique event digests and independent annual-area agreement. With the fuel-cache fix, the
+S3 default-fire mean biomass is 312,669 t (301,750--326,667 t), not the earlier 311,243 t. The
+S3 row above has been corrected from the current CSV. Actual harvested areas for S1, S2 and S3
+are 414.753, 420.885 and 308.470 ha, respectively; scheduled area is not harvested area.
+The manuscript does not reuse the earlier trajectory figures because the final cache-fix rerun
+modified at least one input trajectory and the figure PDFs were not regenerated in that commit.
+The report's residual sentence claiming the fragments field counts cohorts is stale: it reports
+1,797 fragments, matching the inventory, after #1487. The age-window divergence between optimizer
+and replay remains a limitation. Partial burned area is a mortality-weighted model quantity,
+not observed burn coverage. No new process runs were executed by the editor.
+
+All five WS4 PRs were merged on 2026-12-15 after individually passing CI. The final merged revision
+is `0274027af77a5af7682bf6a4e516ed330139b18c`. The experimental revision `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42`
+remains the actual execution pin; GitHub could not resolve it at audit time. Publish that exact
+commit (or provide its independently verifiable source-tree hash) and compare to the merged tree.
+Do not silently replace the execution pin, or assert tree equality before verification.
