@@ -183,3 +183,8 @@ Revised the manuscript around fragment state, block decisions and landscape eval
 ## EMS retargeting (P4.3, 2026-12-14)
 
 Maintainer approved EMS. ADR 0006 and the E0–E6 protocol supersede the short-note plan. Reviewed pinned public FEMIC external gitlinks and selected Gavin Lake, TSA27, TSA47 and TSA46 as core candidates; no artifact materialization or simulations executed. Manuscript is transitional; exact journal guide not accessible. Author review remains open.
+
+
+## Instance and architecture correction (P4.3, 2026-12-14)
+
+GBR excluded; TSA29/TSA23 primary/transfer, TSA27 pilot, Gavin Lake parity, northeast cohort and qualified portal instances scaling. E7 native fire and E8 deployment are essential; national stress optional. No simulations or direct portal availability confirmation.
