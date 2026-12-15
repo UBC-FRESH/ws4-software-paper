@@ -77,7 +77,7 @@ def main() -> None:
     rows: list[dict[str, str]] = []
     for row in accepted:
         candidate = row["candidate"]
-        source = Path(row["schedule"])
+        source = args.portfolio.parent / row["schedule"]
         target = runtime_portfolio / source.name
         shutil.copy2(source, target)
         for seed in seeds:

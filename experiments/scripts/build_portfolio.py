@@ -271,9 +271,9 @@ def main() -> None:
                         "feasible": feasible,
                         "distinct": distinct,
                         "accepted": feasible and distinct,
-                        "schedule": str(schedule),
+                        "schedule": schedule.name,
                         "schedule_sha256": digest,
-                        "replay": str(replay_dir),
+                        "replay": replay_dir.name,
                     }
                 )
                 print(
