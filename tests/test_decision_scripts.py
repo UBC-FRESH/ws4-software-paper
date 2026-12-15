@@ -14,6 +14,7 @@ if str(EXPERIMENTS) not in sys.path:
 import _values  # noqa: E402
 import compare_selected  # noqa: E402
 import rank_portfolio  # noqa: E402
+import run_plan_parallel  # noqa: E402
 import verify_crn  # noqa: E402
 
 
@@ -83,3 +84,19 @@ def test_run_metrics_reads_the_three_outcomes(tmp_path: Path) -> None:
     )
     metrics = compare_selected.run_metrics(tmp_path)
     assert metrics == {"harvest_m3": 100.0, "biomass_t": 200.0, "footprint_ha": 300.0}
+
+
+def test_chunk_rows_keeps_plan_order_and_covers_every_row() -> None:
+    """Round-robin chunks cover every row once and stay in plan order."""
+    rows = [{"run_id": f"r{index}"} for index in range(7)]
+    chunks = run_plan_parallel.chunk_rows(rows, 3)
+    assert [len(chunk) for chunk in chunks] == [3, 2, 2]
+    flattened = [row["run_id"] for chunk in chunks for row in chunk]
+    assert sorted(flattened) == sorted(row["run_id"] for row in rows)
+    assert chunks[0][0]["run_id"] == "r0"
+
+
+def test_chunk_rows_drops_empty_chunks() -> None:
+    """More workers than rows yields only the non-empty chunks."""
+    rows = [{"run_id": "r0"}]
+    assert len(run_plan_parallel.chunk_rows(rows, 4)) == 1
