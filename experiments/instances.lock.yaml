@@ -90,3 +90,19 @@ evidence report, not a property of the schedules.
 Lanes: the default fire regime (`experiments/run_matrix.csv`) and a fire-off lane
 (`experiments/run_matrix_nofire.csv`, which adds `--ignition-rate 0`). Both lanes use the same
 subset, schedules, topology, horizon and seeds, so the two records are directly comparable.
+
+## Process revision and the superseded lanes
+
+The first process runs of this milestone were made at `884876971c3d5cf5116d8dab937063ea615500f7`
+and are affected by the LANDIS area-scaling defect (`UBC-FRESH/ws4#1485`). They are kept for audit
+in `experiments/superseded/` and `paper/results/superseded/`, and they are not the milestone's
+results.
+
+| Item | Value |
+| --- | --- |
+| Revision of the reported process lanes | `a1a65cfa7ac3282585be50263e5652a13216f69f`, head of `issue-1485-landis-area-scaling` (pull request #1486), not merged when the runs were made |
+| Fix | The transition scales the ANPP term by the cohort's area share, so per-hectare growth no longer scales with `1 / area_fraction` |
+| Plans and records | `experiments/run_matrix.csv`, `experiments/run_matrix_recorded.csv`, `experiments/run_matrix_nofire.csv`, `experiments/run_matrix_nofire_recorded.csv` |
+| Unchanged inputs | Subset, schedules, topology, horizon and seeds are the ones above; only the WS4 revision differs from the superseded runs |
+| If the fix changes | The process lanes have to be re-run; this row records the exact commit the numbers came from |
+| Conventional work | The subset, the reference, the three schedules and the conventional replays were made at `884876971c3d5cf5116d8dab937063ea615500f7` and are unaffected |

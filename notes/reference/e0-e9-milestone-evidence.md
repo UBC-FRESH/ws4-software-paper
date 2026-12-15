@@ -23,7 +23,8 @@ pilot value derived from the subset. The fire regime is the engine's uncalibrate
 
 The main scientific result is a null result, and it is reported as such: at a ten-year horizon
 under the default fire regime, the three schedules are not distinguishable from the no-action
-control, because the spread between seeds is larger than the difference between arms.
+control, because the spread between seeds is larger than the difference between arms. With the
+fire source disabled the same schedules separate cleanly.
 
 ## 1. Instance and software freeze (E0, partial)
 
@@ -35,7 +36,8 @@ control, because the spread between seeds is larger than the difference between 
 | Members | 86 tar members inspected before extraction; no C5 or sample members |
 | FEMIC parent | `cc09aac39377d83f2df1bbed936fdf4afaf24694`, gitlink `external/femic-tsa23-instance` at `83ddbfd0bdad53de5d85dfc40d54a869ba882555` |
 | Local inventory | The FEMIC clone's `external/` checkout does not contain this instance, so the public bundle was downloaded once and verified |
-| WS4 revision | `884876971c3d5cf5116d8dab937063ea615500f7`, installed from `git archive` into a fresh environment |
+| WS4 revision, conventional work | `884876971c3d5cf5116d8dab937063ea615500f7`, installed from `git archive` into a fresh environment |
+| WS4 revision, reported process lanes | `a1a65cfa7ac3282585be50263e5652a13216f69f`, the head of `issue-1485-landis-area-scaling` (pull request #1486), not merged when the runs were made |
 | Environment | Python 3.12.3, numpy 2.5.5, pandas 3.1.2, pyarrow 26.0.1, scipy 1.18.1, numba 0.68.1, networkx 3.7, pyproj 3.8.0 |
 
 The revision was chosen because it carries `ws4/ecosystem/`, which the v0.2.0 release does not; the
@@ -65,7 +67,7 @@ topology from the smallest block identifier with at least four neighbours (block
 The builder filters the track-scoped tables as well as the block-scoped ones. That is not
 cosmetic: an earlier build that filtered only fragments and blocks left the whole estate's 143,258
 tracks and 2.9 million feature rows in place, and a one-year process run on 100 blocks then did
-not finish within 600 s. With the track-scoped tables filtered the same run takes 2.13 s.
+not finish within 600 s. With the track-scoped tables filtered the same run takes 2.26 s.
 
 ## 3. Conventional schedules
 
@@ -123,15 +125,15 @@ batching.
 
 | Item | Value |
 | --- | --- |
-| Runs | 20: four arms, seeds 301 to 305 |
+| Runs | 20 per lane: four arms, seeds 301 to 305 |
 | Horizon | 10 years, the first decadal period of each 30-year schedule |
-| Status | all 20 exit 0 |
-| Wall clock | 20.16 to 22.52 s per run, 422 s in total |
-| Digests | 20 distinct evaluation digests |
+| Status | all 40 runs exit 0 |
+| Wall clock | 18.8 to 20.6 s per run with fire, 15.5 to 29.9 s without |
+| Digests | 20 distinct evaluation digests per lane |
 
-The recorded matrix was written by an earlier revision of the driver, which wrote its record once
-at the end. The committed driver writes the record after every run and refuses to continue from a
-partial output directory; the record's columns are unchanged.
+The first process runs of this milestone were made at `88487697`, before the LANDIS area-scaling
+defect was fixed. They are kept in `paper/results/superseded/` and `experiments/superseded/` and
+are not the milestone's results; the lanes reported here were re-run at the fix revision.
 
 ## 5. Results
 
@@ -140,17 +142,17 @@ Per-arm means over the five seeds, with the seed range in brackets. The full 20-
 
 | Arm | Final live biomass (t) | Final fuel (t) | Engine burned area (ha) | Distinct burned area (ha) | Largest single-offset burned area (ha) | Fire events | Harvested area (ha) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| C0 | 440,583 (397,185 to 512,615) | 67,232 (60,607 to 78,079) | 72,249 (68,428 to 77,754) | 36,471 (33,337 to 40,687) | 6,709 (5,613 to 7,690) | 9,340 | 0.0 |
-| S1 | 446,251 (394,129 to 497,092) | 68,087 (60,101 to 75,815) | 71,656 (64,236 to 79,871) | 35,136 (32,947 to 38,867) | 6,429 (5,546 to 7,319) | 9,269 | 559.1 |
-| S2 | 418,754 (382,773 to 469,521) | 63,845 (58,275 to 71,611) | 74,684 (69,061 to 82,366) | 36,398 (33,447 to 39,747) | 6,563 (5,194 to 7,296) | 9,579 | 582.2 |
-| S3 | 429,978 (406,964 to 475,791) | 65,536 (62,173 to 72,414) | 74,020 (64,245 to 90,831) | 35,582 (33,258 to 38,724) | 6,340 (6,011 to 7,341) | 9,515 | 412.3 |
+| C0 | 309,787 (298,854 to 321,549) | 50,252 (48,042 to 52,496) | 36,778 (31,810 to 39,684) | 19,469 (18,283 to 20,312) | 5,437 (4,816 to 5,893) | 4,973 | 0.0 |
+| S1 | 314,105 (298,954 to 327,267) | 50,701 (48,281 to 53,293) | 35,497 (29,225 to 38,052) | 18,667 (18,194 to 19,653) | 5,360 (4,754 to 5,725) | 4,831 | 559.1 |
+| S2 | 317,423 (298,515 to 333,335) | 51,041 (48,556 to 52,455) | 37,567 (30,980 to 47,789) | 19,063 (18,814 to 19,377) | 5,339 (4,799 to 5,884) | 5,078 | 582.2 |
+| S3 | 312,540 (284,679 to 326,842) | 50,616 (46,410 to 52,683) | 35,477 (30,985 to 39,413) | 18,576 (17,342 to 19,611) | 5,421 (4,806 to 5,876) | 4,741 | 412.3 |
 
 The harvest is identical across seeds within an arm, as expected for a fixed schedule: ten harvest
 events per run, 53 blocks in S1, 80 in S2 and 48 in S3.
 
-The arms are not distinguishable. The seed range of final biomass within the control alone is
-115,430 t, while the range of the four arm means is 27,497 t. The same holds for burned area and
-fuel. Figures are in `paper/results/`:
+The arms are not distinguishable under this regime. The seed range of final biomass within the
+control alone is 22,695 t, while the range of the four arm means is 7,636 t. The same holds for
+burned area and fuel. Figures are in `paper/results/`:
 
 - `fig_trajectory_state_biomass_t.pdf`, `fig_trajectory_state_fuel_t.pdf`,
   `fig_trajectory_state_snag_t.pdf`: per-offset mean and seed range by arm.
@@ -162,21 +164,20 @@ fuel. Figures are in `paper/results/`:
 The same 20 runs were repeated with the fire source disabled (`--ignition-rate 0`), which leaves
 succession, regeneration and the scheduled harvests in place. The plan is
 `experiments/run_matrix_nofire.csv`, the record is `experiments/run_matrix_nofire_recorded.csv`,
-and the summary is `paper/results/nofire_results.csv`. All 20 runs exited 0 in 14.1 to 15.8 s.
+and the summary is `paper/results/nofire_results.csv`.
 
-| Arm | Final live biomass (t) | Final fuel (t) | Harvested area (ha) | Wall clock (s) |
-| --- | --- | --- | --- | --- |
-| C0 | 1,066,822 (identical in all five seeds) | 181,783 | 0.0 | 15.2 |
-| S1 | 1,029,286 (1,028,605 to 1,030,036) | 174,627 | 559.1 | 15.0 |
-| S2 | 1,039,069 (1,038,570 to 1,040,057) | 176,052 | 582.2 | 14.4 |
-| S3 | 1,040,576 (1,039,886 to 1,040,973) | 176,493 | 412.3 | 14.5 |
+| Arm | Final live biomass (t) | Final fuel (t) | Harvested area (ha) |
+| --- | --- | --- | --- |
+| C0 | 809,295 (identical in all five seeds) | 144,718 | 0.0 |
+| S1 | 778,904 (778,046 to 779,495) | 138,487 | 559.1 |
+| S2 | 787,721 (786,697 to 788,445) | 139,799 | 582.2 |
+| S3 | 786,597 (785,453 to 787,082) | 139,857 | 412.3 |
 
-With fire off the arms separate cleanly and the seed spread almost disappears: the control is
-identical in all five seeds, and the three schedules sit 2.5 to 3.5 percent below it in final live
-biomass, in the order their harvest level predicts. The null result in the fire lane is therefore a
-property of the disturbance regime, not of the schedules. Under the default regime the seed spread
-in the control (115,430 t) is four times the spread between arm means (27,497 t), and the state
-defect in [ws4#1485](https://github.com/UBC-FRESH/ws4/issues/1485) inflates that noise further.
+With fire off the arms separate cleanly and the seed spread disappears: the control is identical in
+all five seeds, and the three schedules sit 2.7 to 3.8 percent below it in final live biomass. The
+null result in the fire lane is therefore a property of the disturbance regime, not of the
+schedules. Under the default regime the seed spread in the control (22,695 t) is three times the
+spread between arm means (7,636 t).
 
 This lane is not the protocol's L1: succession and regeneration still run and establishment is
 still stochastic. It is the fire-off comparison point. Figures are
@@ -185,46 +186,55 @@ still stochastic. It is the fire-off comparison point. Figures are
 ## 6. Verification of the six protocol checks
 
 `paper/results/verification_report.md` holds the evidence and the verdicts, produced by
-`experiments/scripts/verify_milestone.py`.
+`experiments/scripts/verify_milestone.py` on the reported lane.
 
 | Check | Verdict | Evidence |
 | --- | --- | --- |
 | Schedule transfer | pass | Every schedule uses the `offset` header, every scheduled block exists in the dataset, no harvest event falls outside the horizon, and every harvested block is scheduled inside it |
 | Fragment identifiers | pass | No fragment identifier in any event log is absent from the dataset |
 | Spatial consistency | pass | 3,496 block edges all inside the dataset; 12,121 fragment fire edges recomputed independently match the engine's reported count; 1,000 blocks match |
-| State conservation | pass with a recorded defect | Distinct burned area and harvested area never exceed the estate; the engine's burned-area account does, and its ratio to the distinct-fragment area is 1.7 to 2.7 per run |
-| Reproducibility | pass | A repeat of `c0-seed301` gives an identical event digest and an identical evaluation file; a different seed gives a different digest |
+| State conservation | pass with a recorded defect | Distinct burned area and harvested area never exceed the estate; the engine's burned-area account does, and its ratio to the distinct-fragment area is 1.89 to 1.97 per run |
+| Reproducibility | pass | A repeat of the first control run gives an identical event digest and an identical evaluation file; a different seed gives a different digest |
 | Account semantics | recorded | The process path has no harvested-volume account, so the even-flow band can only be checked on the conventional replay |
 
 ## 7. Findings filed against WS4
 
-| Issue | Finding | Consequence for this milestone |
+| Issue | Finding | Status |
 | --- | --- | --- |
-| [ws4#1481](https://github.com/UBC-FRESH/ws4/issues/1481) | `fire.burned_area_ha` counts a fragment once per propagation event | The engine account reports up to 90,831 ha burned on a 12,850 ha estate; the milestone reports the distinct-fragment area beside it |
-| [ws4#1482](https://github.com/UBC-FRESH/ws4/issues/1482) | `process_dataset.json` reports cohort rows under the key `fragments` | The run metadata disagrees with the dataset it ran on |
-| [ws4#1483](https://github.com/UBC-FRESH/ws4/issues/1483) | `run-dataset` cannot use the FWI scenarios or FBP stand curves that ship with the instance | The fire regime is the engine's uncalibrated default |
-| [ws4#1484](https://github.com/UBC-FRESH/ws4/issues/1484) | Schedules with a `period` column are rejected while `--initial-schedule` still documents `period` | The bundle's own fire schedules do not load; the milestone converted its schedules to `offset` |
-| [ws4#1485](https://github.com/UBC-FRESH/ws4/issues/1485) | LANDIS succession scales per-hectare growth by `1 / area_fraction`, so post-fire cohorts run away | At ten years, 24.1 percent of the reported live biomass sits in cohorts above every species maximum, and the state grows without bound |
+| [ws4#1481](https://github.com/UBC-FRESH/ws4/issues/1481) | `fire.burned_area_ha` counts a fragment once per propagation event | open; the milestone reports the distinct-fragment area beside the engine account |
+| [ws4#1482](https://github.com/UBC-FRESH/ws4/issues/1482) | `process_dataset.json` reports cohort rows under the key `fragments` | open |
+| [ws4#1483](https://github.com/UBC-FRESH/ws4/issues/1483) | `run-dataset` cannot use the FWI scenarios or FBP stand curves that ship with the instance | open; the fire regime is the engine's uncalibrated default |
+| [ws4#1484](https://github.com/UBC-FRESH/ws4/issues/1484) | Schedules with a `period` column are rejected while `--initial-schedule` still documents `period` | open; the milestone converted its schedules to `offset` |
+| [ws4#1485](https://github.com/UBC-FRESH/ws4/issues/1485) | LANDIS succession scaled per-hectare growth by `1 / area_fraction`, so post-fire cohorts ran away | fixed in [ws4#1486](https://github.com/UBC-FRESH/ws4/pull/1486), green on CI, awaiting merge |
+
+The effect of the #1485 fix on this milestone's own configuration, ten years on the 1,000-block
+subset with the S1 schedule and seed 301:
+
+| | before | after |
+| --- | --- | --- |
+| Cohorts | 86,721 | 20,230 |
+| Largest density (t/ha) | 29,544.5 | 224.7 |
+| Cohorts above 400 t/ha | 1,537 | 0 |
+| Share of live biomass above 400 t/ha | 24.1 percent | 0 percent |
+| Total live biomass (t) | 457,889 | 323,047 |
 
 ## 8. Computational performance
 
-Measured on one Linux x86_64 host, single process, no other milestone jobs running.
+Measured on one Linux x86_64 host, single process.
 
 | Run | Wall clock | Peak resident memory |
 | --- | --- | --- |
-| One year, no fire, 100 blocks | 2.35 s | not recorded |
-| One year, no fire, 300 blocks | 3.71 s | not recorded |
-| One year, no fire, 600 blocks | 7.43 s | not recorded |
-| One year, no fire, 1,000 blocks | 14.22 s | not recorded |
-| Ten years, default fire, 1,000 blocks | 20.2 to 22.5 s | 0.41 GB |
-| Thirty years, no fire, 1,000 blocks | 17.2 to 18.0 s | 0.35 GB |
-| Thirty years, default fire, 1,000 blocks | 619 to 748 s | 13.1 to 13.4 GB |
+| One year, no fire, 100 blocks | 2.26 s | not recorded |
+| One year, no fire, 300 blocks | 3.99 s | not recorded |
+| One year, no fire, 600 blocks | 7.06 s | not recorded |
+| One year, no fire, 1,000 blocks | 14.55 s | not recorded |
+| Ten years, default fire, 1,000 blocks | 18.8 to 20.6 s | not recorded |
+| Thirty years, no fire, 1,000 blocks | 18.9 s | 0.36 GB |
+| Thirty years, default fire, 1,000 blocks | 31.5 s | 0.42 GB |
 
-The cost is driven entirely by fire, and the cause is the state growth reported in
-[ws4#1485](https://github.com/UBC-FRESH/ws4/issues/1485). On the 100-block subset a 30-year fire
-run ends with 1,193,701 cohorts on 179 fragments and densities up to 8,704,102 t/ha, against 398
-cohorts and 997 t/ha for the same horizon without fire. On the 1,000-block subset the ten-year
-milestone runs already carry 86,721 cohorts against 3,778 initially.
+Before the #1485 fix the same thirty-year fire run needed 748 s and 13.4 GB and produced 33,932
+events, because the cohort state was growing without bound; it now produces 7,603 events. Wall-clock figures are qualified by the host: the fire-off lane
+was re-run while other work was in flight and its per-run times ranged from 15.5 to 29.9 s.
 
 ## 9. Limitations and what was not verified
 
@@ -233,14 +243,16 @@ milestone runs already carry 86,721 cohorts against 3,778 initially.
 - One horizon, ten years. The schedules are 30-year schedules; only their first decade was
   evaluated on the process path.
 - The fire regime is the engine's default, not the instance's fire behaviour, and the bundle
-  ships no historical fire-size sample to calibrate it. At the default the estate burned a mean
-  of 3,590 ha per year of distinct fragment area, with single offsets up to 7,690 ha.
+  ships no historical fire-size sample to calibrate it. At the default the estate burned a mean of
+  1,894 ha per year of distinct fragment area, with single offsets up to 5,893 ha.
 - The harvest reference is a pilot value derived from the subset, not the estate's documented
   target.
-- The cohort state is not a valid cohort representation at ten years: 86,721 cohorts against
-  3,778 initially, with densities up to 29,544 t/ha against species maxima of 266 to 381 t/ha.
-  The totals remain plausible only because the affected cohorts hold 1.08 percent of the area.
+- Cohort count still grows with fire splitting: 3,778 cohorts initially, 20,230 at ten years and
+  88,196 at thirty years on the 1,000-block subset. Densities are now bounded, but the state size
+  is not, and that is the remaining cost driver at long horizons.
 - Lanes L1, L2 and L4 were not run. L4 is not reachable at the pinned revision.
+- The reported process lanes depend on an unmerged fix. If #1486 changes, the lanes have to be
+  re-run; the exact revision is pinned in `experiments/instances.lock.yaml`.
 - No claim is made about seed sensitivity, the greedy-seeding anomaly, or any ranking of
   schedules.
 - The E0 freeze is partial: only the TSA23 instance was materialised.
@@ -275,11 +287,15 @@ python experiments/scripts/build_targets.py --replay "$RUNTIME/replay_c0_filtere
 python experiments/scripts/filter_schedule.py --schedule "$RUNTIME/opt_s1/schedule.csv" \
   --treatment CC --out experiments/configs/sched_s1_cc.csv
 
-# 4. process matrix, summary, verification and figures
+# 4. process lanes, summary, verification and figures
 python experiments/scripts/run_matrix.py --matrix experiments/run_matrix.csv \
   --record experiments/run_matrix_recorded.csv --ws4 "$WS4" --runtime "$RUNTIME"
+python experiments/scripts/run_matrix.py --matrix experiments/run_matrix_nofire.csv \
+  --record experiments/run_matrix_nofire_recorded.csv --ws4 "$WS4" --runtime "$RUNTIME"
 python experiments/scripts/summarize_results.py --matrix experiments/run_matrix_recorded.csv \
   --runtime "$RUNTIME" --dataset subset_1000 --out paper/results
+python experiments/scripts/summarize_results.py --matrix experiments/run_matrix_nofire_recorded.csv \
+  --runtime "$RUNTIME" --dataset subset_1000 --out paper/results --prefix nofire_
 python experiments/scripts/verify_milestone.py --matrix experiments/run_matrix_recorded.csv \
   --runtime "$RUNTIME" --dataset subset_1000 --ws4 "$WS4" \
   --out paper/results/verification_report.md
@@ -287,13 +303,15 @@ python experiments/scripts/plot_trajectories.py \
   --trajectories paper/results/milestone_trajectories.csv --out paper/results --estate-ha 12850.1
 ```
 
-The figure script needs matplotlib, which the pinned environment does not install; it was run
-with the system interpreter. It reads only the CSV written by the summariser.
+The process lanes need the revision pinned in `experiments/instances.lock.yaml`, which is the head
+of `issue-1485-landis-area-scaling` until #1486 merges. The figure script needs matplotlib, which
+the pinned environment does not install; it was run with the system interpreter and reads only the
+CSV written by the summariser.
 
 ## Agent assistance
 
 The milestone was executed by an AI coding agent in an OpenCode session on 2026-12-15. The agent
-wrote the experiment scripts in `experiments/scripts/`, ran every command recorded here, opened
-the five issues listed above, and drafted this note. The agent did not modify the WS4 checkout.
-The scripts and results have not yet been reviewed by a human co-author; that review is the next
-step before any of this reaches the manuscript.
+wrote the experiment scripts in `experiments/scripts/`, ran every command recorded here, opened the
+five issues listed above, and drafted this note. It also wrote the #1485 fix, its tests and pull
+request #1486 in `UBC-FRESH/ws4`. The scripts and results have not yet been reviewed by a human
+co-author; that review is the next step before any of this reaches the manuscript.
