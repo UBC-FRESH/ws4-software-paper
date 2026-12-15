@@ -100,7 +100,8 @@ results.
 
 | Item | Value |
 | --- | --- |
-| Revision of the reported process lanes | `a1a65cfa7ac3282585be50263e5652a13216f69f`, head of `issue-1485-landis-area-scaling` (pull request #1486), not merged when the runs were made |
+| Revision of the reported process lanes | `a1a65cfa7ac3282585be50263e5652a13216f69f`, the head of `issue-1485-landis-area-scaling` when the runs were made; pull request #1486 merged it as `07054c10b92029490f35b26b73df62f09b5130b2` |
+| Same content | The tree of `a1a65cfa` and of the merge commit are both `336929d14a006d52fe8ae582ddad571005a5c9f6`, so the runs are valid for the merged revision |
 | Fix | The transition scales the ANPP term by the cohort's area share, so per-hectare growth no longer scales with `1 / area_fraction` |
 | Plans and records | `experiments/run_matrix.csv`, `experiments/run_matrix_recorded.csv`, `experiments/run_matrix_nofire.csv`, `experiments/run_matrix_nofire_recorded.csv` |
 | Unchanged inputs | Subset, schedules, topology, horizon and seeds are the ones above; only the WS4 revision differs from the superseded runs |

@@ -37,7 +37,7 @@ fire source disabled the same schedules separate cleanly.
 | FEMIC parent | `cc09aac39377d83f2df1bbed936fdf4afaf24694`, gitlink `external/femic-tsa23-instance` at `83ddbfd0bdad53de5d85dfc40d54a869ba882555` |
 | Local inventory | The FEMIC clone's `external/` checkout does not contain this instance, so the public bundle was downloaded once and verified |
 | WS4 revision, conventional work | `884876971c3d5cf5116d8dab937063ea615500f7`, installed from `git archive` into a fresh environment |
-| WS4 revision, reported process lanes | `a1a65cfa7ac3282585be50263e5652a13216f69f`, the head of `issue-1485-landis-area-scaling` (pull request #1486), not merged when the runs were made |
+| WS4 revision, reported process lanes | `a1a65cfa7ac3282585be50263e5652a13216f69f`, merged into `main` as `07054c10b92029490f35b26b73df62f09b5130b2` by pull request #1486; both commits carry the tree `336929d14a006d52fe8ae582ddad571005a5c9f6` |
 | Environment | Python 3.12.3, numpy 2.5.5, pandas 3.1.2, pyarrow 26.0.1, scipy 1.18.1, numba 0.68.1, networkx 3.7, pyproj 3.8.0 |
 
 The revision was chosen because it carries `ws4/ecosystem/`, which the v0.2.0 release does not; the
@@ -205,7 +205,7 @@ still stochastic. It is the fire-off comparison point. Figures are
 | [ws4#1482](https://github.com/UBC-FRESH/ws4/issues/1482) | `process_dataset.json` reports cohort rows under the key `fragments` | open |
 | [ws4#1483](https://github.com/UBC-FRESH/ws4/issues/1483) | `run-dataset` cannot use the FWI scenarios or FBP stand curves that ship with the instance | open; the fire regime is the engine's uncalibrated default |
 | [ws4#1484](https://github.com/UBC-FRESH/ws4/issues/1484) | Schedules with a `period` column are rejected while `--initial-schedule` still documents `period` | open; the milestone converted its schedules to `offset` |
-| [ws4#1485](https://github.com/UBC-FRESH/ws4/issues/1485) | LANDIS succession scaled per-hectare growth by `1 / area_fraction`, so post-fire cohorts ran away | fixed in [ws4#1486](https://github.com/UBC-FRESH/ws4/pull/1486), green on CI, awaiting merge |
+| [ws4#1485](https://github.com/UBC-FRESH/ws4/issues/1485) | LANDIS succession scaled per-hectare growth by `1 / area_fraction`, so post-fire cohorts ran away | fixed and merged: [ws4#1486](https://github.com/UBC-FRESH/ws4/pull/1486), squash commit `07054c10` |
 
 The effect of the #1485 fix on this milestone's own configuration, ten years on the 1,000-block
 subset with the S1 schedule and seed 301:
@@ -251,8 +251,9 @@ was re-run while other work was in flight and its per-run times ranged from 15.5
   88,196 at thirty years on the 1,000-block subset. Densities are now bounded, but the state size
   is not, and that is the remaining cost driver at long horizons.
 - Lanes L1, L2 and L4 were not run. L4 is not reachable at the pinned revision.
-- The reported process lanes depend on an unmerged fix. If #1486 changes, the lanes have to be
-  re-run; the exact revision is pinned in `experiments/instances.lock.yaml`.
+- The reported process lanes were run on the head of the fix branch and merged unchanged, so no
+  re-run is needed; the exact revisions and the shared tree are pinned in
+  `experiments/instances.lock.yaml`.
 - No claim is made about seed sensitivity, the greedy-seeding anomaly, or any ranking of
   schedules.
 - The E0 freeze is partial: only the TSA23 instance was materialised.
@@ -303,8 +304,8 @@ python experiments/scripts/plot_trajectories.py \
   --trajectories paper/results/milestone_trajectories.csv --out paper/results --estate-ha 12850.1
 ```
 
-The process lanes need the revision pinned in `experiments/instances.lock.yaml`, which is the head
-of `issue-1485-landis-area-scaling` until #1486 merges. The figure script needs matplotlib, which
+The process lanes need the revision pinned in `experiments/instances.lock.yaml`; that revision is
+merged into `main` as `07054c10`, and the pinned tree is the same. The figure script needs matplotlib, which
 the pinned environment does not install; it was run with the system interpreter and reads only the
 CSV written by the summariser.
 
