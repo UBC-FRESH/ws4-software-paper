@@ -11,7 +11,7 @@ Related: notes/adr/0006-ems-venue.md, notes/ems-simulation-plan.md
 | Conceptual and mathematical framework | Fragment state and transitions, block membership/operability, additive and emergent accounts, target penalties and feasibility | Frozen release audit, E1 |
 | Computational architecture | Compiled boundary, reproducibility, incremental evaluation, search and interfaces | Release audit, E1 and E4 |
 | Experimental methods | Public FEMIC instances, provenance, independent reference oracles, partitions, matched scenario arms, stochastic replicates and scaling | E0–E5 protocol |
-| Results: verification | Account parity and incremental error | E1 |
+| Results: verification | Existing restricted C5 Patchworks parity, focused current-release regression, public fixtures/Gavin Lake, incremental error | E1 |
 | Results: management resolution | Treatment eligibility, representable schedules and outcomes | E2 |
 | Results: spatial decision value | Paired realized harvest, habitat, opening distributions and maps; transfer | E3 |
 | Results: ecosystem process verification | LANDIS R parity, event replay, matched trajectories | E9a–c |
