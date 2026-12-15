@@ -27,3 +27,7 @@ Exclude GBR TSA46/47. TSA29 primary, TSA23 transfer, TSA27 pilot, Gavin Lake par
 ## Primary methodological contribution (supersedes the narrower framing)
 
 Unifying conventional deterministic spatial forest estate modelling with native stochastic landscape ecosystem process simulation is the paper's main research contribution. The compiled representation and schedule/target interfaces connect distinct execution paths; do not conflate process search with conventional optimizer or its account-multiplier overlay. E9 is essential, with E7 fire integration as a concrete process case. See `notes/reference/unified-architecture-evidence.md` and `notes/ems-simulation-plan.md`. The audited current WS4 source pin differs from historical v0.2.0; freeze the release before new experiments.
+
+## Hybrid workflow contribution
+
+Coexistence is the enabling design; composability is the scientific value. The primary workflow generates spatial schedules with the conventional optimizer and evaluates/ranks them using native stochastic process ensembles from the same compiled dataset. E9 adds a controlled handoff audit to distinguish translation discrepancies from structural model differences. Process search refinement, process-informed surrogate/target iteration, and rolling-horizon adaptation are conditional on supported state and objective bridges, not assumed implemented. The paper should quantify decision value and interoperability costs rather than assert zero translation noise.
