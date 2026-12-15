@@ -23,3 +23,7 @@ Use notes/section-plan.md. Every factual claim must trace to an evidence record;
 ## Revised instance and architecture direction
 
 Exclude GBR TSA46/47. TSA29 primary, TSA23 transfer, TSA27 pilot, Gavin Lake parity, northeast cohort and qualified TSA portal release scaling. Native fire integration (E7) and public portal deployment (E8) are central. CLEWs motivates optional national-scale computational fixtures, not a national resource estimate. Separate application studies remain separate; see `notes/reference/application-ecosystem.md`.
+
+## Primary methodological contribution (supersedes the narrower framing)
+
+Unifying conventional deterministic spatial forest estate modelling with native stochastic landscape ecosystem process simulation is the paper's main research contribution. The compiled representation and schedule/target interfaces connect distinct execution paths; do not conflate process search with conventional optimizer or its account-multiplier overlay. E9 is essential, with E7 fire integration as a concrete process case. See `notes/reference/unified-architecture-evidence.md` and `notes/ems-simulation-plan.md`. The audited current WS4 source pin differs from historical v0.2.0; freeze the release before new experiments.
