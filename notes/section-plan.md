@@ -13,7 +13,9 @@ Related: notes/adr/0006-ems-venue.md, notes/ems-simulation-plan.md
 | Results: verification | Account parity and incremental error | E1 |
 | Results: management resolution | Treatment eligibility, representable schedules and outcomes | E2 |
 | Results: spatial decision value | Paired realized harvest, habitat, opening distributions and maps; transfer | E3 |
+| Results: native fire integration | Independent fire kernel and coupled state checks, event maps and accounts | E7 |
 | Results: search and scalability | Anytime quality, feasible schedules, time/memory, exact equivalent bounds only | E4–E5 |
+| Deployment and reproducibility | Audited public portal coverage and reproducible examples | E8 |
 | Discussion | Generalisable modelling insights, limitations, no extrapolation or unsupported validation, contrast alternatives | All experiments |
 | Conclusions | Evidence-supported contribution | All experiments |
 | Code/data availability and declarations | Pinned WS4/FEMIC, archive, reproducibility, author roles, funding and AI disclosure | E6 and maintainer confirmation |
