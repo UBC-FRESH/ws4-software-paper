@@ -13,13 +13,14 @@ the run was made. Nothing in this file was downloaded into the paper repository.
 | Item | Value |
 | --- | --- |
 | WS4 revision, conventional work | `884876971c3d5cf5116d8dab937063ea615500f7`, which the subset, the harvest reference, the three schedules and the conventional replays were made at |
-| WS4 revision, process lanes | `680c27004d2308b1f6064a291e74d1d751c38a8f`, the integration of pull requests #1487, #1489, #1490 and #1492 on top of that revision; not merged when the pilot ran |
+| WS4 revision, process lanes | `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42`, the integration of pull requests #1487, #1489, #1490, #1492 and #1494 on top of that revision; not merged when the runs were made |
+| Fuel-cache defect | `UBC-FRESH/ws4#1493`: the fire fuel cache was keyed by frame identity and could return stale fuel, which silently removed a year of ignitions. The process lanes were re-run after the fix, and the reproduction at the previous revision is kept for comparison |
 | Package version string | `0.2.0` |
 | Install source | `git archive` of the pinned commit, installed into a fresh virtual environment |
 | Python | 3.12.3 |
 | numpy / pandas / pyarrow | 2.5.5 / 3.1.2 / 26.0.1 |
 | scipy / numba / networkx | 1.18.1 / 0.68.1 / 3.7 |
-| Why the integration revision | It carries the named burned-area measures (#1487), harvested-volume accounting from the compiled treatment and product definitions (#1489), documented FWI inputs for the fire-behaviour path (#1490), and the restart export (#1492). The dashboard is green on the integration branch |
+| Why the integration revision | It carries the named burned-area measures (#1487), harvested-volume accounting from the compiled treatment and product definitions (#1489), documented FWI inputs for the fire-behaviour path (#1490), the restart export (#1492), and the fuel-cache fix (#1494). The dashboard is green on the integration branch |
 | If a pull request changes | The process lanes have to be re-run; this row records the exact commit the numbers came from |
 
 ## Public data
@@ -109,4 +110,5 @@ harvested-volume accounting changed. Both are kept for audit in `experiments/sup
 | --- | --- |
 | First set | `884876971c3d5cf5116d8dab937063ea615500f7`, before #1485 |
 | Second set | `07054c10b92029490f35b26b73df62f09b5130b2`, the merge of #1486 |
-| Reported set | `680c27004d2308b1f6064a291e74d1d751c38a8f`, the integration of #1487, #1489, #1490 and #1492 |
+| Third set | `680c27004d2308b1f6064a291e74d1d751c38a8f`, the integration without the fuel-cache fix; its behaviour lane lost a year of ignitions in some runs |
+| Reported set | `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42`, the integration with #1487, #1489, #1490, #1492 and #1494 |
