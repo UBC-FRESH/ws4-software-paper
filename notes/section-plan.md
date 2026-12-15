@@ -14,7 +14,8 @@ Related: notes/adr/0006-ems-venue.md, notes/ems-simulation-plan.md
 | Results: verification | Account parity and incremental error | E1 |
 | Results: management resolution | Treatment eligibility, representable schedules and outcomes | E2 |
 | Results: spatial decision value | Paired realized harvest, habitat, opening distributions and maps; transfer | E3 |
-| Results: ecosystem process verification | LANDIS R parity, event replay, matched trajectories and process-conditioned decision comparison | E9 |
+| Results: ecosystem process verification | LANDIS R parity, event replay, matched trajectories | E9a–c |
+| Results: hybrid workflows | Conventional schedule portfolio, native stochastic ensemble ranking, held-out decision outcomes, controlled interchange audit, conditional refinement | E9d–g |
 | Results: native fire integration | Independent fire kernel and coupled state checks, event maps and accounts | E7 |
 | Results: search and scalability | Anytime quality, feasible schedules, time/memory, exact equivalent bounds only | E4–E5 |
 | Deployment and reproducibility | Audited public portal coverage and reproducible examples | E8 |
