@@ -216,6 +216,7 @@ Goal: complete the EMS research article evaluation and independent review. Prior
   - [ ] E3 Run paired spatial trade-off experiments
   - [ ] E4/E5 Benchmark search quality and scaling
   - [ ] E7 Verify native fire behaviour and estate coupling
+  - [ ] E9 Verify unified stochastic ecosystem execution and process-conditioned decisions
   - [ ] E8 Audit public deployment and portal reproducibility
   - [ ] E6 Archive reproducible results and rebuild the EMS manuscript
   - [ ] Collect the comments in one place
@@ -319,6 +320,6 @@ Acceptance criteria:
 
 1. P4.3 E0: materialize TSA23 public release first, then TSR-grounded TSA29, TSA27 and Gavin Lake; qualify northeast TSA08/16/24/40/41 and public TSA portal release for scale; record public payload availability and freeze WS4 version.
 2. P4.3 E1: verify independent accounts and spatial metrics, and resolve greedy-seeding discrepancy before optimization claims.
-3. P4.3 E2–E5: pilot, freeze confirmatory settings, run paired comparisons (TSA29 primary, TSA23 transfer), controlled scaling, E7 native fire and E8 deployment audit; archive failures and independent replays.
+3. P4.3 E2–E5: pilot, freeze confirmatory settings, run paired comparisons (TSA29 primary, TSA23 transfer), controlled scaling, E7 native fire, E9 central ecosystem/process decision evaluation and E8 deployment audit; archive failures and independent replays.
 4. P4.3 E6: build maps, trade-offs, results and discussion from archived data; re-read EMS guide, obtain fresh-eyes test and author approval.
 5. Close P4 only after evidence gates; do not merge or submit without approval.
