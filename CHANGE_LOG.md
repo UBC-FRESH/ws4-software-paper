@@ -71,3 +71,8 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 ## 2026-12-14
 
 - P4.3 Previous corrected manuscript CI `49423243603` completed successfully. Maintainer approved retargeting to Environmental Modelling & Software. ADR 0006 supersedes SoftwareX; updated roadmap, agent contract, manuscript heading, section plan, docs and issue #36. Added detailed E0–E6 simulation protocol with pinned public FEMIC gitlinks and explicit preflight/verification gates. No simulations, annex materialization, local compilation or local dashboard performed; new CI pending. No merge, release or submission.
+
+
+## 2026-12-14
+
+- P4.3 Prior EMS retarget CI `49425128937` passed. Maintainer excluded GBR, identified TSR-grounded TSA29/TSA23/TSA27, northeast cohort, CLEWs, native fire and public portals. Updated protocol, planning surfaces and application evidence note. Public metadata and documentation inspected; no payload retrieval, simulations or direct portal availability verification. CI pending; no merge or submission.
