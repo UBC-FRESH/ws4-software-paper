@@ -19,8 +19,6 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-import pyarrow.parquet as pq
-
 EVALUATION: str = "process_evaluation.json"
 EVENTS: str = "process_events.json"
 VALUES: str = "process_evaluation_values.csv"
@@ -53,6 +51,8 @@ def fragment_areas(dataset: Path) -> dict[int, float]:
     dict of int to float
         The area in hectares of each fragment identifier.
     """
+    import pyarrow.parquet as pq
+
     table = pq.read_table(dataset / "fragments.parquet", columns=["fragment_id", "area_ha"])
     return {
         int(identifier): float(area)
