@@ -121,8 +121,9 @@ that identical seeds imply equivalent scenarios. On seed 301 across the 15 sched
   fragments fuelless, and the fire process does not ignite a fuelless fragment. Across the 15
   pairs, 24 ignitions were drawn by only one schedule, about 1.6 per pair out of roughly 171.
 
-The paired comparison therefore uses common draws, and the difference in ignition opportunity is a
-real effect of the schedule on disturbance exposure, not a defect. The table is
+The checked shared-severity draws agree; the schedules may legitimately differ in ignition
+opportunity because realized fuel changes. This diagnostic does not prove the cause of every
+unmatched ignition or agreement of every random draw. The table is
 `paper/results/e9d_crn_check.csv`.
 
 ### 2.5 Held-out comparison
@@ -138,9 +139,10 @@ seed. The table is `paper/results/e9d_heldout_comparison.csv`.
 | Burned footprint (ha) | +20.3 | 24.7 | 16 of 30 |
 | Target attainment | 0.0 | 0.0 | 0 of 30 |
 
-The H1 ordering is confirmed on held-out tapes: the first-ranked schedule harvests about 9,400 m3
+The ordering of the two H1 finalists is supported on held-out tapes: the first-ranked schedule harvests about 9,400 m3
 more than the second, on 29 of 30 tapes, and the difference is more than ten standard errors. The
-biomass and burned-footprint differences are inside their standard errors. Neither schedule
+biomass mean difference is larger than one but less than two standard errors; the footprint
+difference is less than one standard error. Neither schedule
 attains the conventional decadal band on any held-out tape, which is what the disturbance regime
 implies.
 

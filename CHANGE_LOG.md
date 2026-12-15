@@ -106,3 +106,5 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 ## 2026-12-15
 
 - P4.3 Editorial integration after Stage A/B handoff: source PR head CI and independently recalculated published summaries checked; WS4 PRs #1487, #1489, #1490, #1492 and #1494 merged in dependency order to `0274027af77a5af7682bf6a4e516ed330139b18c`. Previous paper CI `49650686135` green; combined WS4 CI and new paper CI pending. Updated the EMS draft with final 60-run verification, 16-candidate H0/H1 ranking and 30 held-out pairs; the chosen schedule is unchanged. Preserved actual execution pin `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42` (not yet retrievable from GitHub) and recorded tree-verification gate. No new model runs, no paper merge, no release or submission.
+
+- P4.3 Paper CI `49659148412` passed after manuscript reconciliation; recorded the remote-dev reproduction and flagship handoff in `notes/handoff-e9d-merged.md`. Corrected residual overstatements in the decision evidence note. WS4 Docs failed before Sphinx at runner apt update (HTTP 403 at Microsoft package source); failed job rerun requested. New documentation-only paper CI pending.
