@@ -316,3 +316,8 @@ wrote the experiment scripts in `experiments/scripts/`, ran every command record
 five issues listed above, and drafted this note. It also wrote the #1485 fix, its tests and pull
 request #1486 in `UBC-FRESH/ws4`. The scripts and results have not yet been reviewed by a human
 co-author; that review is the next step before any of this reaches the manuscript.
+
+
+## Editorial reconciliation of current CSV and handoff
+
+The manuscript editor independently recomputed arithmetic means and extrema from the 20 current rows of each lane at paper commit `7f849a1d5bf06f863a031eaec8830384013d9f0e`, not the superseded directories. Biomass means and harvested areas agree with the per-arm summary to rounding. Across the 20 fire-on rows, `engine_burned_ha` averages 36,329.64935 ha and `distinct_burned_ha` averages 18,943.4033 ha. The latter counts each fragment once per offset and sums offsets, not once per decade. The handoff's 35,882 ha engine mean does not match these CSV rows; 18,944 ha is approximate. Use the current CSV means. The whole-run distinct fragment area in `paper/results/verification_report.md` ranges from 9,379.2 to 10,060.5 ha; its denominator differs from the per-offset sums. The earlier verification summary's 1.89–1.97 per-run ratio is not a reliable description of the current rows (CSV ratio range 1.487–2.540; whole-run ratios differ). No raw run outputs changed. The seed-range comparison is descriptive, not a formal equivalence or significance test. The GitHub commit objects for `a1a65cfa` and `07054c10` were checked and both report tree `336929d14a006d52fe8ae582ddad571005a5c9f6`. No repeat runs needed for tree-identical merge; no new execution by the manuscript editor.

@@ -36,8 +36,13 @@ replayable event logs. Conventional multi-objective estate optimization and boun
 complementary evaluation paths. Their shared compiled representation enables hybrid workflows
 that generate management schedules efficiently, evaluate their ecological consequences under
 stochastic scenarios, and inform subsequent decision analysis without rebuilding the forest
-estate in another software package. We distinguish these composable capabilities from remaining
-limitations in ecological calibration, state translation and optimization coupling.
+estate in another software package. A pilot on 1,000 management blocks in British Columbia transferred three optimized clearcut
+schedules into the process engine and evaluated them and a no-action control over ten years
+using five common scenario seeds, with and without fire. Under the uncalibrated default fire
+regime the range across control realizations exceeded the range of arm means; without fire,
+the three schedules yielded 2.7--3.8 percent less final live biomass than the control.
+The pilot demonstrates schedule interoperability while identifying accounting, calibration
+and decision-evaluation limitations that must be resolved before confirmatory comparisons.
 \end{abstract}
 
 \begin{keyword}
@@ -114,9 +119,8 @@ process-based simulation and decision evaluation at different computational fide
 one modelling workflow. This enables a schedule generated in one path to be assessed in the
 other using the same inventory and treatment identifiers, and permits repeated evaluation or
 revision as ecological information becomes available. The implementation evidence is frozen at a documented
-source revision for this draft \citep{ws4ecosystem}; the numerical examples retained
-below are historical pilot evidence from v0.2.0, not evaluation of the newer
-ecosystem architecture. The expanded experimental protocol tests reference-model
+source revision for this draft \citep{ws4ecosystem}; the conventional v0.2.0 examples below are historical pilot evidence. A separate TSA23 experiment
+uses pinned, newer source revisions to evaluate the hybrid schedule-transfer workflow. The expanded experimental protocol tests reference-model
 equivalence, spatial decision effects, process coupling, stochastic reproducibility
 and scale.
 
@@ -386,9 +390,148 @@ produced a product account of 360. These checks demonstrate the accounting and
 treatment-transition pathway; broader verification against independent implementations
 and tests of incremental spatial evaluation remain necessary.
 
+\subsection{Hybrid workflow pilot: a common estate and two execution paths}
+\label{sec:hybrid-pilot}
+
+\paragraph{Experimental design.}
+We used the public TSA23 FEMIC runtime bundle (release \texttt{data-2026-10-21})
+and a deterministic breadth-first selection of 1,000 management blocks, containing
+1,797 inventory fragments, 12,850.1 ha of total area and 8,633.9 ha of managed area.
+The induced graph contains 3,496 block edges. Track-scoped tables were filtered
+to retain the relevant compiled tracks, treatments and curves. The subset is a
+computational pilot, not a representative sample of TSA23 or a complete timber supply
+review. Data, code and experimental configurations are pinned in the experiment
+lockfile \citep{ws4milestone}.
+
+Three conventional schedules were generated over 30 years using state-based
+simulated annealing, seed 42, a limit of 20,000 iterations and a nominal five-minute
+search budget with four threads. The increase in standing managed volume in the
+no-action replay between offsets 0 and 9 defined an illustrative reference of
+89,457 m$^3$ per decade, not the estate's documented timber supply target.
+S1 used a timber target band of $\pm5\%$ around this value. S2 added an
+illustrative 40-ha maximum opening and ten-year green-up rule, with repair
+enabled. S3 used the same spatial rules and a target centred at 80\% of the
+pilot reference. These are experimental targets, not statements of legal
+requirements. All three conventional optimizer runs met their three decadal
+timber targets and reported zero configured constraint violations. The optimization
+dataset initially contained unfiltered track-scoped tables; after clearcut-only
+schedules were extracted, fresh conventional replays on the filtered dataset
+reproduced the three decadal harvest volumes exactly. The extracted schedule files,
+rather than the original mixed-treatment outputs, were transferred unchanged to
+the process engine.
+
+The conventional runs used WS4 revision \texttt{88487697}. The process evaluations
+used \texttt{a1a65cfa}, the fix revision for cohort-area scaling, whose source
+tree is identical to merged commit \texttt{07054c10}. Earlier affected process
+outputs were superseded and are excluded. The package version string alone does
+not identify these implementations. Full commits, tree hashes, input checksums
+and execution commands are available in the lockfile and evidence record
+\citep{ws4milestone}.
+
+Each of the three schedules and a no-action control (C0) was evaluated for ten
+years (the first decade of the conventional schedule) using common seeds
+301--305. Two lanes used identical input and schedule files: one with the engine's
+default stochastic fire source and the other with ignition disabled, retaining
+succession and regeneration. These yield 40 runs in total. The process engine's
+default fire regime was not calibrated for this instance; the public runtime
+bundle does not supply a historical fire-size sample and the pinned dataset runner
+does not accept its FWI scenario and FBP stand-curve inputs
+(\href{https://github.com/UBC-FRESH/ws4/issues/1483}{issue 1483}).
+The fire-off lane is not a null-transition or succession-only reference experiment.
+
+\paragraph{Schedule transfer and verification.}
+The six checks documented in the milestone protocol returned four passes
+(schedule transfer, fragment identifiers, spatial consistency and repeat-run
+reproducibility), one pass with a recorded defect (state conservation), and one
+recorded rather than reconciled result (account semantics). Every scheduled block
+was present and no harvest occurred outside the first-decade schedule.
+Independently reconstructed fragment-level fire edges (12,121) matched the
+engine output; no event referenced a fragment absent from the inventory.
+A repeated control run with seed 301 reproduced the event digest and evaluation
+file. The metadata field named fragments counts cohort rows rather than inventory
+fragments (\href{https://github.com/UBC-FRESH/ws4/issues/1482}{issue 1482});
+the inventory count above comes from the compiled table.
+
+\paragraph{Pilot outcomes.}
+Table~\ref{tab:hybrid-pilot} reports final live biomass and treated area.
+Under the default fire regime, the within-control range of final live biomass
+was approximately 22,695 t, compared with 7,636 t between the four arm means.
+The five realizations do not establish a reliable separation or ranking of
+management schedules under this regime; the ranges are descriptive, not
+confidence intervals or evidence of statistical equivalence. With fire disabled,
+the control was identical across all five runs and the three schedules had
+2.7--3.8\% less final live biomass than the control. The treatment arms retained
+some variation under regeneration. These results illustrate the importance
+of the process assumptions when evaluating the same management decisions.
+
+\begin{table}[!ht]
+\centering
+\small
+\begin{tabular}{lrrr}
+\toprule
+Arm & Fire-on biomass (t) & Fire-off biomass (t) & Treated area (ha) \\
+\midrule
+C0 no action & 309,787 & 809,295 & 0.0 \\
+S1 timber & 314,105 & 778,904 & 559.1 \\
+S2 spatial & 317,423 & 787,721 & 582.2 \\
+S3 low harvest & 312,540 & 786,597 & 412.3 \\
+\bottomrule
+\end{tabular}
+\caption{Final live biomass at the end of the ten-year process evaluation.
+Biomass values are arithmetic means of five common scenario seeds; treated
+area is identical across those seeds within each arm. The two lanes use the
+same schedules and input dataset.}
+\label{tab:hybrid-pilot}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=0.49\linewidth]{results/fig_trajectory_state_biomass_t.pdf}
+\includegraphics[width=0.49\linewidth]{results/fig_nofire_trajectory_state_biomass_t.pdf}
+\caption{Live biomass trajectories in the default-fire (left) and fire-off
+(right) lanes of the hybrid pilot. Curves summarize the five common scenario
+seeds for each arm and ranges describe those realizations only.}
+\label{fig:hybrid-biomass}
+\end{figure}
+
+Fire area illustrates why internal interoperability does not eliminate the need
+to verify accounting semantics. Across the 20 fire-on runs, the engine's
+event-summed burned-area account averaged 36,329.6 ha, while the corresponding
+area deduplicated within each annual offset and summed over the decade averaged
+18,943.4 ha. The latter can exceed the estate area because a fragment can be
+counted in more than one year. The union of distinct burned fragments across
+the entire decade ranged from 9,379.2 to 10,060.5 ha per run, below the estate
+area. The engine's within-offset repeated-event counting is recorded as
+\href{https://github.com/UBC-FRESH/ws4/issues/1481}{issue 1481}; none of these
+measures establishes a calibrated burned-area estimate.
+
+\paragraph{Computational implications.}
+Ten-year default-fire runs took 18.8--20.6 s on the recorded Linux host.
+A separate 30-year diagnostic run on the subset took 31.5 s with peak
+resident memory of 0.42 GB following correction of the cohort-area scaling
+defect (\href{https://github.com/UBC-FRESH/ws4/pull/1486}{PR 1486}).
+This establishes an observed cost for the pilot configuration, not a general
+scaling result; the cohort count continues to grow over longer horizons.
+
+\paragraph{Interpretation and limits.}
+The pilot demonstrates a conventional optimization-to-process-evaluation handoff
+on the common compiled representation. It does not establish equivalence of
+the two accounting paths: the process volume bridge reports a standing-volume
+state proxy with different land-base semantics, not harvested volume. Consequently
+the timber target band was checked only in the conventional replay. The 30-year
+planning horizon and ten-year process evaluation differ, and the uncalibrated
+fire regime and five seeds preclude inference about management performance or
+calibrated fire risk in TSA23. The full portfolio decision experiment, with
+training and held-out scenario tapes and comparative decision ranking, has not
+been run. Neither null-transition, succession-only nor the planned raster-FBP
+lane was evaluated. Thus the pilot establishes the forward workflow, not
+improved decision quality, complete state equivalence, or adaptive replanning.
+The archived scripts and corrected results support reproduction of this specific
+experiment \citep{ws4milestone}.
+
 \subsection{Eight compiled forest estates}
 
-We simulated eight compiled timber supply areas with the published release, each with its own
+In the earlier v0.2.0 replay benchmark, eight compiled timber supply areas were simulated, each with its own
 supplied schedule, over a 100-year horizon. The instances are British Columbia timber supply areas
 compiled from the provincial vegetation resource inventory and the timber harvestable land base, and
 they span two orders of magnitude in size (Table~\ref{tab:instances}). Together the compiled
@@ -542,6 +685,14 @@ including five estate model instances. The WS3 paper identifies WS4 as a spatial
 extension \citep{ws3}. Independent published applications were not found in the
 recorded search; adoption beyond the developing group is not yet established.
 
+The hybrid pilot establishes schedule transfer and auditable process outcomes, rather than
+superior management decisions. Its default disturbance regime obscured arm differences over
+the five realizations examined; the fire-off lane retained a management contrast. This
+motivates the planned portfolio evaluation under documented ecological assumptions, including
+held-out scenario tapes and a common outcome vocabulary. Explicitly comparing account
+semantics is essential: structural interoperability does not guarantee equivalence of resource
+and ecological quantities.
+
 Current limitations include dependence on inventory and yield inputs, incomplete
 verification of spatial and network accounts, and the absence of demonstrated
 optimality bounds for the full spatial problem. The software permits investigation
@@ -552,12 +703,13 @@ inputs, objectives and schedules must be evaluated for each application.
 
 WS4 brings conventional forest estate scheduling and native stochastic landscape-process simulation into a common modelling framework, linking fragment-level forest development,
 block-level treatment decisions and landscape-level resource evaluation. Its compiled
-data model separates model construction from simulation and schedule search. The
-examples demonstrate execution of eight forest estates over a century and the use
-of opening-size and green-up penalties in a spatial search. The latter reduced
-violations but did not establish full feasibility. Independent verification,
-replicated multi-objective comparisons and controlled scaling experiments are
-needed to quantify the framework's scientific and computational advantages.
+data model separates model construction from simulation and schedule search. The new TSA23 pilot demonstrates that conventionally optimized clearcut schedules can be
+transferred into native stochastic process evaluations on the same compiled inventory.
+The fire-on and fire-off comparisons expose the influence of process configuration,
+while the accounting checks identify remaining semantic and implementation gaps.
+Earlier conventional replay and spatial search benchmarks provide complementary evidence.
+A full portfolio-based decision comparison, calibrated process inputs, reference regressions
+and controlled scaling remain necessary to quantify the scientific and computational advantages.
 
 \section*{Author contributions}
 
@@ -578,7 +730,11 @@ obtained reference inputs; independent public fixtures and the FEMIC experiments
 provide a separate reproducibility route. Publication of aggregate C5 comparison
 results is subject to the applicable rights.
 
-The source inventories are pre-existing; the simulation and search results are new computational outputs. The eight compiled instances and their schedules are in
+The public TSA23 pilot input bundle is available at
+\url{https://github.com/UBC-FRESH/femic-tsa23-instance/releases/tag/data-2026-10-21}.
+The paper repository contains \texttt{experiments/instances.lock.yaml}, experiment scripts,
+configurations and the corrected process outputs in \texttt{paper/results/}; superseded
+outputs are not evidence for the pilot. The source inventories are pre-existing; the simulation and search results are new computational outputs. The eight compiled instances and their schedules are in
 the instance repositories of the UBC FRESH organisation, the software is at
 \url{https://github.com/UBC-FRESH/ws4}, and the result tables and experiment scripts are in
 \url{https://github.com/UBC-FRESH/ws4-software-paper}.
@@ -593,9 +749,17 @@ The author used an AI coding agent, OpenCode with the MiniMax M4 model, in the p
 manuscript: to draft and revise the text, to run the simulations and the search reported here, and
 to check the software's documented behaviour against the published release. The same kind of agent
 was used, under the author's direction, in the development of the software that this paper
-describes. ChatGPT (GPT-6.2) assisted with literature positioning, mathematical exposition, manuscript restructuring and planning further experiments; it did not execute the reported WS4 runs. The revised text requires the author's review and approval before submission.
+describes. The E0/E9 pilot was implemented and executed with an OpenCode coding agent, as documented
+in the milestone evidence record. ChatGPT (GPT-6.2) assisted with literature positioning,
+mathematical exposition, manuscript restructuring, planning and checking the reported
+summary tables against archived CSV files; it did not execute the reported WS4 runs. The revised text requires the author's review and approval before submission.
 
 \begin{thebibliography}{00}
+
+\bibitem{ws4milestone}
+UBC FRESH Lab, E0 and minimum-viable E9 milestone: experimental evidence and
+pinned inputs, WS4 software paper research repository (2026).
+\url{https://github.com/UBC-FRESH/ws4-software-paper/blob/7f849a1d5bf06f863a031eaec8830384013d9f0e/notes/reference/e0-e9-milestone-evidence.md}.
 
 \bibitem{ws4c5}
 UBC FRESH Lab, WS4 reference-model verification: parity harness and phase

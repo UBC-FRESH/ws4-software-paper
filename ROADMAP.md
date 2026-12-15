@@ -323,8 +323,8 @@ Acceptance criteria:
 
 ## Detailed Next Steps Notes
 
-1. P4.3 E0: materialize TSA23 public release first, then TSR-grounded TSA29, TSA27 and Gavin Lake; qualify northeast TSA08/16/24/40/41 and public TSA portal release for scale; record public payload availability and freeze WS4 version.
-2. P4.3 E1: verify independent accounts and spatial metrics, and resolve greedy-seeding discrepancy before optimization claims.
+1. P4.3 E0/E9 initial milestone complete on TSA23 subset only; see `notes/reference/e0-e9-milestone-evidence.md`. Materialize remaining TSR-grounded TSA29, TSA27, Gavin Lake and qualified scale instances; complete TSR crosswalk. Freeze confirmatory revision. E0 and E9 remain open.
+2. P4.3 E1/E9: address process burned-area, metadata, FBP/FWI and schedule-interface issues (#1481–#1484), confirm common outcome semantics and existing reference regressions; greedy-seeding issue #1480 remains open. Cohort-area fix #1485 merged, current corrected pilot results are pinned.
 3. P4.3 E2–E5: pilot, freeze confirmatory settings, run paired comparisons (TSA29 primary, TSA23 transfer), controlled scaling, E7 native fire, E9 central ecosystem/process decision evaluation and E8 deployment audit; archive failures and independent replays.
 4. P4.3 E6: build maps, trade-offs, results and discussion from archived data; re-read EMS guide, obtain fresh-eyes test and author approval.
 5. Close P4 only after evidence gates; do not merge or submit without approval.

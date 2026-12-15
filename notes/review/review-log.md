@@ -193,3 +193,8 @@ GBR excluded; TSA29/TSA23 primary/transfer, TSA27 pilot, Gavin Lake parity, nort
 ## Unified landscape-process architecture (P4.3, 2026-12-14)
 
 Inspected WS4 main at 884876971c3d5cf5116d8dab937063ea615500f7, ecosystem source and docs, and merged P144/P179/P185/P186/P199/P210 and dataset/fire bridge commits. The main narrative is convergence of forest estate scheduling and ecological process simulation. Added evidence audit and E9 protocol; revised LaTeX title, abstract, introduction and formulation. The annual executor and process search have narrower semantics than full estate optimization; risk overlay is separate. Historical numerical examples are not verification of current source. No new execution or human sign-off.
+
+
+## E0/E9 milestone editorial reconciliation
+
+Incorporated the corrected TSA23 pilot into abstract, methods/results, discussion, conclusion and data/AI statements. Used current CSVs and the verification report, checked source commit tree equality, and documented the discrepancy in the handoff's burned-area mean in the evidence note. Four passes, one pass with defect and one recorded account-semantics check; partial E0 and pilot E9 only. No scientific ranking, fire calibration, completed portfolio study or process-path harvest target claim. Existing historical conventional benchmarks retained as such. No simulations or local compilation. Author review outstanding.
