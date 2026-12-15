@@ -32,10 +32,12 @@ computational architecture. Compiled forest inventory fragments retain developme
 management blocks define scheduled actions, and ecological cohorts represent process state.
 A phase-ordered event executor supports controlled management and stochastic ecological sources,
 including native fire and LANDIS-style biomass succession, with keyed random streams and
-replayable event logs. Conventional multi-objective estate optimization and bounded
-process-conditioned schedule search provide complementary evaluation paths. We introduce the
-architecture and its interfaces, distinguishing implemented capabilities from remaining limitations
-in ecological calibration and optimization coupling.
+replayable event logs. Conventional multi-objective estate optimization and bounded process-conditioned search provide
+complementary evaluation paths. Their shared compiled representation enables hybrid workflows
+that generate management schedules efficiently, evaluate their ecological consequences under
+stochastic scenarios, and inform subsequent decision analysis without rebuilding the forest
+estate in another software package. We distinguish these composable capabilities from remaining
+limitations in ecological calibration, state translation and optimization coupling.
 \end{abstract}
 
 \begin{keyword}
@@ -94,16 +96,24 @@ spatial simulation frameworks such as SELES and SpaDES organize interacting ecol
 processes through scheduled events. Their primary output can be a distribution of
 trajectories rather than a single management schedule. The distinction is not absolute:
 landscape simulators may represent management, and estate models may represent uncertainty.
-The methodological question is how the decision and process representations can be
-combined without discarding either the established resource-accounting semantics of
-estate models or the state-dependent dynamics of ecological simulation.
+The methodological question is not merely whether the decision and process representations can
+coexist, but whether their combination supports workflows that would otherwise require coupling
+separate software systems. Such coupling requires explicit reconciliation of spatial identifiers,
+land-base definitions, temporal conventions, treatment semantics and state variables. A common
+compiled representation can reduce redundant translation and isolate differences attributable to
+model structure or management decisions. It does not eliminate the scientific assumptions needed
+to relate cohort biomass, forest development tracks and merchantable timber.
 
 WS4 addresses that question with a compiled fragment representation and complementary
 execution paths: conventional spatial estate scheduling and a native, phase-ordered
 stochastic landscape-process engine. Management schedules become controlled event sources
 in the latter. Ecological sources emit disturbances, succession and regeneration events
 acting on cohort state. The resulting accounts support process-conditioned evaluation
-and bounded schedule search. The implementation evidence is frozen at a documented
+and bounded schedule search. The resulting opportunity is to compose fast estate optimization,
+process-based simulation and decision evaluation at different computational fidelities within
+one modelling workflow. This enables a schedule generated in one path to be assessed in the
+other using the same inventory and treatment identifiers, and permits repeated evaluation or
+revision as ecological information becomes available. The implementation evidence is frozen at a documented
 source revision for this draft \citep{ws4ecosystem}; the numerical examples retained
 below are historical pilot evidence from v0.2.0, not evaluation of the newer
 ecosystem architecture. The expanded experimental protocol tests reference-model
@@ -276,6 +286,46 @@ the conventional optimizer's complete flow, spatial and risk-target vocabulary.
 The cohort harvest transition is simplified even though target-track mappings are
 available. These boundaries are important when comparing the paths and interpreting
 their performance \citep{ws4ecosystem}.
+
+\subsection{Hybrid modelling workflows}
+
+The benefit of the common compiled representation is composability rather than an assumption
+that every objective or state variable has identical semantics in both execution paths.
+A conventional search can generate a portfolio of spatially explicit schedules, which can
+then be replayed through the native process engine with common scenario seeds. The resulting
+ecological trajectories can be used to compare candidate decisions, for example by ranking
+schedules on expected outcomes or lower-tail performance. The ranking can be performed by
+a study-level orchestration loop when the process optimizer does not support the required
+aggregation directly.
+
+A second possibility is multi-fidelity decision evaluation: use the conventional optimizer to
+explore the large discrete decision space and reserve more costly process evaluations for
+selected candidate schedules. Process-derived indicators or scenario summaries may inform
+revised targets or surrogate evaluations, where a valid account mapping exists. The
+resulting candidates must be evaluated again using independent scenario tapes; neither a
+surrogate nor a multiplier overlay is equivalent to native process execution.
+
+A third possibility is adaptive planning. At a planning boundary, a realized process
+trajectory can inform the next management decision. In schematic notation, let
+\[
+ x_k=\mathcal O(\widehat S_{t_k},\theta_k),\qquad
+ S_{t_{k+1}}=\mathcal P(S_{t_k},x_k|_{[t_k,t_{k+1})},\omega_k),
+\]
+where $\mathcal O$ generates a plan for the remaining horizon, $\mathcal P$ advances the
+process state and $\widehat S_{t_k}$ denotes the management representation of the observed
+state. Only decisions in the current interval are implemented. Subsequent decisions
+must depend on realized history rather than future scenario draws. This is a workflow
+formulation, not a claim that the inspected release provides a general round-trip
+state adapter or an adaptive-policy optimizer. A valid restart and state projection
+are prerequisites.
+
+These workflows distinguish structural interoperability from ecological equivalence.
+Shared fragment identifiers, compiled curves, spatial support and schedule formats
+reduce opportunities for accidental discrepancies. The translation between ecological
+and management state nevertheless remains substantive and must be tested for conservation,
+units, eligibility and information loss. The experimental evaluation therefore separates
+transfer of an identical schedule, differences between process formulations, and the
+decision consequences of using process outcomes.
 
 \subsection{Implementation and reproducibility}
 
