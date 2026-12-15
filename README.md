@@ -1,10 +1,10 @@
 # WS4 Software Paper
 
-Plan, write, and submit the software paper that announces WS4, the spatially explicit forest estate model from the UBC FRESH Lab. This repository holds the paper plan, the evidence base, and the working manuscript; the software itself lives in the UBC-FRESH/ws4 repository.
+Plan, evaluate, write, and submit the Environmental Modelling & Software research article introducing WS4, the spatially explicit forest estate model from the UBC FRESH Lab. This repository holds the paper plan, the evidence base, and the working manuscript; the software itself lives in the UBC-FRESH/ws4 repository.
 
 ## Status
 
-Phase 0 (bootstrap) is planned. `ROADMAP.md` lists the phases, and the GitHub issues carry the live status. `notes/paper-plan.md` is the plan behind the roadmap.
+Phase 4 is active; EMS is the accepted target (ADR 0006). `notes/ems-simulation-plan.md` specifies the new FEMIC-based experiments. `ROADMAP.md` and issue #36 track execution.
 
 ## What this repository is
 
@@ -15,8 +15,8 @@ Phase 0 (bootstrap) is planned. `ROADMAP.md` lists the phases, and the GitHub is
 ## What this repository is not
 
 - It is not the software. WS4 lives in [UBC-FRESH/ws4](https://github.com/UBC-FRESH/ws4).
-- It is not the submission repository. The venue requires the paper to be hosted together with the software, so the manuscript is synced into the WS4 repository at submission. See `notes/adr/0002-manuscript-location.md`.
-- It is not a place for the lab's other manuscripts. This paper announces the software; it does not report research results.
+- It is not the WS4 or FEMIC software repository. Submit the manuscript from here with pinned code/data links (ADR 0002 and 0006).
+- It is not a place for the lab's other manuscripts. This paper reports its own new computational experiments, not results from separate manuscripts.
 
 ## How this project works
 

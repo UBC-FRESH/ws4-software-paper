@@ -1,6 +1,6 @@
 # ADR 0004: SoftwareX as the venue for the WS4 software paper
 
-Status: accepted
+Status: superseded by ADR 0006 on 2026-12-14
 Date: 2026-12-14
 Issues: #2 (P1)
 Supersedes: `notes/adr/0003-target-venue.md`

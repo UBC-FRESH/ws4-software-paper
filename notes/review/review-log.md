@@ -178,3 +178,8 @@ the software repository.
 ## P4.3 scientific positioning and evidence review (2026-12-14)
 
 Revised the manuscript around fragment state, block decisions and landscape evaluation; added FSOS, Patchworks and spatial approximation predecessors; corrected penalty/feasibility, option-model and replay interpretations. Restored the documented small verification example and removed redundant even-flow figure. The proposed alternative venue and new experiments are recorded in `notes/review/scientific-redevelopment.md`. No new results or author sign-off. The SoftwareX ADR stays in force pending a decision.
+
+
+## EMS retargeting (P4.3, 2026-12-14)
+
+Maintainer approved EMS. ADR 0006 and the E0–E6 protocol supersede the short-note plan. Reviewed pinned public FEMIC external gitlinks and selected Gavin Lake, TSA27, TSA47 and TSA46 as core candidates; no artifact materialization or simulations executed. Manuscript is transitional; exact journal guide not accessible. Author review remains open.

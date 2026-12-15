@@ -2,7 +2,7 @@
 
 This file is the working contract for coding agents in the WS4 Software Paper project.
 
-This project plans, writes, and submits the software paper that announces WS4, the spatially
+This project plans, evaluates, writes, and submits the research article introducing WS4, the spatially
 explicit forest estate model from the UBC FRESH Lab. The paper's plan, evidence base, and working
 manuscript live here; the software lives in the UBC-FRESH/ws4 repository.
 
@@ -130,16 +130,13 @@ Record the result in the changelog entry for the milestone.
 
 - **A claim without a record is cut, not softened.** Every sentence in the manuscript that asserts
   behaviour, performance, or adoption traces to a record in `notes/reference/`, with the command, the
-  date, and the output. Reason: the venue's impact section is the one reviewers weight most, so an
-  unverified adoption or performance claim is the most expensive kind of error.
-- **This paper announces software; it does not report the lab's other results.** The venue's impact
-  section asks for citable publications that use the software: cite them, and do not describe, quote,
-  or summarise their results, and do not import their figures or text. Reason: those manuscripts are
-  separate work, and this paper is an accompanying note to the software.
-- **The manuscript is drafted here and submitted from here.** The venue requires the software to be on
-  GitHub, because it forks the repository, and the paper's metadata table must point at the WS4
-  repository and the named code version. See `notes/adr/0002-manuscript-location.md`. Reason: the paper
-  and the software stay linked through the metadata table rather than through a second copy.
+  date, and the output. Reason: the EMS research article requires defensible modelling evidence.
+- **New evaluations belong here; other manuscripts do not.** Run the EMS protocol in
+  `notes/ems-simulation-plan.md` on public, pinned instances. Cite separate papers without
+  importing unpublished text, figures or results.
+- **The manuscript is drafted here and submitted from here.** Link the pinned WS4 release,
+  FEMIC revisions and reproducibility archive in the code/data statement. See ADR 0002
+  and ADR 0006.
 - **Work inside `UBC-FRESH/ws4` follows that repository's contract.** Read its `AGENTS.md` first, and
   open an issue there for anything this project needs changed in the software. Do not edit the software
   repository from a task in this project unless the task says so and the maintainer has approved it.
@@ -151,6 +148,5 @@ Record the result in the changelog entry for the milestone.
 - **Paraphrase third-party material and cite it.** Do not copy text from the venue's documentation, from
   other software's documentation, or from other papers into tracked files. Reason: the repository must
   be clean to publish, and the paper must be original work.
-- **Dates and venue rules expire.** `notes/reference/softwarex-requirements.md` and
-  `notes/reference/venue-comparison.md` were read on 2026-12-12. Re-read the source before relying on
-  them, and record the new date. Reason: venue policy changes, and a stale rule produces a wrong plan.
+- **Dates and venue rules expire.** EMS is the accepted venue (ADR 0006). Re-read the
+  publisher guide before submission and record the date; SoftwareX notes are historical.

@@ -4,7 +4,7 @@ This roadmap is the plan of record and the issue tracker map for the WS4 softwar
 
 Every phase starts as `planned`. Activate a phase only after its parent issue exists and the maintainer approves it.
 
-The plan behind these phases is in `notes/paper-plan.md`. The venue decision is in `notes/adr/0004-softwarex-venue.md`: the paper is an Original Software Publication in SoftwareX. Its requirements are in `notes/reference/softwarex-requirements.md`, the comparison with the other venues is in `notes/reference/venue-comparison.md`, and the decision about where the manuscript lives is in `notes/adr/0002-manuscript-location.md`.
+The current venue is Environmental Modelling & Software (ADR 0006). The detailed experimental protocol is `notes/ems-simulation-plan.md`, and the section plan is `notes/section-plan.md`. Completed P0–P3 work below is historical; the new EMS evidence gates in active P4 supersede its SoftwareX-specific acceptance criteria.
 
 ## Issue Tracker Map
 
@@ -32,23 +32,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 
 ## Schedule
 
-Set in P1.5 on 2026-12-14. The venue has no submission gate, so the dates are set by evidence
-readiness. They are a proposal, and the review cadence revisits them.
-
-| Phase | Window | Note |
-| --- | --- | --- |
-| Phase 1 Scope and design | to 2026-12-19 | The remaining items are the maintainer's: authorship, the license choice, the confirmation of ADR 0002, and the discount percentage |
-| Phase 2 Evidence and readiness | 2026-12-22 to 2027-02-12 | The impact evidence, the worked example, the support contact, and the named release |
-| Phase 3 Manuscript | 2027-02-15 to 2027-03-26 | The draft in the journal's template |
-| Phase 4 Internal review | 2027-03-29 to 2027-04-16 | The internal review date is 2027-04-16 |
-| Phase 5 Submission and review | submission window 2027-04-19 to 2027-04-30, target 2027-04-23 | The publisher states about 98 days from submission to acceptance |
-| Phase 6 Publication and maintenance | after acceptance, to 2027-09-30 | Citation metadata, announcement, and cadence |
-
-The plan is reviewed every two weeks. The first review is 2026-12-28.
-
-One date dependency is open: the institutional discount agreement listed by UBC covers 2024 to 2026,
-so a 2027 submission depends on a renewal. If the renewal is not confirmed, the full article
-processing charge of USD 1,920 is budgeted instead.
+EMS submission is gated by E0–E6 and author sign-off, not the previous SoftwareX dates. E0 public data freeze and E1 verification precede pilot runs; confirmatory E2–E5 precede E6 archival, manuscript completion and review. The prior April 2027 target and fee assumptions are superseded. Reassess dates and publication funding after pilot evidence and current EMS guide review.
 
 ## Conventions
 
@@ -214,7 +198,7 @@ Parent issue: #5
 Branch: `feature/p4-internal-review`
 Status: active
 
-Goal: have the paper reviewed by people who did not write it, before it is submitted. The review found the draft below the standard of published SoftwareX papers, so this phase also carries the rebuild tasks P4.5 to P4.9.
+Goal: complete the EMS research article evaluation and independent review. Prior SoftwareX rebuild tasks P4.5–P4.9 remain historical completed work, not sufficient for EMS.
 
 - [x] P4.1 Check the draft against the journal's template and guide (#34)
   - [x] Walk the hard requirements in `notes/reference/softwarex-requirements.md` item by item
@@ -226,6 +210,12 @@ Goal: have the paper reviewed by people who did not write it, before it is submi
   - [ ] Fix each problem in `UBC-FRESH/ws4`, or record why it stays
 - [ ] P4.3 Run the co-author review (#36)
   - [x] Circulate the draft together with the evidence records
+  - [ ] E0 Materialize and freeze public instances and WS4 version
+  - [ ] E1 Verify fragment/block accounting, incremental evaluation and reference models
+  - [ ] E2 Test alternative management partitions
+  - [ ] E3 Run paired spatial trade-off experiments
+  - [ ] E4/E5 Benchmark search quality and scaling
+  - [ ] E6 Archive reproducible results and rebuild the EMS manuscript
   - [ ] Collect the comments in one place
   - [ ] Record the decision for each comment
 - [x] P4.4 Revise the manuscript and record the review log (#37)
@@ -258,7 +248,7 @@ Acceptance criteria:
 - Every template requirement has evidence, and the unsatisfied items are listed with a reason.
 - The fresh-eyes test is recorded, and its findings are fixed or explicitly accepted.
 - Every co-author has signed off on the revised draft.
-- The revised draft still traces every claim to a record, and still fits the template limits.
+- The revised EMS draft traces every claim to a record and meets current venue requirements; all E0–E6 gates in the protocol are passed or limitations explicitly accepted.
 
 ## Phase 5: Submission and review
 
@@ -280,9 +270,9 @@ Goal: submit the paper, answer the review, and record the acceptance.
   - [ ] Answer each reviewer question within the journal's response window
   - [ ] Make the requested changes in this repository
   - [ ] Record the review thread
-- [ ] P5.4 Tag the release the paper describes
+- [ ] P5.4 Confirm and archive the release the paper describes
   - [ ] Tag the release in `UBC-FRESH/ws4`
-  - [ ] Record the permanent link the metadata table needs
+  - [ ] Record the permanent link in the code availability statement
   - [ ] Deposit an archive copy and record the DOI, if the maintainer approves it
 - [ ] P5.5 Record the acceptance and close the review
   - [ ] Record the acceptance and the paper DOI
@@ -293,7 +283,7 @@ Acceptance criteria:
 
 - The submission package matches the guide, and the submission is recorded.
 - Every reviewer question is answered, and every requested change is made or declined with a reason.
-- The tagged release and its permanent link match the metadata table.
+- The archived release and its permanent link match the code availability statement.
 - The acceptance and the paper DOI are recorded in `notes/`.
 
 ## Phase 6: Publication and maintenance
@@ -325,8 +315,8 @@ Acceptance criteria:
 
 ## Detailed Next Steps Notes
 
-1. Approve the close-out report for Phase 0, so that pull request #12 merges and Phase 1 can start.
-2. In P1.1, confirm the Web of Science entry, the impact factor, and the CiteScore from the primary sources; confirm whether the publisher requires a declaration of generative AI use; and confirm how the article processing charge is funded.
-3. In P1.2, write the section plan against the five mandatory SoftwareX sections.
-4. Choose the repository license. The repository is public and still has no license file, so P1.4 should not wait for the rest of the phase.
-5. Supply the lab's co-authorship guidelines for P1.3.
+1. P4.3 E0: materialize and validate Gavin Lake, TSA27, TSA47 and TSA46 at pinned FEMIC gitlinks; record public payload availability and freeze WS4 version.
+2. P4.3 E1: verify independent accounts and spatial metrics, and resolve greedy-seeding discrepancy before optimization claims.
+3. P4.3 E2–E5: pilot, freeze confirmatory settings, run paired spatial comparisons and controlled scaling; archive failures and independent replays.
+4. P4.3 E6: build maps, trade-offs, results and discussion from archived data; re-read EMS guide, obtain fresh-eyes test and author approval.
+5. Close P4 only after evidence gates; do not merge or submit without approval.

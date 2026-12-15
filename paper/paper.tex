@@ -8,7 +8,7 @@
 
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
-\journal{SoftwareX}
+\journal{Environmental Modelling \& Software}
 
 \begin{document}
 
@@ -44,37 +44,7 @@ open source
 
 \end{frontmatter}
 
-\section*{Required Metadata}
-
-\section*{Current code version}
-
-\begin{table}[!h]
-\centering
-\begin{tabular}{|l|p{5.2cm}|p{6.3cm}|}
-\hline
-\textbf{Nr.} & \textbf{Code metadata description} & \textbf{Value} \\
-\hline
-C1 & Current code version & v0.2.0 \\
-\hline
-C2 & Permanent GitHub link to code/repository used for this code version & \url{https://github.com/UBC-FRESH/ws4/tree/v0.2.0} \\
-\hline
-C3 & Legal code license & Apache-2.0 \\
-\hline
-C4 & Code versioning system used & git \\
-\hline
-C5 & Software code languages, tools, and services used & Python 3.11 or newer; optional extras for geospatial input, LiDAR products, carbon accounting, optimisation, and a web surface \\
-\hline
-C6 & Compilation requirements, operating environments and dependencies & Linux; \texttt{pydantic}, \texttt{typer}, \texttt{rich}, \texttt{pandas}, \texttt{numpy}, \texttt{pyarrow}, \texttt{pyyaml} \\
-\hline
-C7 & If available, link to developer documentation/manual & \url{https://ubc-fresh.github.io/ws4/} \\
-\hline
-C8 & Support email for questions & gregory.paradis@ubc.ca \\
-\hline
-\end{tabular}
-\caption{Code metadata.}
-\end{table}
-
-\section{Motivation and significance}
+\section{Introduction}
 
 Forest management changes both the quantity and the spatial configuration of forest resources.
 Two schedules delivering the same timber volume can produce different opening sizes, habitat
@@ -124,7 +94,7 @@ eight British Columbia forest estates, and illustrate how a spatial target chang
 search problem. These examples establish functionality and initial computational scale;
 they do not establish superiority over other spatial estate models.
 
-\section{Software description}
+\section{Model formulation and computational architecture}
 
 \subsection{Conceptual model and architecture}
 
@@ -220,7 +190,7 @@ it does not represent all spatial interactions handled by the simulator.
 The software supports a common workflow of building and validating a dataset, simulating
 a schedule, searching for alternatives, and reporting realised accounts and target
 deviations. Optional components include carbon accounting and a read-only web interface.
-The present examples do not evaluate these extensions.
+The preliminary examples do not evaluate these extensions.
 
 \subsection{Implementation and reproducibility}
 
@@ -243,9 +213,11 @@ ws4 report --run out/sim
 \end{verbatim}
 
 Inputs and configuration must accompany the software version for a reproducible run.
-The illustrative examples below use the published release, v0.2.0.
+The preliminary examples below use the published release, v0.2.0.
 
-\section{Illustrative examples}
+% EMS transition: replace this section with Experimental methods and Results after E0--E6.
+% See notes/ems-simulation-plan.md. Existing results are pilot evidence only.
+\section{Preliminary computational evidence}
 
 \subsection{Basic model verification}
 
@@ -383,7 +355,7 @@ Both axes are logarithmic; this is not a controlled complexity experiment.}
 \label{fig:scaling}
 \end{figure}
 
-\section{Impact}
+\section{Discussion}
 
 WS4 enables researchers to formulate questions about the interaction of management
 decisions with forest composition and landscape configuration: how opening and green-up

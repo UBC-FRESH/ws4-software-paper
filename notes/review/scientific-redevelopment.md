@@ -1,11 +1,11 @@
 # WS4 scientific redevelopment: proposed direction
 
 Date: 2026-12-14
-Status: proposal for maintainer review (P4.3); not a venue decision.
+Status: historical proposal; EMS accepted in ADR 0006 on 2026-12-14. Active protocol: notes/ems-simulation-plan.md.
 
 ## Editorial decision
 
-The existing SoftwareX ADR remains in force pending explicit approval. The revised manuscript retains its template and recorded results, but centers the separable forest-state, management-decision, and landscape-evaluation representations. Spatial target penalties are distinguished from hard constraints, the option model is not used as an optimality oracle for the different simulator objective, and schedule replay is not called large-scale spatial optimisation. No new simulations were run in this revision.
+At the time of the preceding revision the SoftwareX ADR remained in force pending approval. The revised manuscript retains its template and recorded results, but centers the separable forest-state, management-decision, and landscape-evaluation representations. Spatial target penalties are distinguished from hard constraints, the option model is not used as an optimality oracle for the different simulator objective, and schedule replay is not called large-scale spatial optimisation. No new simulations were run in this revision.
 
 ## Candidate journals
 

@@ -66,3 +66,8 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 
 - Reframed `paper/paper.tex`, documented alternative venue and experiment plan in `notes/review/scientific-redevelopment.md`, corrected the claim language and logged the review. Existing numerical evidence retained; no new simulations or source-code audit. Static citation and environment checks passed. Local dashboard and LaTeX compilation not run; CI and maintainer review pending. No phase closure or venue change.
 - P4.3 Initial CI run `49423023501` failed because this changelog heading did not conform to the required date-only format. Corrected the heading without changing any quality gate; replacement CI is pending.
+
+
+## 2026-12-14
+
+- P4.3 Previous corrected manuscript CI `49423243603` completed successfully. Maintainer approved retargeting to Environmental Modelling & Software. ADR 0006 supersedes SoftwareX; updated roadmap, agent contract, manuscript heading, section plan, docs and issue #36. Added detailed E0–E6 simulation protocol with pinned public FEMIC gitlinks and explicit preflight/verification gates. No simulations, annex materialization, local compilation or local dashboard performed; new CI pending. No merge, release or submission.
