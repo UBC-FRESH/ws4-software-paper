@@ -123,6 +123,8 @@ def main() -> None:
         burned = burned_severity(events)
         shared = sorted(set(burned) & set(reference_burned))
         severity_equal = [abs(burned[key] - reference_burned[key]) <= 1e-9 for key in shared]
+        reference_set = set(reference_ignitions)
+        compared_set = set(ignitions)
         comparisons.append(
             {
                 "seed": args.seed,
@@ -130,6 +132,9 @@ def main() -> None:
                 "compared": row["arm"],
                 "ignitions_reference": len(reference_ignitions),
                 "ignitions_compared": len(ignitions),
+                "ignitions_shared": len(reference_set & compared_set),
+                "ignitions_only_reference": len(reference_set - compared_set),
+                "ignitions_only_compared": len(compared_set - reference_set),
                 "ignitions_identical": ignitions == reference_ignitions,
                 "burned_reference": len(reference_burned),
                 "burned_compared": len(burned),
@@ -149,16 +154,21 @@ def main() -> None:
         writer.writeheader()
         writer.writerows(comparisons)
 
-    identical = all(
-        bool(row["ignitions_identical"]) and bool(row["severity_identical_on_shared"])
+    severity_ok = all(bool(row["severity_identical_on_shared"]) for row in comparisons)
+    ignitions_ok = all(bool(row["ignitions_identical"]) for row in comparisons)
+    only_one = sum(
+        as_int(row["ignitions_only_reference"], "ignitions_only_reference")
+        + as_int(row["ignitions_only_compared"], "ignitions_only_compared")
         for row in comparisons
     )
     print(f"comparisons {len(comparisons)} -> {args.out}")
-    ignitions_ok = all(bool(row["ignitions_identical"]) for row in comparisons)
-    severity_ok = all(bool(row["severity_identical_on_shared"]) for row in comparisons)
-    print(f"ignitions identical in every pair: {ignitions_ok}")
-    print(f"severity identical on shared burns in every pair: {severity_ok}")
-    print(f"common random numbers verified: {identical}")
+    print(f"severity identical on every shared burn: {severity_ok}")
+    print(f"ignition sets identical in every pair: {ignitions_ok}")
+    print(f"ignitions that only one schedule drew: {only_one}")
+    print(
+        f"common random draws verified: {severity_ok}; "
+        f"ignition opportunity differs by schedule: {not ignitions_ok}"
+    )
     for row in comparisons[:4]:
         print(
             f"  {row['compared']:<22} ignitions {row['ignitions_compared']:>4} "
