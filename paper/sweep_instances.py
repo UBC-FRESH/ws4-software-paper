@@ -245,7 +245,7 @@ def main() -> None:
         write_header = not (args.append and RESULTS_CSV.exists()) and index == 0
         mode = "a" if args.append or index > 0 else "w"
         with RESULTS_CSV.open(mode, encoding="utf-8", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=list(row))
+            writer = csv.DictWriter(handle, fieldnames=list(row), lineterminator="\n")
             if write_header:
                 writer.writeheader()
             writer.writerow(row)

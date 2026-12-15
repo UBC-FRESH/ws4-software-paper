@@ -211,12 +211,17 @@ Goal: complete the EMS research article evaluation and independent review. Prior
 - [ ] P4.3 Run the co-author review (#36)
   - [x] Circulate the draft together with the evidence records
   - [ ] E0 Materialize and freeze public instances and WS4 version
+    - [x] TSA23 transfer instance materialised and verified, and WS4 frozen at `88487697` (2026-12-15)
+    - [ ] Reference, pilot, flagship and scale instances, and the public TSR crosswalk
   - [ ] E1 Verify fragment/block accounting, incremental evaluation and reference models
   - [ ] E2 Test alternative management partitions
   - [ ] E3 Run paired spatial trade-off experiments
   - [ ] E4/E5 Benchmark search quality and scaling
   - [ ] E7 Verify native fire behaviour and estate coupling
   - [ ] E9 Verify unified stochastic ecosystem execution and process-conditioned decisions
+    - [x] First stage of the hybrid workflow on the TSA23 pilot subset: three conventional schedules transferred and evaluated on five seeds, with the six protocol checks (2026-12-15)
+    - [ ] Portfolio of 12 to 20 schedules, 20 training tapes, H0 against H1 ranking, and 30 held-out tapes
+    - [ ] Lanes L1, L2 and L4; L4 is not reachable at the frozen revision
   - [ ] E8 Audit public deployment and portal reproducibility
   - [ ] E6 Archive reproducible results and rebuild the EMS manuscript
   - [ ] Collect the comments in one place
