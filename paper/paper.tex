@@ -4,7 +4,9 @@
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage{hyperref}
+\setlength{\emergencystretch}{2em}
 
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
@@ -83,8 +85,7 @@ and yield curves but evaluates management schedules on spatial blocks. The disti
 not that one model can produce a map and the other cannot; it is whether spatial interactions
 can enter the evaluation of the decisions themselves.
 
-Two recent reviews motivate the design. The review of spatial forest planning by
-\citet{baskent2024} identifies the challenges of retaining spatial detail, preprocessing
+Two recent reviews motivate the design. A review of spatial forest planning \citep{baskent2024} identifies the challenges of retaining spatial detail, preprocessing
 large instances and evaluating heuristic solutions. A review of operational harvesting
 planning tools \citep{jaffray2026}, in an adjacent but distinct planning domain, identifies
 limited reproducibility, site-specific implementations and limited independent validation.
@@ -341,9 +342,11 @@ A minimal simulation workflow is:
 
 \begin{verbatim}
 pip install ws4==0.2.0
-ws4 build --xml recipe.xml --fragments fragments.csv --out build/compiled
+ws4 build --xml recipe.xml \
+  --fragments fragments.csv --out build/compiled
 ws4 validate --dataset build/compiled
-ws4 simulate --dataset build/compiled --schedule schedule.csv --years 100 --out out/sim
+ws4 simulate --dataset build/compiled \
+  --schedule schedule.csv --years 100 --out out/sim
 ws4 report --run out/sim
 \end{verbatim}
 
@@ -565,12 +568,12 @@ or the held-out ordering of the other fourteen candidates.
 \small
 \begin{tabular}{lrrr}
 \toprule
-Outcome & Mean difference & Standard error & Positive pairs \\
+Outcome & Mean diff. & SE & Positive pairs \\
 \midrule
 Harvest (m$^3$) & 9,412.6 & 850.3 & 29/30 \\
 Final live biomass (t) & 2,834.1 & 2,243.8 & 20/30 \\
 Burned footprint (ha) & 20.3 & 24.7 & 16/30 \\
-Band attainment (proportion) & 0 & 0 & 0/30 \\
+Band attainment & 0 & 0 & 0/30 \\
 \bottomrule
 \end{tabular}
 \caption{Thirty paired held-out differences, L120-open-s42 minus L120-spatial-s42.
@@ -614,19 +617,36 @@ the volume removed in that period.
 \begin{table}[!h]
 \centering
 \footnotesize
-\begin{tabular}{lrrrrrrrr}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Instance & Compiled & Source & Dataset & Managed & Standing & Target & Achieved & Dev. \\
-        & fragments & polygons & area (ha) & area (ha) & (Mm$^3$) & (m$^3$/yr) & (m$^3$/yr) & \\
+Instance & Compiled & Source & Dataset & Managed \\
+ & fragments & polygons & area (ha) & area (ha) \\
 \midrule
-TSA27 & 11,880 & 8,144 & 216,217 & 51,454 & 38.6 & 225,000 & 225,112--538,836 & 139.5\% \\
-TSA31 & 26,911 & 15,130 & 266,646 & 93,152 & 47.9 & 368,276 & 368,628--401,042 & 8.9\% \\
-TSA02 & 70,103 & 70,073 & 406,433 & 272,286 & 111.2 & 619,746 & 619,761--622,324 & 0.42\% \\
-TSA18 & 120,881 & 90,680 & 805,857 & 592,687 & 212.1 & 1,200,000 & 1,200,016--1,206,890 & 0.57\% \\
-TSA23 & 186,383 & 136,401 & 839,789 & 670,372 & 248.8 & 967,805 & 967,921--971,057 & 0.34\% \\
-TSA13 & 253,933 & 126,976 & 675,024 & 168,501 & 61.9 & 550,000 & 550,008--556,185 & 1.12\% \\
-TSA29 & 796,532 & 527,992 & 3,098,168 & 1,660,053 & 627.6 & 2,937,509 & 2,937,580--2,956,536 & 0.65\% \\
-TSA08 & 1,131,884 & 565,942 & 5,741,212 & 1,432,269 & 315.1 & 2,582,350 & 2,582,352--2,583,118 & 0.03\% \\
+TSA27 & 11,880 & 8,144 & 216,217 & 51,454 \\
+TSA31 & 26,911 & 15,130 & 266,646 & 93,152 \\
+TSA02 & 70,103 & 70,073 & 406,433 & 272,286 \\
+TSA18 & 120,881 & 90,680 & 805,857 & 592,687 \\
+TSA23 & 186,383 & 136,401 & 839,789 & 670,372 \\
+TSA13 & 253,933 & 126,976 & 675,024 & 168,501 \\
+TSA29 & 796,532 & 527,992 & 3,098,168 & 1,660,053 \\
+TSA08 & 1,131,884 & 565,942 & 5,741,212 & 1,432,269 \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Instance & Standing & Target & Achieved & Dev. \\
+ & (Mm$^3$) & (m$^3$/yr) & (m$^3$/yr) & \\
+\midrule
+TSA27 & 38.6 & 225,000 & 225,112--538,836 & 139.5\% \\
+TSA31 & 47.9 & 368,276 & 368,628--401,042 & 8.9\% \\
+TSA02 & 111.2 & 619,746 & 619,761--622,324 & 0.42\% \\
+TSA18 & 212.1 & 1,200,000 & 1,200,016--1,206,890 & 0.57\% \\
+TSA23 & 248.8 & 967,805 & 967,921--971,057 & 0.34\% \\
+TSA13 & 61.9 & 550,000 & 550,008--556,185 & 1.12\% \\
+TSA29 & 627.6 & 2,937,509 & 2,937,580--2,956,536 & 0.65\% \\
+TSA08 & 315.1 & 2,582,350 & 2,582,352--2,583,118 & 0.03\% \\
 \bottomrule
 \end{tabular}
 \caption{Eight compiled instances simulated over 100 years with their official schedules. Compiled
