@@ -76,3 +76,8 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 ## 2026-12-14
 
 - P4.3 Prior EMS retarget CI `49425128937` passed. Maintainer excluded GBR, identified TSR-grounded TSA29/TSA23/TSA27, northeast cohort, CLEWs, native fire and public portals. Updated protocol, planning surfaces and application evidence note. Public metadata and documentation inspected; no payload retrieval, simulations or direct portal availability verification. CI pending; no merge or submission.
+
+
+## 2026-12-14
+
+- P4.3 Previous protocol CI `49428336708` passed. Audited WS4 source/docs and commit history at `884876971c3d5cf5116d8dab937063ea615500f7`; recorded native ecosystem architecture in `notes/reference/unified-architecture-evidence.md`. Reframed manuscript around deterministic/stochastic convergence and added essential E9 verification/decision experiments. No model execution or TeX compile. New CI pending; no merge or submission.
