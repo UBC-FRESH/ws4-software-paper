@@ -19,3 +19,7 @@ The protocol in notes/ems-simulation-plan.md is the plan of record for research 
 ## Manuscript
 
 Use notes/section-plan.md. Every factual claim must trace to an evidence record; retain existing results as labelled pilot evidence until reproduced on frozen inputs. The model release, exact dataset versions, licenses, commands, configuration, seeds, schedules, replay outputs and failure records are required. The manuscript stays under paper/; no code changes in WS4 or FEMIC under this task. Authorship, funding and declarations still require maintainer review.
+
+## Revised instance and architecture direction
+
+Exclude GBR TSA46/47. TSA29 primary, TSA23 transfer, TSA27 pilot, Gavin Lake parity, northeast cohort and qualified TSA portal release scaling. Native fire integration (E7) and public portal deployment (E8) are central. CLEWs motivates optional national-scale computational fixtures, not a national resource estimate. Separate application studies remain separate; see `notes/reference/application-ecosystem.md`.
