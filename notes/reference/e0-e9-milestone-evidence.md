@@ -37,7 +37,8 @@ documented fire-weather parameterization, not a calibrated regime.
 | FEMIC parent | `cc09aac39377d83f2df1bbed936fdf4afaf24694`, gitlink `external/femic-tsa23-instance` at `83ddbfd0bdad53de5d85dfc40d54a869ba882555` |
 | Local inventory | The FEMIC clone's `external/` checkout does not contain this instance, so the public bundle was downloaded once and verified |
 | WS4 revision, conventional work | `884876971c3d5cf5116d8dab937063ea615500f7` |
-| WS4 revision, process lanes | `680c27004d2308b1f6064a291e74d1d751c38a8f`, the integration of pull requests #1487, #1489, #1490 and #1492 on top of that revision; not merged when the pilot ran |
+| WS4 revision, process lanes | `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42`, the integration of pull requests #1487, #1489, #1490, #1492 and #1494 on top of that revision; not merged when the runs were made |
+| Reproduction | The 60 runs were repeated at that revision. Every account matches the previous set except `harvest.area_ha_total`, which now reports the area a treatment actually harvested instead of the area it scheduled, and one run in which the previous set had lost a year of ignitions to the fuel-cache defect `UBC-FRESH/ws4#1493`. A repeat of that run at the fixed revision reproduces its accounts and its event digest exactly |
 | Environment | Python 3.12.3, numpy 2.5.5, pandas 3.1.2, pyarrow 26.0.1, scipy 1.18.1, numba 0.68.1, networkx 3.7, pyproj 3.8.0 |
 
 The revision was chosen because it carries `ws4/ecosystem/`, which the v0.2.0 release does not.
@@ -106,6 +107,8 @@ The run manifests record `greedy_seed: false`, so the open greedy-seeding anomal
 | `fire` | none | 20 | 471 s |
 | `nofire` | `--ignition-rate 0` | 20 | 361 s |
 | `behaviour` | `--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3` | 20 | 2,252 s |
+
+The wall clock is from the first run of the lanes, when the machine was shared with other jobs.
 
 All 60 runs exit 0 and carry 60 distinct evaluation digests. The behaviour lane reads the
 instance's own documented fire-weather table; it is a fire-behaviour parameterization, not a

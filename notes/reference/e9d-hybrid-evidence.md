@@ -1,0 +1,203 @@
+# E9d-hybrid decision experiment: evidence
+
+Status: Stage A stabilization complete; Stage B decision experiment executed on the pilot subset
+Date: 2026-12-15
+Task: P4.3 (#36), protocol `notes/ems-simulation-plan.md` section E9d-hybrid
+Software: `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42`, pinned in `experiments/instances.lock.yaml`
+Configuration: `experiments/configs/e9d_hybrid.yaml`, frozen before any tape was scored
+
+## What was run
+
+A conventional portfolio of 16 schedules was ranked twice: once by the deterministic conventional
+replay (H0) and once by a process ensemble over 20 common stochastic realizations (H1). The two
+selected schedules were then compared on 30 independent held-out realizations. In all, 440 process
+runs were made at the pinned revision: 320 training runs, 60 held-out runs, and 60 runs
+reproducing the earlier milestone.
+
+The scenario is the engine's default fire regime at a ten-year horizon. It is a **hypothetical
+stress test, not a calibrated ecological projection**: the regime is not calibrated to a
+historical fire record, and the public bundle ships none.
+
+## 1. Stabilization
+
+### 1.1 Pull requests reviewed and prepared
+
+| Pull request | Capability | State |
+| --- | --- | --- |
+| [#1487](https://github.com/UBC-FRESH/ws4/pull/1487) | five named burned-area measures, run metadata, schedule conversion message | green, merge requested |
+| [#1489](https://github.com/UBC-FRESH/ws4/pull/1489) | harvested volume from the compiled treatment and product definitions | green, merge requested |
+| [#1490](https://github.com/UBC-FRESH/ws4/pull/1490) | documented FWI inputs for the fire-behaviour path | green, merge requested |
+| [#1492](https://github.com/UBC-FRESH/ws4/pull/1492) | export of a realized cohort state as a compiled dataset | green, merge requested |
+| [#1494](https://github.com/UBC-FRESH/ws4/pull/1494) | fire fuel cache keyed by frame content | green, merge requested |
+
+The dependency order is #1487 first; #1489, #1490, #1492 and #1494 retarget to `main` once it
+lands. The merge request is on #1487. Nothing is merged.
+
+### 1.2 Two defects found and fixed
+
+**Harvested area overstated the area a treatment touched.** A harvest event reported the area of
+the scheduled blocks. With compiled treatment definitions a harvest now applies only where the
+track offers the treatment, and the event reports the area it scheduled, harvested, skipped, and
+applied outside its compiled age window. On the TSA23 subset the reported harvested area fell
+from 559.1 ha to 414.8 ha for the S1 schedule, which is the area the conventional replay also
+reports as treated.
+
+**The fire fuel cache could return stale fuel.** `FireProcess._fuel_values` cached fragment fuel
+under `id(state.cohorts)`. A Python object id is reused after garbage collection, so the cache
+could return the fuel of a frame that no longer existed; `ignitions()` skips every fragment whose
+cached fuel is not positive, so a stale cache silently removed a year of fire. The same run at two
+revisions that differ only in an event attribute reported 15,326 and 15,385 fire events, with the
+divergent run igniting nothing in its first year. The cache is now keyed by the content of the
+columns the aggregate reads, and a test edits a frame in place to show the cache follows its
+content. A repeat of the affected run at the fixed revision reproduces its accounts and its event
+digest exactly.
+
+### 1.3 Verification script
+
+`experiments/scripts/verify_milestone.py` now checks account semantics on every run rather than on
+one run per lane and arm, and it fails when a required conventional replay is missing. Hiding a
+replay makes the check report the missing arm and fail, which was verified.
+
+### 1.4 Treatment eligibility and retention under disturbed states
+
+Every harvest event now reports how much area it scheduled, harvested, skipped because the track
+does not offer the treatment, and applied outside the compiled age window. The compiled window and
+the retention value travel with each treatment definition. Neither the simulator nor the process
+path reads retention, and every retention value in the TSA23 subset is 0, so retention semantics do
+not affect this experiment. The age windows are honoured by the optimizer and not by either replay
+path; that is a shared property of the two paths, and it is recorded in
+`docs/reference/ecosystem-management.rst`.
+
+### 1.5 Reproduction
+
+The 60-run milestone was repeated at the pinned revision. Every account matches the previous set
+except `harvest.area_ha_total`, which is the intended change, and one run in which the previous set
+had lost a year of ignitions to the fuel-cache defect. All six protocol checks pass on the
+reproduction.
+
+## 2. The decision experiment
+
+### 2.1 Portfolio
+
+`experiments/scripts/build_portfolio.py` built 16 candidates over four harvest levels (0.6, 0.8,
+1.0 and 1.2 times the pilot decadal reference), two spatial regimes (open, and a 40 ha maximum
+opening with a ten-year green-up under the repair strategy), and two optimizer starts (seeds 42
+and 7). A candidate enters the portfolio only when a fresh conventional replay meets every decadal
+target and its clear-cut schedule differs from every schedule already kept. All 16 candidates were
+accepted. The manifest is `experiments/portfolio/portfolio.csv`.
+
+### 2.2 Tapes
+
+Training tapes are seeds 301 to 320 and held-out tapes are seeds 401 to 430. The sets are disjoint.
+The same seed is used for every schedule inside a set.
+
+### 2.3 H0 and H1 rankings
+
+H0 ranks by the first-decade harvested volume of the conventional replay. H1 ranks by the mean
+harvested volume over the 20 training tapes, with the lower-tail CVaR at alpha 0.2 as the
+tie-break. Both objectives were frozen in `experiments/configs/e9d_hybrid.yaml` before any tape was
+scored. The full table is `paper/results/e9d_ranking.csv`.
+
+| Rank | H0 | H0 harvest (m3) | H1 | H1 mean (m3) | H1 CVaR (m3) |
+| --- | --- | --- | --- | --- | --- |
+| 1 | L120-open-s42 | 103,524 | L120-open-s42 | 57,848 | 50,425 |
+| 2 | L120-spatial-s7 | 102,718 | L120-spatial-s42 | 48,783 | 44,223 |
+| 3 | L120-open-s7 | 102,484 | L120-spatial-s7 | 41,105 | 35,426 |
+| 4 | L120-spatial-s42 | 102,334 | L100-spatial-s7 | 41,002 | 34,758 |
+| 5 | L100-open-s42 | 90,797 | L120-open-s7 | 40,710 | 33,694 |
+
+- **The two rankings select the same schedule**, `L120-open-s42`.
+- 14 of the 16 schedules change rank. The rank correlation is 0.91.
+- The largest moves under H1 are `L080-open-s7` up three places and `L100-open-s7` down four.
+- The process regime realizes about 44 percent of the conventional harvest on average.
+
+### 2.4 Common random numbers
+
+`experiments/scripts/verify_crn.py` compares two schedules at the same seed instead of assuming
+that identical seeds imply equivalent scenarios. On seed 301 across the 15 schedule pairs:
+
+- **The draws are common.** Severity is identical on every fragment both schedules burned in the
+  same year, with a maximum difference of 0.0.
+- **The ignition opportunity is not identical.** A schedule that harvests a block leaves its
+  fragments fuelless, and the fire process does not ignite a fuelless fragment. Across the 15
+  pairs, 24 ignitions were drawn by only one schedule, about 1.6 per pair out of roughly 171.
+
+The paired comparison therefore uses common draws, and the difference in ignition opportunity is a
+real effect of the schedule on disturbance exposure, not a defect. The table is
+`paper/results/e9d_crn_check.csv`.
+
+### 2.5 Held-out comparison
+
+Because H0 and H1 selected the same schedule, the frozen rule compares the top two H1 schedules,
+`L120-open-s42` and `L120-spatial-s42`, on the 30 held-out tapes. The comparison is paired by
+seed. The table is `paper/results/e9d_heldout_comparison.csv`.
+
+| Outcome | Mean difference | Standard error | Tapes favouring the H1 top |
+| --- | --- | --- | --- |
+| Harvested volume (m3) | +9,412.6 | 850.3 | 29 of 30 |
+| Final live biomass (t) | +2,834.1 | 2,243.8 | 20 of 30 |
+| Burned footprint (ha) | +20.3 | 24.7 | 16 of 30 |
+| Target attainment | 0.0 | 0.0 | 0 of 30 |
+
+The H1 ordering is confirmed on held-out tapes: the first-ranked schedule harvests about 9,400 m3
+more than the second, on 29 of 30 tapes, and the difference is more than ten standard errors. The
+biomass and burned-footprint differences are inside their standard errors. Neither schedule
+attains the conventional decadal band on any held-out tape, which is what the disturbance regime
+implies.
+
+## 3. What the experiment shows
+
+- The deterministic and the process-ensemble ranking select the same schedule on this portfolio, so
+  the decision is unchanged.
+- The process ensemble reorders the runners-up, and its ordering is confirmed on held-out tapes.
+- Under this regime the realized harvest is about 44 percent of the conventional harvest, and the
+  conventional band is not attainable on the process path. That is a property of the scenario, not
+  of the accounting.
+- The paired comparison is sound: the random draws are common, and the only difference in the
+  disturbance opportunity comes from the schedule's own effect on fuel.
+
+## 4. Limitations
+
+- The scenario is a hypothetical stress test. The regime is the engine's default and is not
+  calibrated; the public bundle ships no historical fire-size sample.
+- The portfolio is 16 schedules on one 1,000-block subset, with five seeds for the milestone and
+  20 training tapes for the experiment. The plan allows up to 20 schedules and asks for 20 training
+  tapes; this run uses the minimum of that range for the portfolio.
+- The held-out comparison covers two schedules, because H0 and H1 selected the same one.
+- The runs were made on a pre-merge integration revision. If any of the five pull requests changes,
+  the experiment has to be re-run.
+- The raster fire-growth sources and the FBP stand curves cannot run on this instance: the
+  compiled dataset carries neither a fragment raster nor an analysis-unit identifier.
+- Nothing here is a claim about seed sensitivity of the optimizer; `ws4#1480` is still open and no
+  greedy seeding was used.
+
+## 5. Archive
+
+| Artefact | Path |
+| --- | --- |
+| Frozen configuration | `experiments/configs/e9d_hybrid.yaml` |
+| Portfolio | `experiments/portfolio/portfolio.csv` and the 16 schedules |
+| Plans and records | `experiments/run_matrix_e9d_train.csv`, `experiments/run_matrix_e9d_train_recorded.csv`, `experiments/run_matrix_e9d_heldout.csv`, `experiments/run_matrix_e9d_heldout_recorded.csv`, `experiments/run_matrix_recorded.csv` |
+| Ranking | `paper/results/e9d_ranking.csv` |
+| Common-random-number check | `paper/results/e9d_crn_check.csv` |
+| Held-out comparison | `paper/results/e9d_heldout_comparison.csv` |
+| Milestone results and verification | `paper/results/milestone_results.csv`, `paper/results/verification_report.md` |
+| Software pin | `experiments/instances.lock.yaml` |
+
+## Computational cost
+
+| Stage | Runs | Summed wall clock | Mean per run |
+| --- | --- | --- | --- |
+| Training | 320 | 7,436 s | 23.2 s |
+| Held-out | 60 | 1,380 s | 23.0 s |
+| Milestone reproduction | 60 | 2,524 s | 42.1 s |
+
+The training and held-out runs were driven by six parallel workers; the summed wall clock is the
+compute, not the elapsed time.
+
+## Agent assistance
+
+The experiment was executed by an AI coding agent in an OpenCode session on 2026-12-15. The agent
+wrote the decision scripts in `experiments/scripts/`, ran every command recorded here, opened the
+issues and pull requests listed above, and drafted this note. The scripts and results have not yet
+been reviewed by a human co-author.
