@@ -12,13 +12,15 @@ the run was made. Nothing in this file was downloaded into the paper repository.
 
 | Item | Value |
 | --- | --- |
-| WS4 revision | `884876971c3d5cf5116d8dab937063ea615500f7` (main), frozen for this milestone |
+| WS4 revision, conventional work | `884876971c3d5cf5116d8dab937063ea615500f7`, which the subset, the harvest reference, the three schedules and the conventional replays were made at |
+| WS4 revision, process lanes | `680c27004d2308b1f6064a291e74d1d751c38a8f`, the integration of pull requests #1487, #1489, #1490 and #1492 on top of that revision; not merged when the pilot ran |
 | Package version string | `0.2.0` |
 | Install source | `git archive` of the pinned commit, installed into a fresh virtual environment |
 | Python | 3.12.3 |
 | numpy / pandas / pyarrow | 2.5.5 / 3.1.2 / 26.0.1 |
 | scipy / numba / networkx | 1.18.1 / 0.68.1 / 3.7 |
-| Why this revision | It carries `ws4/ecosystem/` (executor, tape, dataset, management, evaluation, landis, fire), which the historical v0.2.0 release does not. The protocol forbids evaluating the ecosystem claim on the old release |
+| Why the integration revision | It carries the named burned-area measures (#1487), harvested-volume accounting from the compiled treatment and product definitions (#1489), documented FWI inputs for the fire-behaviour path (#1490), and the restart export (#1492). The dashboard is green on the integration branch |
+| If a pull request changes | The process lanes have to be re-run; this row records the exact commit the numbers came from |
 
 ## Public data
 
@@ -87,23 +89,24 @@ Process horizon: 10 years, the first decadal period of each schedule. Seeds 301 
 arm. The shorter process horizon is a cost decision recorded with the measured run times in the
 evidence report, not a property of the schedules.
 
-Lanes: the default fire regime (`experiments/run_matrix.csv`) and a fire-off lane
-(`experiments/run_matrix_nofire.csv`, which adds `--ignition-rate 0`). Both lanes use the same
-subset, schedules, topology, horizon and seeds, so the two records are directly comparable.
+Lanes: `experiments/run_matrix.csv` plans three lanes over the same subset, schedules, topology,
+horizon and seeds.
 
-## Process revision and the superseded lanes
+| Lane | Extra flags | What it answers |
+| --- | --- | --- |
+| `fire` | none | the default fire regime |
+| `nofire` | `--ignition-rate 0` | the schedules without disturbance, where the process path's harvested volume must equal the conventional replay |
+| `behaviour` | `--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3` | the documented fire-weather parameterization of the instance |
 
-The first process runs of this milestone were made at `884876971c3d5cf5116d8dab937063ea615500f7`
-and are affected by the LANDIS area-scaling defect (`UBC-FRESH/ws4#1485`). They are kept for audit
-in `experiments/superseded/` and `paper/results/superseded/`, and they are not the milestone's
-results.
+## Superseded lanes
+
+The first process runs of this milestone were made before the LANDIS area-scaling defect
+(`UBC-FRESH/ws4#1485`) was fixed, and the second set before the account names and the
+harvested-volume accounting changed. Both are kept for audit in `experiments/superseded/` and
+`paper/results/superseded/`, and neither is the milestone's result.
 
 | Item | Value |
 | --- | --- |
-| Revision of the reported process lanes | `a1a65cfa7ac3282585be50263e5652a13216f69f`, the head of `issue-1485-landis-area-scaling` when the runs were made; pull request #1486 merged it as `07054c10b92029490f35b26b73df62f09b5130b2` |
-| Same content | The tree of `a1a65cfa` and of the merge commit are both `336929d14a006d52fe8ae582ddad571005a5c9f6`, so the runs are valid for the merged revision |
-| Fix | The transition scales the ANPP term by the cohort's area share, so per-hectare growth no longer scales with `1 / area_fraction` |
-| Plans and records | `experiments/run_matrix.csv`, `experiments/run_matrix_recorded.csv`, `experiments/run_matrix_nofire.csv`, `experiments/run_matrix_nofire_recorded.csv` |
-| Unchanged inputs | Subset, schedules, topology, horizon and seeds are the ones above; only the WS4 revision differs from the superseded runs |
-| If the fix changes | The process lanes have to be re-run; this row records the exact commit the numbers came from |
-| Conventional work | The subset, the reference, the three schedules and the conventional replays were made at `884876971c3d5cf5116d8dab937063ea615500f7` and are unaffected |
+| First set | `884876971c3d5cf5116d8dab937063ea615500f7`, before #1485 |
+| Second set | `07054c10b92029490f35b26b73df62f09b5130b2`, the merge of #1486 |
+| Reported set | `680c27004d2308b1f6064a291e74d1d751c38a8f`, the integration of #1487, #1489, #1490 and #1492 |

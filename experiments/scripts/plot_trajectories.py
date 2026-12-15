@@ -41,13 +41,17 @@ COLOURS: dict[str, str] = {
 }
 
 
-def read_series(path: Path) -> dict[tuple[str, str], dict[int, dict[str, float]]]:
+def read_series(
+    path: Path, lane: str | None = None
+) -> dict[tuple[str, str], dict[int, dict[str, float]]]:
     """Read the trajectory table into per-arm, per-account series.
 
     Parameters
     ----------
     path : Path
         The trajectory CSV.
+    lane : str or None, optional
+        Keep only the rows of this lane. None keeps every row.
 
     Returns
     -------
@@ -59,6 +63,8 @@ def read_series(path: Path) -> dict[tuple[str, str], dict[int, dict[str, float]]
     )
     with path.open(encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
+            if lane is not None and row.get("lane", "") != lane:
+                continue
             key = (row["arm"], row["account"])
             series[key][int(row["offset"])][row["seed"]] = float(row["value"])
     return series
@@ -213,10 +219,11 @@ def main() -> None:
     parser.add_argument("--out", required=True, type=Path, help="output directory")
     parser.add_argument("--estate-ha", type=float, default=None, help="estate area reference")
     parser.add_argument("--prefix", default="fig_", help="filename prefix for every figure")
+    parser.add_argument("--lane", default=None, help="plot only this lane")
     args = parser.parse_args()
 
     args.out.mkdir(parents=True, exist_ok=True)
-    series = read_series(args.trajectories)
+    series = read_series(args.trajectories, args.lane)
     for account, label in STATE_ACCOUNTS:
         name = account.replace(".", "_")
         target = args.out / f"{args.prefix}trajectory_{name}.pdf"

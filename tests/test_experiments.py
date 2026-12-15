@@ -88,12 +88,18 @@ def build_run(out: Path) -> None:
             "state.fuel_t": 10.0,
             "state.snag_t": 1.0,
             "bridge.volume_m3": 200.0,
-            "fire.burned_area_ha_total": 40.0,
+            "fire.burned_area_ha_event_sum_total": 40.0,
+            "fire.burned_area_ha_cumulative_annual_total": 20.0,
+            "fire.burned_area_ha_partial_total": 12.0,
+            "fire.burned_area_ha_footprint": 20.0,
             "fire.count_total": 3,
             "harvest.area_ha_total": 5.0,
             "harvest.count_total": 1,
             "regeneration.count_total": 2,
             "salvage.count_total": 0,
+            "salvage.volume_m3_total": 0.0,
+            "mortality.volume_m3_total": 4.0,
+            "product.HarvestedVolume.managed.Total.CC": 30.0,
         },
     }
     (out / "process_evaluation.json").write_text(json.dumps(evaluation), encoding="utf-8")
@@ -268,20 +274,14 @@ def test_burned_by_offset_counts_a_fragment_once_per_offset() -> None:
     assert by_offset == {1: 10.0, 2: 5.0}
 
 
-def test_burned_union_reports_totals_and_repeats() -> None:
-    """The totals follow from the per-offset areas and the repeat counts."""
-    union = summarize_results.burned_union(FIRE_EVENTS, {1: 10.0, 2: 5.0})
-    assert union["union_burned_ha_total"] == 15.0
-    assert union["union_burned_ha_max_year"] == 10.0
-    assert union["fragment_years_burned"] == 2.0
-    assert union["fragment_years_with_multiple_events"] == 1.0
-
-
-def test_summarise_run_reports_both_burned_measures(tmp_path: Path) -> None:
-    """The summary keeps the engine account and the distinct-fragment area apart."""
+def test_summarise_run_reports_the_engine_measures_and_the_independent_count(
+    tmp_path: Path,
+) -> None:
+    """The summary carries the engine's measures and checks them against the event log."""
     build_run(tmp_path / "proc")
     row = {
         "run_id": "r",
+        "lane": "fire",
         "arm": "s1",
         "seed": "301",
         "years": "10",
@@ -290,17 +290,21 @@ def test_summarise_run_reports_both_burned_measures(tmp_path: Path) -> None:
         "elapsed": "1.5",
     }
     result = summarize_results.summarise_run(tmp_path, row, {1: 20.0})
-    assert result["engine_burned_ha"] == 40.0
-    assert result["distinct_burned_ha"] == 20.0
-    assert result["burned_ratio"] == 2.0
+    assert result["engine_event_sum_ha"] == 40.0
+    assert result["engine_cumulative_annual_ha"] == 20.0
+    assert result["engine_partial_ha"] == 12.0
+    assert result["engine_footprint_ha"] == 20.0
+    assert result["independent_annual_unique_ha"] == 20.0
+    assert result["engine_matches_independent"] is True
+    assert result["harvest_volume_m3"] == 30.0
+    assert result["mortality_volume_m3"] == 4.0
     assert result["harvest_blocks"] == 1
-    assert result["event_digest"] == "abc123def4567890"
 
 
 def test_trajectories_fills_offsets_without_fire(tmp_path: Path) -> None:
     """The derived series reports zero for an offset with no fire."""
     build_run(tmp_path / "proc")
-    row = {"arm": "s1", "seed": "301", "years": "3", "output": "proc"}
+    row = {"lane": "fire", "arm": "s1", "seed": "301", "years": "3", "output": "proc"}
     rows = summarize_results.trajectories(tmp_path, row, {1: 20.0})
     derived = [item for item in rows if item["account"] == summarize_results.DERIVED_BURNED]
     assert [item["offset"] for item in derived] == ["0", "1", "2"]

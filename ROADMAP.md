@@ -220,8 +220,9 @@ Goal: complete the EMS research article evaluation and independent review. Prior
   - [ ] E7 Verify native fire behaviour and estate coupling
   - [ ] E9 Verify unified stochastic ecosystem execution and process-conditioned decisions
     - [x] First stage of the hybrid workflow on the TSA23 pilot subset: three conventional schedules transferred and evaluated on five seeds, with the six protocol checks (2026-12-15)
+    - [x] Process-path accounting and fire inputs: named burned-area measures, harvested volume from the compiled treatment and product definitions, documented FWI inputs for the fire-behaviour path, and a restart export from a realized state (ws4 pull requests #1487, #1489, #1490, #1492; 2026-12-15)
     - [ ] Portfolio of 12 to 20 schedules, 20 training tapes, H0 against H1 ranking, and 30 held-out tapes
-    - [ ] Lanes L1, L2 and L4; L4 is not reachable at the frozen revision
+    - [ ] Lanes L1 and L2; the raster fire-growth sources need a fragment raster the public TSA23 dataset does not ship
   - [ ] E8 Audit public deployment and portal reproducibility
   - [ ] E6 Archive reproducible results and rebuild the EMS manuscript
   - [ ] Collect the comments in one place

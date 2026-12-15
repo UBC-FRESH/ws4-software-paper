@@ -28,6 +28,7 @@ VALUES: str = "process_evaluation_values.csv"
 SCHEDULE_HEADER: tuple[str, ...] = ("block_id", "treatment", "offset")
 STANDING_ACCOUNT: str = "feature.Yield.managed.Total"
 HARVEST_ACCOUNT: str = "product.HarvestedVolume.managed.Total.CC"
+HARVEST_VOLUME_LABEL: str = "product.HarvestedVolume.managed.Total.CC"
 
 
 def schedule_header(path: Path) -> tuple[str, ...]:
@@ -109,6 +110,51 @@ def topology_edges(path: Path) -> list[tuple[int, int]]:
             if len(parts) >= 2:
                 edges.append((int(parts[0]), int(parts[1])))
     return edges
+
+
+def independent_annual_unique(events: list[dict[str, object]], dataset: Path) -> float:
+    """Recompute the annual unique burned area of a run from its event log.
+
+    Parameters
+    ----------
+    events : list of dict of str to object
+        The event log.
+    dataset : Path
+        The compiled dataset directory.
+
+    Returns
+    -------
+    float
+        The summed area of the distinct fragments that burned in each offset.
+    """
+    import pyarrow.parquet as pq
+
+    table = pq.read_table(dataset / "fragments.parquet", columns=["fragment_id", "area_ha"])
+    lookup = dict(
+        zip(
+            table.column("fragment_id").to_pylist(),
+            table.column("area_ha").to_pylist(),
+            strict=True,
+        )
+    )
+    per_offset: dict[int, set[int]] = {}
+    for event in events:
+        if event.get("event_type") != "fire":
+            continue
+        year = event.get("year", 0)
+        offset = year if isinstance(year, int) else 0
+        identifiers = event.get("fragment_ids")
+        if not isinstance(identifiers, list):
+            continue
+        per_offset.setdefault(offset, set()).update(
+            int(fragment) for fragment in identifiers if isinstance(fragment, int)
+        )
+    return float(
+        sum(
+            sum(float(lookup.get(fragment, 0.0)) for fragment in fragments)
+            for fragments in per_offset.values()
+        )
+    )
 
 
 def process_values(out: Path) -> dict[tuple[str, int], float]:
@@ -450,49 +496,41 @@ def main() -> None:
     lines.append("## 4. State conservation")
     lines.append("")
     lines.append(
-        "| Run | Engine burned ha | Distinct fragments burned ha, whole run | Ratio | "
-        "Estate ha | Harvest ha |"
+        "| Run | Event sum ha | Cumulative annual ha | Partial ha | Footprint ha | "
+        "Independent annual unique ha | Estate ha | Harvest ha |"
     )
-    lines.append("| --- | --- | --- | --- | --- | --- |")
+    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
     conservation_ok = True
     for row in rows:
         events = json.loads((args.runtime / row["output"] / EVENTS).read_text())["events"]
         evaluation = json.loads((args.runtime / row["output"] / EVALUATION).read_text())
-        burned_fragments: set[int] = set()
-        for event in events:
-            if event.get("event_type") == "fire":
-                burned_fragments |= {int(f) for f in (event.get("fragment_ids") or [])}
-        import pyarrow.parquet as pq
-
-        areas = pq.read_table(dataset / "fragments.parquet", columns=["fragment_id", "area_ha"])
-        lookup = dict(
-            zip(
-                areas.column("fragment_id").to_pylist(),
-                areas.column("area_ha").to_pylist(),
-                strict=True,
-            )
-        )
-        union = sum(float(lookup.get(f, 0.0)) for f in burned_fragments)
-        engine = float(evaluation["accounts"]["fire.burned_area_ha_total"])
-        harvest_area = float(evaluation["accounts"]["harvest.area_ha_total"])
-        if union > area * 1.0001 or harvest_area > area * 1.0001:
+        accounts = evaluation["accounts"]
+        event_sum = float(accounts["fire.burned_area_ha_event_sum_total"])
+        cumulative = float(accounts["fire.burned_area_ha_cumulative_annual_total"])
+        partial = float(accounts["fire.burned_area_ha_partial_total"])
+        footprint = float(accounts["fire.burned_area_ha_footprint"])
+        harvest_area = float(accounts["harvest.area_ha_total"])
+        independent = independent_annual_unique(events, dataset)
+        if (
+            footprint > area * 1.0001
+            or harvest_area > area * 1.0001
+            or partial > cumulative + 1e-6
+            or event_sum < cumulative - 1e-6
+            or cumulative < footprint - 1e-6
+            or abs(cumulative - independent) > 1e-6
+        ):
             conservation_ok = False
         lines.append(
-            f"| {row['run_id']} | {engine:,.1f} | {union:,.1f} | {engine / max(union, 1e-9):.2f} | "
-            f"{area:,.1f} | {harvest_area:,.1f} |"
+            f"| {row['run_id']} | {event_sum:,.1f} | {cumulative:,.1f} | {partial:,.1f} | "
+            f"{footprint:,.1f} | {independent:,.1f} | {area:,.1f} | {harvest_area:,.1f} |"
         )
     lines.append("")
     lines.append(
-        f"Verdict: **{'pass with a recorded defect' if conservation_ok else 'fail'}**. The "
-        "distinct-fragment burned area and the harvested area never exceed the estate, but "
-        "the engine's burned-area account does, because it counts a fragment once per "
-        "propagation event. The defect is filed as `UBC-FRESH/ws4#1481`."
-    )
-    lines.append("")
-    lines.append(
-        "The distinct column counts each fragment once however many offsets it burned in, which "
-        "is the quantity that has to stay inside the estate. The results table reports the same "
-        "quantity summed per offset, which is the area burned over the horizon and is larger."
+        f"Verdict: **{'pass' if conservation_ok else 'fail'}**. Every run keeps the footprint and "
+        "the harvested area inside the estate, keeps the partial area at or below the cumulative "
+        "annual area, keeps the event sum at or above it, keeps the cumulative annual area at or "
+        "above the footprint, and reproduces the engine's cumulative annual area from an "
+        "independent count of the distinct fragments in the event log."
     )
     lines.append("")
 
@@ -529,82 +567,64 @@ def main() -> None:
     lines.append("## 6. Account semantics")
     lines.append("")
     lines.append(
-        "| Arm | Standing m3, conventional managed, first offset | Standing m3, process "
-        "bridge, first offset | Standing m3, conventional managed, last offset | Standing m3, "
-        "process bridge, last offset | Harvest m3, conventional, horizon | Harvest ha, process "
-        "| Harvest events, process |"
+        "| Lane | Arm | Harvest m3, conventional, horizon | Harvest m3, process | "
+        "Difference m3 | Harvest ha, process | Standing m3, process, last offset | Salvage m3 | "
+        "Mortality m3 |"
     )
-    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
-    for arm in sorted({row["arm"] for row in rows}):
-        row = next(r for r in rows if r["arm"] == arm)
-        out = args.runtime / row["output"]
-        horizon = int(row["years"])
-        values = process_values(out)
-        evaluation = json.loads((out / EVALUATION).read_text())
-        harvest_area = float(evaluation["accounts"]["harvest.area_ha_total"])
-        harvest_events = float(evaluation["accounts"]["harvest.count_total"])
+    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    semantics_ok = True
+    for lane in sorted({row.get("lane", "") for row in rows}):
+        lane_rows = [row for row in rows if row.get("lane", "") == lane]
+        for arm in sorted({row["arm"] for row in lane_rows}):
+            row = next(r for r in lane_rows if r["arm"] == arm)
+            out = args.runtime / row["output"]
+            horizon = int(row["years"])
+            values = process_values(out)
+            evaluation = json.loads((out / EVALUATION).read_text())
+            accounts = evaluation["accounts"]
+            harvest_area = float(accounts["harvest.area_ha_total"])
+            process_harvest = float(accounts.get(HARVEST_VOLUME_LABEL, 0.0))
+            salvage = float(accounts["salvage.volume_m3_total"])
+            mortality = float(accounts["mortality.volume_m3_total"])
 
-        standing_first: float | None = None
-        standing_last: float | None = None
-        harvest_volume: float | None = None
-        replay = args.runtime / f"replay_{arm}_filtered"
-        if replay.is_dir():
-            standing = conventional_account(replay / "account_values.csv", STANDING_ACCOUNT)
-            standing_first = standing.get(0)
-            standing_last = standing.get(horizon - 1)
-            harvest_volume = conventional_harvest(
-                replay / "product_values.csv", HARVEST_ACCOUNT, horizon
+            conventional: float | None = None
+            replay = args.runtime / f"replay_{arm}_filtered"
+            if replay.is_dir():
+                conventional = conventional_harvest(
+                    replay / "product_values.csv", HARVEST_ACCOUNT, horizon
+                )
+            difference = None if conventional is None else process_harvest - conventional
+            if difference is not None and row.get("lane") == "nofire" and abs(difference) > 1e-3:
+                semantics_ok = False
+            lines.append(
+                f"| {lane or 'default'} | {arm} | {cell(conventional)} | {process_harvest:,.1f} | "
+                f"{cell(difference)} | {harvest_area:,.1f} | "
+                f"{cell(values.get(('bridge.volume_m3', horizon - 1)))} | "
+                f"{salvage:,.1f} | {mortality:,.1f} |"
             )
-
-        lines.append(
-            f"| {arm} | {cell(standing_first)} | "
-            f"{cell(values.get(('bridge.volume_m3', 0)))} | {cell(standing_last)} | "
-            f"{cell(values.get(('bridge.volume_m3', horizon - 1)))} | {cell(harvest_volume)} | "
-            f"{harvest_area:,.1f} | {harvest_events:,.0f} |"
-        )
     lines.append("")
     lines.append(
-        "`bridge.volume_m3` is a standing-volume state account, not a harvested-volume account. "
-        "It is computed per offset from the compiled track age-to-volume curves, with "
-        "`merchantable_fraction` 1.0 and a default rate of 0 for a species that has no curve, and "
-        "the bridge module documents itself as provisional and not calibrated to observed data. "
-        "The conventional standing account covers managed area only, so the two are not expected "
-        "to agree even at the first offset."
-    )
-    lines.append("")
-    lines.append(
-        "The process path reports harvest as area and event count. It has no harvested-volume "
-        "account, so the even-flow band the three schedules were optimised against cannot be "
-        "checked on the process path; only the conventional replay can check it."
+        "Harvested volume is the compiled product account `"
+        f"{HARVEST_VOLUME_LABEL}`, evaluated on the realized pre-treatment cohort state. The "
+        "process path reports every compiled product label and does not sum them, because a "
+        "dataset may report the same volume under more than one label. Standing volume is "
+        "`bridge.volume_m3`, salvage volume is `salvage.volume_m3`, and fire mortality volume is "
+        "`mortality.volume_m3`; the four are separate accounts and are never added together."
     )
     lines.append("")
     lines.append(
         "The conventional replay carries no disturbance, so its standing volume grows while the "
         "process bridge falls. That divergence is the effect of the stochastic fire regime, not "
-        "a disagreement between two calculations of the same quantity."
-    )
-    lines.append("")
-    control = next(row for row in rows if row["arm"] == "c0")
-    control_values = process_values(args.runtime / control["output"])
-    control_horizon = int(control["years"])
-    ratio_first = control_values[("bridge.volume_m3", 0)] / control_values[("state.biomass_t", 0)]
-    ratio_last = (
-        control_values[("bridge.volume_m3", control_horizon - 1)]
-        / control_values[("state.biomass_t", control_horizon - 1)]
-    )
-    lines.append(
-        f"The two process state views are not a fixed multiple of one another. In the control "
-        f"run the ratio of `bridge.volume_m3` to `state.biomass_t` moves from "
-        f"{ratio_first:.2f} to {ratio_last:.2f} m3 per tonne across the horizon. The documented "
-        "0.5 t/m3 density and 1.5 expansion factor apply where biomass is derived from compiled "
-        "volume curves; they do not enter `bridge.volume_m3`."
+        "a disagreement between two calculations of the same quantity. In a lane without fire "
+        "the harvested volume of the process path is expected to equal the conventional replay "
+        "exactly, because both evaluate the compiled product curve at the pre-treatment age."
     )
     lines.append("")
     lines.append(
-        "Verdict: **recorded**. The accounts are what the pinned revision defines them to be, and "
-        "the differences from the conventional replay are explained rather than reconciled. The "
-        "missing harvested-volume account is a capability gap on the process path, not a defect "
-        "in these runs."
+        f"Verdict: **{'pass' if semantics_ok else 'fail'}**. In a lane without fire the "
+        "harvested volume of the process path equals the conventional replay exactly; in a lane "
+        "with fire the two differ, because the realized pre-treatment state differs from the "
+        "undisturbed conventional state."
     )
     lines.append("")
 
