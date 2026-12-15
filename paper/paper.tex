@@ -14,7 +14,7 @@
 
 \begin{frontmatter}
 
-\title{WS4: An open-source framework for spatially explicit simulation and multi-objective optimization of forest estates}
+\title{WS4: Unifying spatial forest estate optimization and stochastic landscape ecosystem simulation}
 
 \author[ubc]{Gregory Paradis}
 \ead{gregory.paradis@ubc.ca}
@@ -25,21 +25,22 @@
                   country={Canada}}
 
 \begin{abstract}
-Long-term forest management links treatment decisions to stand development, timber production,
-landscape configuration and transportation. WS4 is an open-source Python framework that separates
-forest-state representation at fragment resolution from management decisions at block resolution
-and spatial evaluation at landscape resolution. A versioned compiled dataset supports simulation
-and heuristic multi-objective scheduling with account-based targets. Eight British Columbia forest
-estates comprising 2.6 million fragments demonstrate schedule replay at scale. A spatial search
-on one estate eliminated green-up violations and reduced opening-size violations from 93 to 54,
-without achieving full feasibility. WS4 provides a reproducible platform for investigating spatial
-management trade-offs.
-
+Forest estate models emphasize management scheduling and resource accounting, whereas landscape
+ecosystem models emphasize spatially interacting ecological processes and stochastic trajectories.
+WS4 is an open-source Python framework bringing these modelling traditions into a common
+computational architecture. Compiled forest inventory fragments retain development information,
+management blocks define scheduled actions, and ecological cohorts represent process state.
+A phase-ordered event executor supports controlled management and stochastic ecological sources,
+including native fire and LANDIS-style biomass succession, with keyed random streams and
+replayable event logs. Conventional multi-objective estate optimization and bounded
+process-conditioned schedule search provide complementary evaluation paths. We introduce the
+architecture and its interfaces, distinguishing implemented capabilities from remaining limitations
+in ecological calibration and optimization coupling.
 \end{abstract}
 
 \begin{keyword}
-forest estate model \sep spatial harvest scheduling \sep forest optimisation \sep even flow \sep
-open source
+forest estate modelling \sep landscape ecosystem simulation \sep discrete events \sep
+stochastic processes \sep spatial optimization \sep wildfire
 \end{keyword}
 
 \end{frontmatter}
@@ -87,12 +88,27 @@ limited reproducibility, site-specific implementations and limited independent v
 These findings motivate a reusable, inspectable software architecture rather than a claim
 that no spatial planning software previously existed.
 
-The contribution of WS4 is the separation of forest development units, management units
-and landscape evaluation, linked through a compiled data model and a configurable
-schedule evaluator. We describe the architecture, demonstrate deterministic execution on
-eight British Columbia forest estates, and illustrate how a spatial target changes the
-search problem. These examples establish functionality and initial computational scale;
-they do not establish superiority over other spatial estate models.
+Landscape ecosystem modelling approaches provide a complementary perspective. LANDIS
+represents succession and disturbances across landscapes \citep{he2005}, while modular
+spatial simulation frameworks such as SELES and SpaDES organize interacting ecological
+processes through scheduled events. Their primary output can be a distribution of
+trajectories rather than a single management schedule. The distinction is not absolute:
+landscape simulators may represent management, and estate models may represent uncertainty.
+The methodological question is how the decision and process representations can be
+combined without discarding either the established resource-accounting semantics of
+estate models or the state-dependent dynamics of ecological simulation.
+
+WS4 addresses that question with a compiled fragment representation and complementary
+execution paths: conventional spatial estate scheduling and a native, phase-ordered
+stochastic landscape-process engine. Management schedules become controlled event sources
+in the latter. Ecological sources emit disturbances, succession and regeneration events
+acting on cohort state. The resulting accounts support process-conditioned evaluation
+and bounded schedule search. The implementation evidence is frozen at a documented
+source revision for this draft \citep{ws4ecosystem}; the numerical examples retained
+below are historical pilot evidence from v0.2.0, not evaluation of the newer
+ecosystem architecture. The expanded experimental protocol tests reference-model
+equivalence, spatial decision effects, process coupling, stochastic reproducibility
+and scale.
 
 \section{Model formulation and computational architecture}
 
@@ -191,6 +207,75 @@ The software supports a common workflow of building and validating a dataset, si
 a schedule, searching for alternatives, and reporting realised accounts and target
 deviations. Optional components include carbon accounting and a read-only web interface.
 The preliminary examples do not evaluate these extensions.
+
+\subsection{Native stochastic landscape-process execution}
+
+The process path extends the fragment representation with ecological cohorts. For fragment
+$f$, cohort $c$ carries an area fraction $\alpha_{fc}$, species, age, biomass, fuel,
+snags and, where available, a management track. Its area is $a_f\alpha_{fc}$, with
+$\sum_c\alpha_{fc}=1$. Partial disturbance or harvest can redistribute area among
+cohorts without splitting the underlying inventory geometry. The compiled estate
+tables supply initial conditions, species proportions, track curves and treatment
+transitions. Mapping volume to biomass and back requires an explicit bridge;
+default coefficients and species aliases are provisional rather than calibrated
+relationships \citep{ws4ecosystem}.
+
+A process or decision source declares the phases in which it acts, its state reads and
+writes, and methods for event generation and application. For a source $p$, let
+$\mathcal E_p(S,y,\phi;\omega)$ denote the events emitted from state $S$ at annual
+offset $y$ and phase $\phi$, conditional on scenario tape $\omega$. The generic
+executor collects batches from participating sources, validates ownership and phase,
+orders each batch using a canonical event key, and applies events through their
+owning sources. Emission repeats until the phase is exhausted. For an applied event
+$e$, the transition is
+\[
+ S^{+}=T_{\operatorname{owner}(e)}(S^{-},e).
+\]
+Management actions and ecological events therefore share a process execution interface,
+although the conventional estate simulator remains a separate evaluation path.
+The executor is annual and phase ordered, not a general continuous-time event queue.
+Source declaration order and batch boundaries matter. State declarations describe
+dependencies but do not enforce exclusive ownership of state variables.
+
+Random draws are keyed by scenario seed, process, spatial unit, year and draw index;
+the implementation uses a counter-based Philox generator. This supports reproducible
+event histories and common random numbers across candidate schedules, without assuming
+that paired comparisons eliminate all stochastic variability. Each process run can
+retain its event log and year-level accounts.
+
+The native sources include graph fire propagation, a raster fire-growth adapter,
+cohort mortality, salvage, regeneration and LANDIS-style biomass succession.
+The succession kernel implements site biomass, competition, ANPP, developmental
+and age-related mortality; a vectorized annual batch path is available. The fire
+adapter transfers spatial fire effects to cohort state through fragment support.
+The extent to which fuel grids are refreshed from management-modified state must
+be checked for each fire configuration. Kernel agreement does not establish
+full LANDIS-II or LandR landscape equivalence; dispersal and several establishment
+mechanisms remain outside the inspected kernel.
+
+\subsection{Decision evaluation under stochastic processes}
+
+For a candidate schedule $x$ and scenario tape $\omega$, process evaluation returns
+a trajectory and accounts $A(x,\omega)$. A scenario ensemble can represent a distribution
+of such outcomes. This motivates risk-aware decision analysis, for example
+\[
+ \min_x \mathbb{E}_{\omega}[J(A(x,\omega))],
+\]
+or constraints on tail outcomes or target-compliance probabilities. This expression
+describes the general modelling problem, not a claim that the full conventional
+optimizer solves it with live process runs.
+
+The implementation distinguishes three evaluation lanes. The conventional estate
+optimizer searches schedules with configured additive and spatial accounts. Its
+scenario-multiplier overlay supports risk-aggregated targets without running ecological
+processes for every candidate. Separately, process-conditioned evaluation runs
+management and ecological event sources together from the compiled dataset;
+candidate ranking and bounded strict-improvement search use the resulting accounts.
+The process objective currently accepts final-offset level targets rather than
+the conventional optimizer's complete flow, spatial and risk-target vocabulary.
+The cohort harvest transition is simplified even though target-track mappings are
+available. These boundaries are important when comparing the paths and interpreting
+their performance \citep{ws4ecosystem}.
 
 \subsection{Implementation and reproducibility}
 
@@ -393,7 +478,7 @@ inputs, objectives and schedules must be evaluated for each application.
 
 \section{Conclusions}
 
-WS4 provides an open-source architecture linking fragment-level forest development,
+WS4 brings conventional forest estate scheduling and native stochastic landscape-process simulation into a common modelling framework, linking fragment-level forest development,
 block-level treatment decisions and landscape-level resource evaluation. Its compiled
 data model separates model construction from simulation and schedule search. The
 examples demonstrate execution of eight forest estates over a century and the use
@@ -432,6 +517,11 @@ was used, under the author's direction, in the development of the software that 
 describes. ChatGPT (GPT-6.2) assisted with literature positioning, mathematical exposition, manuscript restructuring and planning further experiments; it did not execute the reported WS4 runs. The revised text requires the author's review and approval before submission.
 
 \begin{thebibliography}{00}
+
+\bibitem{ws4ecosystem}
+UBC FRESH Lab, WS4 ecosystem process implementation and reference documentation,
+source revision 884876971c3d5cf5116d8dab937063ea615500f7 (2026).
+\url{https://github.com/UBC-FRESH/ws4/tree/884876971c3d5cf5116d8dab937063ea615500f7}.
 
 \bibitem{nelsonerrico1993}
 J. D. Nelson, D. Errico, Multiple-pass harvesting and spatial constraints: an old
