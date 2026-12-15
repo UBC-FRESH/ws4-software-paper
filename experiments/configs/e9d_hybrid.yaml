@@ -1,0 +1,62 @@
+# E9d-hybrid decision experiment: frozen configuration
+
+Status: frozen before any training or held-out evaluation
+Date: 2026-12-15
+Task: P4.3 (#36), protocol `notes/ems-simulation-plan.md` section E9d-hybrid
+Software: the WS4 revision pinned in `experiments/instances.lock.yaml`
+
+Everything in this file was fixed before the training runs were scored and before any held-out
+tape was evaluated. Changing any of it invalidates the experiment.
+
+## Scenario
+
+| Item | Value |
+| --- | --- |
+| Dataset | `subset_1000`, the 1,000-block TSA23 subset of `experiments/instances.lock.yaml` |
+| Horizon | 10 years, the first decadal period of each 30-year schedule |
+| Fire | the engine's default regime: Poisson ignitions at 0.01 per fragment-year, fragment-edge spread, establishment probability 0.25 |
+| Status of the scenario | a hypothetical stress test, not a calibrated ecological projection. The regime is not calibrated to a historical fire record, and the bundle ships none |
+| Why this scenario | it is the documented default of the pinned revision, so the experiment measures the decision workflow rather than a tuned disturbance regime |
+
+## Tapes
+
+| Set | Seeds | Purpose |
+| --- | --- | --- |
+| Training | 301 to 320 | rank the portfolio |
+| Held-out | 401 to 430 | evaluate the selected schedules; never used for ranking |
+
+The training and held-out seeds are disjoint by construction. A common seed is used for every
+schedule inside a set, and `experiments/scripts/verify_crn.py` checks that the same seed produces
+the same random draws for different schedules.
+
+## Portfolio
+
+The portfolio is built by `experiments/scripts/build_portfolio.py`: 16 candidates over four
+harvest levels (0.6, 0.8, 1.0 and 1.2 times the pilot decadal reference), two spatial regimes
+(open, and a 40 ha maximum opening with a ten-year green-up under the repair strategy), and two
+optimizer starts (seeds 42 and 7). A candidate enters the portfolio only when a fresh
+conventional replay meets every decadal target and its clear-cut schedule differs from every
+schedule already kept.
+
+## Ranking objectives
+
+| Ranking | Objective | Tie-break |
+| --- | --- | --- |
+| H0, deterministic | first-decade harvested volume of the conventional replay, descending | none |
+| H1, process ensemble | mean harvested volume over the 20 training tapes, descending | lower-tail CVaR of harvested volume at alpha 0.2, descending |
+
+Harvested volume is the compiled product account `product.HarvestedVolume.managed.Total.CC`,
+which the process path evaluates on the realized pre-treatment cohort state.
+
+## Selection and held-out comparison
+
+- The selected schedules are the top-ranked schedule under H0 and the top-ranked schedule under
+  H1. When both select the same schedule, the second-ranked H1 schedule is evaluated as well.
+- The held-out comparison is paired by seed: the difference between the two selected schedules is
+  computed on each of the 30 held-out tapes, and the report gives the mean difference, its
+  standard error, and the share of tapes on which the sign favours each schedule.
+- Reported outcomes are harvested volume, harvest-target attainment against the conventional
+  band, final live biomass, burned footprint, and the lower-tail harvested volume.
+- Target attainment on the process path is reported as the share of tapes whose realized harvest
+  falls inside the conventional band. It is expected to be low under disturbance, and that is a
+  result, not a failure of the experiment.

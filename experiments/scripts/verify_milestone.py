@@ -546,8 +546,13 @@ def main() -> None:
     same = (
         repeat["event_digest"] == original_events and repeat["evaluation_bytes"] == original_bytes
     )
-    other = next(row for row in rows if row["arm"] == first["arm"] and row["seed"] != first["seed"])
-    other_events = json.loads((args.runtime / other["output"] / EVENTS).read_text())["event_digest"]
+    others = [row for row in rows if row["arm"] == first["arm"] and row["seed"] != first["seed"]]
+    other = others[0] if others else None
+    other_events = (
+        json.loads((args.runtime / other["output"] / EVENTS).read_text())["event_digest"]
+        if other is not None
+        else ""
+    )
     same_events = repeat["event_digest"] == original_events
     same_bytes = repeat["evaluation_bytes"] == original_bytes
     lines.append(
@@ -555,53 +560,73 @@ def main() -> None:
         f"{'identical' if same_events else 'different'}, evaluation file "
         f"{'identical' if same_bytes else 'different'}."
     )
-    lines.append(
-        f"`{other['run_id']}` (same arm, different seed): event digest "
-        f"{'identical' if other_events == original_events else 'different'}."
-    )
+    if other is None:
+        lines.append(
+            "No second seed for the same arm is in the matrix, so the cross-seed "
+            "comparison could not be made."
+        )
+    else:
+        lines.append(
+            f"`{other['run_id']}` (same arm, different seed): event digest "
+            f"{'identical' if other_events == original_events else 'different'}."
+        )
     lines.append("")
-    lines.append(f"Verdict: **{'pass' if same and other_events != original_events else 'fail'}**.")
+    verdict = same and other is not None and other_events != original_events
+    lines.append(f"Verdict: **{'pass' if verdict else 'fail'}**.")
     lines.append("")
 
     # 6. account semantics
     lines.append("## 6. Account semantics")
     lines.append("")
-    lines.append(
-        "| Lane | Arm | Harvest m3, conventional, horizon | Harvest m3, process | "
-        "Difference m3 | Harvest ha, process | Standing m3, process, last offset | Salvage m3 | "
-        "Mortality m3 |"
+    missing_replays = sorted(
+        {
+            row["arm"]
+            for row in rows
+            if not (args.runtime / f"replay_{row['arm']}_filtered").is_dir()
+        }
     )
-    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
-    semantics_ok = True
-    for lane in sorted({row.get("lane", "") for row in rows}):
-        lane_rows = [row for row in rows if row.get("lane", "") == lane]
-        for arm in sorted({row["arm"] for row in lane_rows}):
-            row = next(r for r in lane_rows if r["arm"] == arm)
-            out = args.runtime / row["output"]
-            horizon = int(row["years"])
-            values = process_values(out)
-            evaluation = json.loads((out / EVALUATION).read_text())
-            accounts = evaluation["accounts"]
-            harvest_area = float(accounts["harvest.area_ha_total"])
-            process_harvest = float(accounts.get(HARVEST_VOLUME_LABEL, 0.0))
-            salvage = float(accounts["salvage.volume_m3_total"])
-            mortality = float(accounts["mortality.volume_m3_total"])
-
-            conventional: float | None = None
-            replay = args.runtime / f"replay_{arm}_filtered"
-            if replay.is_dir():
-                conventional = conventional_harvest(
-                    replay / "product_values.csv", HARVEST_ACCOUNT, horizon
-                )
-            difference = None if conventional is None else process_harvest - conventional
-            if difference is not None and row.get("lane") == "nofire" and abs(difference) > 1e-3:
-                semantics_ok = False
-            lines.append(
-                f"| {lane or 'default'} | {arm} | {cell(conventional)} | {process_harvest:,.1f} | "
-                f"{cell(difference)} | {harvest_area:,.1f} | "
-                f"{cell(values.get(('bridge.volume_m3', horizon - 1)))} | "
-                f"{salvage:,.1f} | {mortality:,.1f} |"
+    lines.append(
+        "Required conventional replay evidence: "
+        + (
+            "missing for arms " + ", ".join(missing_replays)
+            if missing_replays
+            else "present for every arm"
+        )
+        + "."
+    )
+    lines.append("")
+    lines.append(
+        "| Run | Lane | Arm | Harvest m3, conventional, horizon | Harvest m3, process | "
+        "Difference m3 | Harvest ha, process | Standing m3, process | Salvage m3 | Mortality m3 |"
+    )
+    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+    semantics_ok = not missing_replays
+    for row in rows:
+        out = args.runtime / row["output"]
+        horizon = int(row["years"])
+        values = process_values(out)
+        evaluation = json.loads((out / EVALUATION).read_text())
+        accounts = evaluation["accounts"]
+        process_harvest = float(accounts.get(HARVEST_VOLUME_LABEL, 0.0))
+        harvest_area = float(accounts["harvest.area_ha_total"])
+        salvage = float(accounts["salvage.volume_m3_total"])
+        mortality = float(accounts["mortality.volume_m3_total"])
+        replay = args.runtime / f"replay_{row['arm']}_filtered"
+        conventional: float | None = None
+        if replay.is_dir():
+            conventional = conventional_harvest(
+                replay / "product_values.csv", HARVEST_ACCOUNT, horizon
             )
+        difference = None if conventional is None else process_harvest - conventional
+        lane = row.get("lane", "")
+        if difference is not None and lane == "nofire" and abs(difference) > 1e-3:
+            semantics_ok = False
+        lines.append(
+            f"| {row['run_id']} | {lane or 'default'} | {row['arm']} | {cell(conventional)} | "
+            f"{process_harvest:,.1f} | {cell(difference)} | {harvest_area:,.1f} | "
+            f"{cell(values.get(('bridge.volume_m3', horizon - 1)))} | {salvage:,.1f} | "
+            f"{mortality:,.1f} |"
+        )
     lines.append("")
     lines.append(
         "Harvested volume is the compiled product account `"
@@ -613,18 +638,19 @@ def main() -> None:
     )
     lines.append("")
     lines.append(
-        "The conventional replay carries no disturbance, so its standing volume grows while the "
-        "process bridge falls. That divergence is the effect of the stochastic fire regime, not "
-        "a disagreement between two calculations of the same quantity. In a lane without fire "
-        "the harvested volume of the process path is expected to equal the conventional replay "
-        "exactly, because both evaluate the compiled product curve at the pre-treatment age."
+        "Every run is checked. In a lane without fire the harvested volume of the process path "
+        "has to equal the conventional replay exactly; in a lane with fire the two differ, "
+        "because the realized pre-treatment state differs from the undisturbed conventional "
+        "state."
     )
     lines.append("")
     lines.append(
-        f"Verdict: **{'pass' if semantics_ok else 'fail'}**. In a lane without fire the "
-        "harvested volume of the process path equals the conventional replay exactly; in a lane "
-        "with fire the two differ, because the realized pre-treatment state differs from the "
-        "undisturbed conventional state."
+        f"Verdict: **{'pass' if semantics_ok else 'fail'}**."
+        + (
+            ""
+            if not missing_replays
+            else " Required replay evidence is missing for " + ", ".join(missing_replays) + "."
+        )
     )
     lines.append("")
 
