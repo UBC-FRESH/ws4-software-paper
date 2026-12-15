@@ -101,6 +101,20 @@ horizon and seeds.
 | `nofire` | `--ignition-rate 0` | the schedules without disturbance, where the process path's harvested volume must equal the conventional replay |
 | `behaviour` | `--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3` | the documented fire-weather parameterization of the instance |
 
+## Reproducibility gate
+
+The 440 process runs were made at a pre-merge integration revision. The merged `main` carries the
+same tree, so the runs stand and were not repeated.
+
+| Item | Value |
+| --- | --- |
+| Execution revision | `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42`, published as the branch `e9d-hybrid-tested-20261215` in `UBC-FRESH/ws4` |
+| Merged revision | `0274027af77a5af7682bf6a4e516ed330139b18c`, the merge of pull request #1494 into `main` |
+| Execution tree | `7bc9b3d3e429e4fc50fdad37f7055354d20ffeec` |
+| Merged tree | `7bc9b3d3e429e4fc50fdad37f7055354d20ffeec` |
+| Difference | `git diff --stat b590aec3 0274027` is empty |
+| Integrated CI | run 49658489832 (`CI`) and run 49658489968 (`Docs`), both `success` on `0274027` |
+
 ## Superseded lanes
 
 The first process runs of this milestone were made before the LANDIS area-scaling defect

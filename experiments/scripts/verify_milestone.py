@@ -19,6 +19,7 @@ import argparse
 import csv
 import json
 import subprocess
+from collections.abc import Mapping
 from pathlib import Path
 
 EVENTS: str = "process_events.json"
@@ -110,6 +111,56 @@ def topology_edges(path: Path) -> list[tuple[int, int]]:
             if len(parts) >= 2:
                 edges.append((int(parts[0]), int(parts[1])))
     return edges
+
+
+def read_run_metadata(out: Path) -> dict[str, int]:
+    """Read the counts a process run reports about itself.
+
+    Parameters
+    ----------
+    out : Path
+        The run directory.
+
+    Returns
+    -------
+    dict of str to int
+        The fragment, cohort, block, and edge counts the run recorded.
+    """
+    payload = json.loads((out / DATASET_JSON).read_text())
+    return {
+        "fragments": int(payload["fragments"]),
+        "cohorts": int(payload.get("cohorts", 0)),
+        "blocks": int(payload["blocks"]),
+        "edges": int(payload["edges"]),
+    }
+
+
+def metadata_matches_dataset(
+    metadata: Mapping[str, int], fragments: int, blocks: int, edges: int
+) -> bool:
+    """Return whether a run's metadata agrees with the dataset it ran on.
+
+    Parameters
+    ----------
+    metadata : mapping of str to int
+        The counts the run reported.
+    fragments : int
+        The distinct fragment identifiers in the dataset.
+    blocks : int
+        The distinct block identifiers in the dataset.
+    edges : int
+        The fragment fire edges the topology and dataset imply.
+
+    Returns
+    -------
+    bool
+        True when every count agrees.
+    """
+    return (
+        metadata["fragments"] == fragments
+        and metadata["blocks"] == blocks
+        and metadata["edges"] == edges
+    )
 
 
 def independent_annual_unique(events: list[dict[str, object]], dataset: Path) -> float:
@@ -456,14 +507,17 @@ def main() -> None:
     lines.append("## 3. Spatial consistency")
     lines.append("")
     dangling = [edge for edge in topology if edge[0] not in block_ids or edge[1] not in block_ids]
-    metadata = [
-        json.loads((args.runtime / row["output"] / DATASET_JSON).read_text()) for row in rows
-    ]
-    reported_edges = {int(item["edges"]) for item in metadata}
-    reported_blocks = {int(item["blocks"]) for item in metadata}
-    reported_fragments = {int(item["fragments"]) for item in metadata}
+    metadata = [read_run_metadata(args.runtime / row["output"]) for row in rows]
+    reported_edges = {item["edges"] for item in metadata}
+    reported_blocks = {item["blocks"] for item in metadata}
+    reported_fragments = {item["fragments"] for item in metadata}
+    reported_cohorts = {item["cohorts"] for item in metadata}
     block_fragments = block_fragment_map(dataset)
     expected_edges = independent_fragment_edges(topology, block_fragments)
+    metadata_ok = all(
+        metadata_matches_dataset(item, len(fragment_ids), len(block_ids), expected_edges)
+        for item in metadata
+    )
     lines.append(
         f"Block edges in the topology file: {len(topology)}, of which **{len(dangling)}** have an "
         "endpoint outside the dataset."
@@ -480,15 +534,16 @@ def main() -> None:
         f"{len(block_ids)} unique block identifiers in the dataset."
     )
     lines.append("")
-    consistent = not dangling and reported_edges == {expected_edges}
-    consistent = consistent and reported_blocks == {len(block_ids)}
+    consistent = not dangling and metadata_ok
     lines.append(f"Verdict: **{'pass' if consistent else 'fail'}**.")
     lines.append("")
     lines.append(
-        f"The runs report `fragments` as {sorted(reported_fragments)} against "
-        f"{len(fragment_ids)} fragment rows in the dataset. That field counts cohort rows, not "
-        "fragments, so it is not a spatial inconsistency, but the label misleads anyone reading "
-        "the run metadata. It is filed as `UBC-FRESH/ws4#1482`."
+        f"The run metadata reports `fragments` as {sorted(reported_fragments)} against "
+        f"{len(fragment_ids)} fragment rows in the dataset, and `cohorts` as "
+        f"{sorted(reported_cohorts)}. The fragment count is checked, so a run whose metadata "
+        "disagrees with the dataset fails this check. The cohort count is reported for "
+        "reference; the metadata defect `UBC-FRESH/ws4#1482`, which reported cohort rows under "
+        "`fragments`, is fixed."
     )
     lines.append("")
 

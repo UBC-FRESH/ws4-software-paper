@@ -102,51 +102,58 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", required=True, type=Path, help="run record CSV")
     parser.add_argument("--runtime", required=True, type=Path, help="runtime directory")
-    parser.add_argument("--seed", required=True, type=int, help="tape seed to compare")
+    parser.add_argument(
+        "--seeds",
+        required=True,
+        help="comma-separated tape seeds to compare, for example 301,302,303",
+    )
     parser.add_argument("--out", required=True, type=Path, help="CSV to write")
     args = parser.parse_args()
 
+    seeds = [int(value) for value in args.seeds.split(",") if value.strip()]
     with args.record.open(encoding="utf-8", newline="") as handle:
-        rows = [row for row in csv.DictReader(handle) if int(row["seed"]) == args.seed]
-    if len(rows) < 2:
-        raise SystemExit(f"need two schedules at seed {args.seed}, found {len(rows)}")
-
-    reference = rows[0]
-    reference_events = load_events(args.runtime / reference["output"])
-    reference_ignitions = ignition_signature(reference_events)
-    reference_burned = burned_severity(reference_events)
+        all_rows = list(csv.DictReader(handle))
 
     comparisons: list[dict[str, object]] = []
-    for row in rows[1:]:
-        events = load_events(args.runtime / row["output"])
-        ignitions = ignition_signature(events)
-        burned = burned_severity(events)
-        shared = sorted(set(burned) & set(reference_burned))
-        severity_equal = [abs(burned[key] - reference_burned[key]) <= 1e-9 for key in shared]
-        reference_set = set(reference_ignitions)
-        compared_set = set(ignitions)
-        comparisons.append(
-            {
-                "seed": args.seed,
-                "reference": reference["arm"],
-                "compared": row["arm"],
-                "ignitions_reference": len(reference_ignitions),
-                "ignitions_compared": len(ignitions),
-                "ignitions_shared": len(reference_set & compared_set),
-                "ignitions_only_reference": len(reference_set - compared_set),
-                "ignitions_only_compared": len(compared_set - reference_set),
-                "ignitions_identical": ignitions == reference_ignitions,
-                "burned_reference": len(reference_burned),
-                "burned_compared": len(burned),
-                "burned_shared": len(shared),
-                "severity_identical_on_shared": all(severity_equal) if shared else True,
-                "severity_max_difference": (
-                    max(abs(burned[key] - reference_burned[key]) for key in shared)
-                    if shared
-                    else 0.0
-                ),
-            }
-        )
+    for seed in seeds:
+        rows = [row for row in all_rows if int(row["seed"]) == seed]
+        if len(rows) < 2:
+            print(f"seed {seed}: fewer than two schedules, skipped")
+            continue
+        reference = rows[0]
+        reference_events = load_events(args.runtime / reference["output"])
+        reference_ignitions = ignition_signature(reference_events)
+        reference_burned = burned_severity(reference_events)
+        for row in rows[1:]:
+            events = load_events(args.runtime / row["output"])
+            ignitions = ignition_signature(events)
+            burned = burned_severity(events)
+            shared = sorted(set(burned) & set(reference_burned))
+            severity_equal = [abs(burned[key] - reference_burned[key]) <= 1e-9 for key in shared]
+            reference_set = set(reference_ignitions)
+            compared_set = set(ignitions)
+            comparisons.append(
+                {
+                    "seed": seed,
+                    "reference": reference["arm"],
+                    "compared": row["arm"],
+                    "ignitions_reference": len(reference_ignitions),
+                    "ignitions_compared": len(ignitions),
+                    "ignitions_shared": len(reference_set & compared_set),
+                    "ignitions_only_reference": len(reference_set - compared_set),
+                    "ignitions_only_compared": len(compared_set - reference_set),
+                    "ignitions_identical": ignitions == reference_ignitions,
+                    "burned_reference": len(reference_burned),
+                    "burned_compared": len(burned),
+                    "burned_shared": len(shared),
+                    "severity_identical_on_shared": all(severity_equal) if shared else True,
+                    "severity_max_difference": (
+                        max(abs(burned[key] - reference_burned[key]) for key in shared)
+                        if shared
+                        else 0.0
+                    ),
+                }
+            )
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with args.out.open("w", encoding="utf-8", newline="") as handle:
@@ -161,10 +168,13 @@ def main() -> None:
         + as_int(row["ignitions_only_compared"], "ignitions_only_compared")
         for row in comparisons
     )
-    print(f"comparisons {len(comparisons)} -> {args.out}")
+    shared_ignitions = sum(
+        as_int(row["ignitions_shared"], "ignitions_shared") for row in comparisons
+    )
+    print(f"seeds {seeds} | comparisons {len(comparisons)} -> {args.out}")
     print(f"severity identical on every shared burn: {severity_ok}")
     print(f"ignition sets identical in every pair: {ignitions_ok}")
-    print(f"ignitions that only one schedule drew: {only_one}")
+    print(f"shared ignitions {shared_ignitions} | ignitions drawn by only one schedule {only_one}")
     print(
         f"common random draws verified: {severity_ok}; "
         f"ignition opportunity differs by schedule: {not ignitions_ok}"

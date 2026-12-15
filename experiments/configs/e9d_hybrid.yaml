@@ -60,3 +60,13 @@ which the process path evaluates on the realized pre-treatment cohort state.
 - Target attainment on the process path is reported as the share of tapes whose realized harvest
   falls inside the conventional band. It is expected to be low under disturbance, and that is a
   result, not a failure of the experiment.
+
+## Freeze provenance
+
+| Item | Value |
+| --- | --- |
+| This configuration | frozen in paper commit `bf790c8`, before the portfolio was built and before any training run |
+| Portfolio and training plan | paper commit `0ed903d`, built from this configuration |
+| Training runs | 320 runs at `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42`, recorded in `experiments/run_matrix_e9d_train_recorded.csv` and published per run in `paper/results/e9d_training_outcomes.csv` |
+| Ranking | `paper/results/e9d_ranking.csv`, written from the training runs before the held-out plan was built |
+| Held-out plan and runs | `experiments/run_matrix_e9d_heldout.csv` and `experiments/run_matrix_e9d_heldout_recorded.csv`, built after the ranking was written |

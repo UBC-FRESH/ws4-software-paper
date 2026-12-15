@@ -375,3 +375,21 @@ def test_cell_marks_a_missing_value() -> None:
     """A missing value is marked rather than printed as zero."""
     assert verify_milestone.cell(None) == "not run"
     assert verify_milestone.cell(1234.0) == "1,234"
+
+
+def test_read_run_metadata_reads_the_counts_a_run_reports(tmp_path: Path) -> None:
+    """The fragment, cohort, block, and edge counts come from the run metadata."""
+    (tmp_path / "process_dataset.json").write_text(
+        json.dumps({"fragments": 1797, "cohorts": 3778, "blocks": 1000, "edges": 12121}),
+        encoding="utf-8",
+    )
+    metadata = verify_milestone.read_run_metadata(tmp_path)
+    assert metadata == {"fragments": 1797, "cohorts": 3778, "blocks": 1000, "edges": 12121}
+
+
+def test_metadata_matches_dataset_compares_the_fragment_count() -> None:
+    """A metadata fragment count that disagrees with the dataset fails the comparison."""
+    metadata = {"fragments": 1797, "cohorts": 3778, "blocks": 1000, "edges": 12121}
+    assert verify_milestone.metadata_matches_dataset(metadata, 1797, 1000, 12121)
+    assert not verify_milestone.metadata_matches_dataset(metadata, 3778, 1000, 12121)
+    assert not verify_milestone.metadata_matches_dataset(metadata, 1797, 999, 12121)

@@ -42,11 +42,11 @@ Held-out comparison of the top two H1 schedules on 30 tapes, paired by seed
 | Burned footprint (ha) | +20.3 | 24.7 | 16 of 30 |
 | Target attainment | 0.0 | 0.0 | 0 of 30 |
 
-Common random numbers (`paper/results/e9d_crn_check.csv`): severity is identical on every fragment
-both schedules burned in the same year, with a maximum difference of 0.0. Ignition sets are not
-identical, because a schedule that harvests a block leaves its fragments fuelless and the fire
-process does not ignite a fuelless fragment; 24 ignitions across 15 pairs were drawn by only one
-schedule.
+Common random numbers (`paper/results/e9d_crn_check.csv`, ten tapes and 150 pairs): severity is
+identical on every fragment both schedules burned in the same year, with a maximum difference of
+0.0. Ignition sets are not identical, because a schedule that harvests a block leaves its
+fragments fuelless and the fire process does not ignite a fuelless fragment; of 23,231 ignitions,
+22,973 were shared and 258 were drawn by only one schedule.
 
 Computational cost: 7,436 s for the 320 training runs, 1,380 s for the 60 held-out runs, and
 2,524 s for the 60 milestone runs, summed over six parallel workers.
@@ -83,11 +83,21 @@ The manuscript may not say:
 | Frozen configuration | `experiments/configs/e9d_hybrid.yaml` |
 | Portfolio | `experiments/portfolio/portfolio.csv` and the 16 schedules |
 | Plans and records | `experiments/run_matrix_e9d_train.csv`, `experiments/run_matrix_e9d_train_recorded.csv`, `experiments/run_matrix_e9d_heldout.csv`, `experiments/run_matrix_e9d_heldout_recorded.csv` |
+| Per-run training outcomes | `paper/results/e9d_training_outcomes.csv`, 320 rows |
+| Portfolio spatial audit | `paper/results/e9d_portfolio_spatial_audit.csv` |
 | Ranking | `paper/results/e9d_ranking.csv` |
 | Common-random-number check | `paper/results/e9d_crn_check.csv` |
 | Held-out comparison | `paper/results/e9d_heldout_comparison.csv` |
 | Milestone results and verification | `paper/results/milestone_results.csv`, `paper/results/verification_report.md` |
 | Reproduction commands | section 10 of the milestone evidence note, and the scripts in `experiments/scripts/` |
+
+## Merged-stack items completed
+
+The merged-stack handoff (`notes/handoff-e9d-merged.md`) asked for a reproducibility gate, the
+per-run training outcomes, the freeze provenance, regenerated lane figures, a corrected metadata
+check, the treatment-area and spatial-compliance audit, and stronger common-random-number
+diagnostics. All of them are done and recorded in `notes/reference/e9d-hybrid-evidence.md`, under
+"Handoff items completed", with the artefact for each.
 
 ## Still open
 

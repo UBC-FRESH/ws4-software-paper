@@ -74,6 +74,19 @@ except `harvest.area_ha_total`, which is the intended change, and one run in whi
 had lost a year of ignitions to the fuel-cache defect. All six protocol checks pass on the
 reproduction.
 
+## 1.6 Reproducibility gate
+
+The runs were made at a pre-merge integration revision. The merged `main` carries the same tree,
+so the runs stand and were not repeated.
+
+| Item | Value |
+| --- | --- |
+| Execution revision | `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42`, published as `UBC-FRESH/ws4` branch `e9d-hybrid-tested-20261215` |
+| Merged revision | `0274027af77a5af7682bf6a4e516ed330139b18c`, the merge of pull request #1494 |
+| Tree of both | `7bc9b3d3e429e4fc50fdad37f7055354d20ffeec` |
+| Difference | `git diff --stat` between the two revisions is empty |
+| Integrated CI | `CI` run 49658489832 and `Docs` run 49658489968, both `success` on the merged revision |
+
 ## 2. The decision experiment
 
 ### 2.1 Portfolio
@@ -113,13 +126,14 @@ scored. The full table is `paper/results/e9d_ranking.csv`.
 ### 2.4 Common random numbers
 
 `experiments/scripts/verify_crn.py` compares two schedules at the same seed instead of assuming
-that identical seeds imply equivalent scenarios. On seed 301 across the 15 schedule pairs:
+that identical seeds imply equivalent scenarios. It was run over ten training tapes (301 to 310),
+150 schedule pairs:
 
 - **The draws are common.** Severity is identical on every fragment both schedules burned in the
-  same year, with a maximum difference of 0.0.
+  same year, in every pair, with a maximum difference of 0.0.
 - **The ignition opportunity is not identical.** A schedule that harvests a block leaves its
-  fragments fuelless, and the fire process does not ignite a fuelless fragment. Across the 15
-  pairs, 24 ignitions were drawn by only one schedule, about 1.6 per pair out of roughly 171.
+  fragments fuelless, and the fire process does not ignite a fuelless fragment. Of 23,231
+  ignitions, 22,973 were shared and 258 were drawn by only one schedule, about 1.1 percent.
 
 The checked shared-severity draws agree; the schedules may legitimately differ in ignition
 opportunity because realized fuel changes. This diagnostic does not prove the cause of every
@@ -145,6 +159,28 @@ biomass mean difference is larger than one but less than two standard errors; th
 difference is less than one standard error. Neither schedule
 attains the conventional decadal band on any held-out tape, which is what the disturbance regime
 implies.
+
+### 2.6 Portfolio spatial compliance and treatment eligibility
+
+The portfolio manifest proves timber-band acceptance and schedule uniqueness. Two further checks
+were made on the schedules the process path actually runs.
+
+**Spatial rules after the clear-cut filter.** The optimizer satisfied the opening and green-up
+rules on the schedule it produced, which also carries fuel-treatment rows. The rules were
+recomputed on both versions of every candidate with an independent implementation that mirrors
+`ws4/patch/constraints.py`; it agrees with the library functions on every candidate. Every
+spatial-regime candidate has zero opening violations and zero green-up violations, both before and
+after the filter, at a 40 ha maximum opening and a ten-year green-up. The open-regime candidates
+were never constrained and carry violations as expected. The table is
+`paper/results/e9d_portfolio_spatial_audit.csv`.
+
+**Treatment area against the compiled definitions.** Every training run reports the area each
+harvest scheduled, harvested, skipped because the track does not offer the treatment, and applied
+outside the compiled age window. Across the 320 training runs, 42,786.9 ha were skipped and
+65,763.6 ha were applied outside the window; every run has some outside-window area. Both replay
+paths apply a treatment wherever the track offers it and neither reads the window, so the
+optimizer's window-respecting schedule is applied to stands whose realized age is outside it. That
+is a shared property of the two paths and it is quantified here for the first time.
 
 ## 3. What the experiment shows
 
@@ -180,11 +216,28 @@ implies.
 | Frozen configuration | `experiments/configs/e9d_hybrid.yaml` |
 | Portfolio | `experiments/portfolio/portfolio.csv` and the 16 schedules |
 | Plans and records | `experiments/run_matrix_e9d_train.csv`, `experiments/run_matrix_e9d_train_recorded.csv`, `experiments/run_matrix_e9d_heldout.csv`, `experiments/run_matrix_e9d_heldout_recorded.csv`, `experiments/run_matrix_recorded.csv` |
+| Per-run training outcomes | `paper/results/e9d_training_outcomes.csv`, 320 rows with the harvested volume, the ecological outcomes, the burned-area measures, the treatment areas, the tape, the schedule hash, and the software revision |
+| Portfolio spatial audit | `paper/results/e9d_portfolio_spatial_audit.csv` |
 | Ranking | `paper/results/e9d_ranking.csv` |
 | Common-random-number check | `paper/results/e9d_crn_check.csv` |
 | Held-out comparison | `paper/results/e9d_heldout_comparison.csv` |
 | Milestone results and verification | `paper/results/milestone_results.csv`, `paper/results/verification_report.md` |
 | Software pin | `experiments/instances.lock.yaml` |
+
+## Handoff items completed
+
+The merged-stack handoff asked for the following; each is now recorded here or in the lock.
+
+| Item | Where |
+| --- | --- |
+| Reproducibility gate between the execution revision and merged `main` | section 1.6 and `experiments/instances.lock.yaml`; the execution revision is published as the branch `e9d-hybrid-tested-20261215` |
+| Per-candidate, per-tape training outcomes | `paper/results/e9d_training_outcomes.csv`, 320 rows |
+| Configuration freeze provenance | `experiments/configs/e9d_hybrid.yaml`, section "Freeze provenance" |
+| Lane figures regenerated from the current trajectories | the twelve `paper/results/fig_<lane>_*.pdf` files |
+| Stale fragment-label sentence and a direct metadata check | `experiments/scripts/verify_milestone.py` and its tests; the check now fails when the metadata fragment count disagrees with the dataset |
+| Outside-window, skipped, and post-filter spatial compliance | section 2.6 and the two audit tables |
+| Stronger common-random-number diagnostics | section 2.4, ten tapes and 150 pairs |
+| Integrated WS4 CI and Docs | runs 49658489832 and 49658489968, both `success` on the merged revision |
 
 ## Computational cost
 
