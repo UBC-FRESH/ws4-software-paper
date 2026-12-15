@@ -150,3 +150,6 @@ Record the result in the changelog entry for the milestone.
   be clean to publish, and the paper must be original work.
 - **Dates and venue rules expire.** EMS is the accepted venue (ADR 0006). Re-read the
   publisher guide before submission and record the date; SoftwareX notes are historical.
+- **Handoffs are files, not chat.** When another agent or person takes over work, write the handoff
+  to `notes/handoff-<slug>.md` and point to it, instead of leaving it only in the conversation.
+  Reason: the maintainer asked for it on 2026-12-15; a handoff that lives in a transcript is lost.
