@@ -112,6 +112,21 @@ policies and compares with the archived replay (`paper/results/e9d_conventional_
 The conventional candidates therefore cease to meet their targets on the corrected engine. That is
 recorded rather than repaired by re-tuning a band.
 
+### B.5 Spatial rules on the blocks a replay actually treated
+
+`experiments/scripts/audit_replay_spatial.py` applies the 40 ha opening and ten-year green-up
+rules, with the same independent implementation as the portfolio audit, to the blocks whose
+treated area is positive in each replay's per-block treatment report
+(`paper/results/e9d_replay_spatial_audit.csv`).
+
+- **Every spatial-regime candidate keeps zero opening and zero green-up violations** under both
+  policies, on the realized disturbance and not only on the schedule rows.
+- The strict replay treats fewer blocks, so an open-regime candidate's violations fall rather
+  than rise: for example `L120-open-s42` goes from 12 opening and 59 green-up violations to 9 and
+  49.
+- The legacy column reproduces the schedule-based audit exactly, which is the expected consistency
+  check.
+
 ## C. Re-evaluation on the same inputs
 
 The configuration, the 16 schedules, the training tapes 301 to 320, the held-out tapes 401 to 430,
