@@ -22,6 +22,11 @@ _build/
 docs/_build/
 build/
 dist/
+# The publisher's document class and bibliography styles, fetched for a local build only
+paper/*.cls
+paper/*.bst
+paper/*.fls
+paper/*.fdb_latexmk
 
 # Local work and private or generated material
 tmp/

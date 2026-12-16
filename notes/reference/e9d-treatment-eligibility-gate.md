@@ -111,3 +111,177 @@ policies and compares with the archived replay (`paper/results/e9d_conventional_
 
 The conventional candidates therefore cease to meet their targets on the corrected engine. That is
 recorded rather than repaired by re-tuning a band.
+
+## C. Re-evaluation on the same inputs
+
+The configuration, the 16 schedules, the training tapes 301 to 320, the held-out tapes 401 to 430,
+the ranking objectives, and the tie-break are unchanged; only the eligibility policy differs. The
+archived permissive results are left intact, and every new artefact carries a `_strict` or
+`_legacy` name.
+
+This is a **paired correction and sensitivity exercise, not a new independent confirmatory test**:
+the held-out tapes were already inspected in the original pilot.
+
+### C.1 Per-reason area and volume, 320 training runs
+
+`experiments/scripts/publish_eligibility_events.py` writes one row per harvest event
+(`paper/results/e9d_eligibility_events_strict.csv`, 3,100 events).
+
+| Measure | Permissive (archived) | Strict (corrected) |
+| --- | --- | --- |
+| Area scheduled | 155,355.2 ha | 155,355.2 ha |
+| Area harvested | 112,568.5 ha | 46,788.1 ha |
+| Area refused: track does not offer the treatment | 42,786.9 ha | 42,786.9 ha |
+| Area refused: no window contains the age | 0 ha (not refused) | 65,780.3 ha |
+| Exposure outside the union of windows | not reported | 65,780.3 ha |
+| Exposure outside the last row's window | 65,763.6 ha | 65,780.3 ha |
+| Harvested volume, all runs | 10,945,741 m3 | 10,889,638 m3 |
+| Mean harvested volume per run | 34,205 m3 | 34,030 m3 |
+
+The strict policy refuses 42.34 percent of the scheduled area and 58.44 percent of the area the
+permissive policy harvested, but the harvested **volume** falls by only 0.51 percent: the refused
+cohorts are young stands that carry little merchantable volume. The refusal grows with the
+horizon, from 3.6 percent of scheduled area in year 0 to between 47 and 56 percent in years 5 to
+9, because disturbance resets cohort ages while the schedule keeps applying the same treatment.
+Across the 3,100 events, 16,600 block-events were only partly treated.
+
+### C.2 Rankings
+
+`paper/results/e9d_ranking_strict.csv` and `paper/results/e9d_policy_rank_comparison.csv`.
+
+- **H1, the process-ensemble ranking, is unchanged**: all 16 ranks are identical under the two
+  policies, rank correlation 1.000. The mean harvest of a candidate changes by between -785 and
+  +11 m3.
+- **H0, the deterministic ranking, changes for 10 of the 16 candidates.** The H0 top moves from
+  `L120-open-s42` to `L120-spatial-s7`.
+- **Under the corrected engine H0 and H1 no longer select the same schedule.** The frozen rule
+  therefore compares the H0 top `L120-spatial-s7` with the H1 top `L120-open-s42`.
+
+| Rank | H0 (strict) | H0 m3 | H1 (strict) | H1 mean m3 | H1 CVaR m3 |
+| --- | --- | --- | --- | --- | --- |
+| 1 | L120-spatial-s7 | 102,556 | L120-open-s42 | 57,318 | 50,085 |
+| 2 | L120-open-s7 | 102,484 | L120-spatial-s42 | 48,556 | 43,919 |
+| 3 | L120-open-s42 | 102,431 | L120-spatial-s7 | 40,991 | 35,453 |
+| 4 | L120-spatial-s42 | 102,020 | L100-spatial-s7 | 40,940 | 34,676 |
+| 5 | L100-open-s42 | 88,677 | L120-open-s7 | 40,694 | 33,588 |
+
+### C.3 Held-out comparison of the two selected schedules
+
+30 held-out tapes, paired by seed (`paper/results/e9d_heldout_comparison_strict.csv`), H1 top
+minus H0 top:
+
+| Outcome | Mean difference | Standard error | Tapes favouring the H1 top |
+| --- | --- | --- | --- |
+| Harvested volume (m3) | +15,545.3 | 966.5 | 30 of 30 |
+| Final live biomass (t) | +5,622.9 | 1,864.8 | 23 of 30 |
+| Burned footprint (ha) | -23.7 | 21.6 | 13 of 30 |
+| Target attainment | 0.0 | 0.0 | 0 of 30 |
+
+The H1 selection harvests about 15,500 m3 more than the H0 selection on every held-out tape, and
+the biomass difference is about three standard errors. The burned-footprint difference is inside
+its standard error. Neither schedule attains the conventional decadal band on any tape.
+
+### C.4 Common random numbers under the strict policy
+
+`paper/results/e9d_crn_check_strict.csv`, ten tapes and 150 pairs: severity is identical on every
+fragment both schedules burned in the same year, maximum difference 0.0. Ignition sets are not
+identical: of 23,230 ignitions, 23,073 were shared and 157 were drawn by only one schedule, because
+a harvested fragment carries no fuel and is not ignited.
+
+### C.5 Conventional feasibility
+
+Only `L100-open-s42`, `L060-spatial-s42`, and `L060-open-s7` still meet their decadal band on the
+corrected engine. Neither schedule selected in C.2 does. The original comparison is retained; a
+prospectively frozen feasible portfolio on the corrected engine is being regenerated separately
+(`experiments/portfolio_v2`, runtime directories suffixed `_v2`, same optimizer budget as the
+original build). It has not been scored and is not part of this evidence.
+
+### C.6 Cost
+
+| Stage | Runs | Summed wall clock | Mean per run |
+| --- | --- | --- | --- |
+| Strict training | 320 | 9,485 s | 29.6 s |
+| Strict held-out | 60 | 1,700 s | 28.3 s |
+| Legacy parity sample | 10 | 308 s | 30.8 s |
+
+## Commands
+
+Run from the runtime directory, with `PYTHONPATH` pointing at the branch worktree and the pinned
+interpreter:
+
+```
+python experiments/scripts/diagnose_treatment_eligibility.py --runtime . --dataset subset_1000 \
+    --portfolio experiments/portfolio/portfolio.csv --out paper/results/e9d_treatment_table_audit.csv
+python experiments/scripts/check_legacy_parity.py --record experiments/run_matrix_e9d_parity_legacy_recorded.csv \
+    --runtime . --out paper/results/e9d_legacy_parity.csv
+python experiments/scripts/compare_replay_policies.py --runtime . --dataset subset_1000 \
+    --portfolio experiments/portfolio/portfolio.csv --ws4 ./ws4pin/bin/ws4 \
+    --out paper/results/e9d_conventional_replay_policy.csv
+python experiments/scripts/derive_policy_plan.py --matrix experiments/run_matrix_e9d_train.csv \
+    --policy strict --out experiments/run_matrix_e9d_train_strict.csv
+python experiments/scripts/run_plan_parallel.py --matrix run_matrix_e9d_train_strict.csv \
+    --record run_matrix_e9d_train_strict_recorded.csv --ws4 ./ws4pin/bin/ws4 --runtime . --workers 6
+python experiments/scripts/publish_eligibility_events.py --record experiments/run_matrix_e9d_train_strict_recorded.csv \
+    --runtime . --out paper/results/e9d_eligibility_events_strict.csv
+python experiments/scripts/rank_portfolio.py --portfolio experiments/portfolio/portfolio.csv \
+    --record experiments/run_matrix_e9d_train_strict_recorded.csv --runtime . \
+    --h0-table paper/results/e9d_conventional_replay_policy.csv --h0-column strict_decade1_m3 \
+    --feasible-column strict_feasible --out paper/results/e9d_ranking_strict.csv
+python experiments/scripts/compare_policy_rankings.py --left paper/results/e9d_ranking.csv \
+    --right paper/results/e9d_ranking_strict.csv --left-name legacy --right-name strict \
+    --out paper/results/e9d_policy_rank_comparison.csv
+python experiments/scripts/verify_crn.py --record experiments/run_matrix_e9d_train_strict_recorded.csv \
+    --runtime . --seeds 301,302,303,304,305,306,307,308,309,310 --out paper/results/e9d_crn_check_strict.csv
+python experiments/scripts/compare_selected.py --record experiments/run_matrix_e9d_heldout_strict_recorded.csv \
+    --portfolio experiments/portfolio/portfolio.csv --runtime . --selected "L120-open-s42,L120-spatial-s7" \
+    --out paper/results/e9d_heldout_comparison_strict.csv
+```
+
+## Return report
+
+| Item | Value |
+| --- | --- |
+| WS4 issue | [#1439](https://github.com/UBC-FRESH/ws4/issues/1439) |
+| Related issue | [#1442](https://github.com/UBC-FRESH/ws4/issues/1442), not fixed here |
+| WS4 pull request | [#1495](https://github.com/UBC-FRESH/ws4/pull/1495), draft, not merged |
+| WS4 branch and commit | `issue-1439-age-aware-treatments`, `acd829d0` |
+| Treatment contract | section A.2 |
+| Regression output | 27 new hand-computed cases; full suite 2,719 passed; `ruff format`, `ruff check`, `mypy` clean |
+| Per-reason area and volume | section C.1 |
+| Old and new outcomes and ranks | sections B.4, C.2, C.3 |
+| Paper dashboard | GREEN on every gate |
+| LaTeX build | `latexmk -pdf paper.tex` succeeds with the Elsevier class, 25 pages |
+| Paper pull request #38 | unchanged, draft and open |
+
+### Verdict for TSA29: NO-GO
+
+Do not start TSA29 confirmatory process runs. The gate is not passed, for five reasons.
+
+1. **The fix is unmerged.** Pull request #1495 is a draft. It needs review and a merge decision,
+   and the maintainer has to confirm that skipping ineligible cohort area, rather than refusing a
+   whole block, is the intended prescription semantics.
+2. **The corrected engine leaves the portfolio infeasible.** Only 3 of 16 candidates meet their
+   decadal band, and neither selected schedule does. A prospectively frozen feasible portfolio on
+   the corrected engine is being regenerated and has not been scored.
+3. **#1442 is still open.** The chain helpers disagree with `simulate()` on the post-event age
+   fill, on the product criterion's denominator for a partly treated block, and
+   `SplicedTimeline.state_at` returns 0.0 beyond its cached horizon. Those helpers price
+   candidates, so they do not affect the replay results reported here, but they do affect the
+   objective of any regenerated portfolio.
+4. **Retention is undefined.** Neither engine reads retention and every compiled value in the TSA23
+   subset is 0, so it does not affect this paper's numbers; the semantics are still unstated.
+5. **TSA29 input qualification is a separate milestone** that has not started: public TSR input
+   qualification, independent account and geometry checks, a justified disturbance scenario, and
+   distinct confirmation seed sets and decision rules frozen before scoring.
+
+### What the paper may say now
+
+- The archived 440 runs are a **permissive-replay** demonstration, reproducible exactly by the
+  corrected engine under the named legacy policy.
+- Under the corrected strict policy, the deterministic and the process-ensemble ranking **select
+  different schedules**, and on the 30 held-out tapes the process-ensemble selection harvests
+  about 15,500 m3 more, on 30 of 30 tapes.
+- The strict policy refuses 58 percent of the area the permissive policy harvested and 0.5 percent
+  of its volume, because the refused stands are young.
+- Nothing here is a calibrated ecological projection; the fire regime is the engine's default and
+  the public bundle ships no historical fire-size sample.

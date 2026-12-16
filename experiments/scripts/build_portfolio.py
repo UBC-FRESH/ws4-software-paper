@@ -182,6 +182,12 @@ def main() -> None:
     parser.add_argument("--iterations", type=int, default=20000, help="optimizer iterations")
     parser.add_argument("--time-limit", default="00:05:00", help="optimizer time limit")
     parser.add_argument("--threads", type=int, default=4, help="optimizer threads")
+    parser.add_argument(
+        "--tag",
+        default="",
+        help="suffix for the runtime optimizer and replay directories, so a regeneration never "
+        "overwrites an archived portfolio",
+    )
     args = parser.parse_args()
 
     args.out.mkdir(parents=True, exist_ok=True)
@@ -199,7 +205,7 @@ def main() -> None:
                 candidate = f"L{round(level * 100):03d}-{spatial_name}-s{seed}"
                 targets = targets_dir / f"targets_{candidate}.yaml"
                 write_targets(targets, reference, level, candidate)
-                optimizer_out = args.runtime / f"portfolio_opt_{candidate}"
+                optimizer_out = args.runtime / f"portfolio_opt_{candidate}{args.tag}"
                 if optimizer_out.exists():
                     shutil.rmtree(optimizer_out)
                 command = [
@@ -230,7 +236,7 @@ def main() -> None:
                 schedule = args.out / f"sched_{candidate}.csv"
                 rows = filter_clearcut(optimizer_out / "schedule.csv", schedule)
                 digest = hashlib.sha256(schedule.read_bytes()).hexdigest()
-                replay_dir = args.runtime / f"portfolio_replay_{candidate}"
+                replay_dir = args.runtime / f"portfolio_replay_{candidate}{args.tag}"
                 if replay_dir.exists():
                     shutil.rmtree(replay_dir)
                 subprocess.run(
