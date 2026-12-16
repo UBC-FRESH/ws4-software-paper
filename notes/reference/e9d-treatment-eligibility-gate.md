@@ -87,6 +87,11 @@ package now goes through the shared resolver:
 The only remaining readers of the legacy map are the fallback for a table without age bounds and
 two places that enumerate treatment labels.
 
+The 320 strict training runs, the 60 strict held-out runs, and the legacy parity sample were made
+before the kernel and optimizer changes. The process path and `apply_treatments` are untouched by
+those changes, and the paired conventional replays still show a legacy residual of 0.0 against the
+archived replays, so those runs stand.
+
 ### B.2 Tests
 
 `tests/test_treatment_windows.py` adds 32 cases whose expected values are computed by hand from a
@@ -306,14 +311,14 @@ python experiments/scripts/compare_selected.py --record experiments/run_matrix_e
 | WS4 issue | [#1439](https://github.com/UBC-FRESH/ws4/issues/1439) |
 | Related issue | [#1442](https://github.com/UBC-FRESH/ws4/issues/1442), not fixed here |
 | WS4 pull request | [#1495](https://github.com/UBC-FRESH/ws4/pull/1495), draft, not merged |
-| WS4 branch and commit | `issue-1439-age-aware-treatments`, runs at `acd829d0`, head `95296c9c` with green CI |
+| WS4 branch and commit | `issue-1439-age-aware-treatments`, runs at `acd829d0`, head `5da1361c` with green CI |
 | Treatment contract | section A.2 |
 | Regression output | 32 new hand-computed cases, including the cached and optimizer paths against the full replay; full suite 2,724 passed; `ruff format`, `ruff check`, and `mypy --strict` (537 files) clean; repository dashboard green; notebooks refreshed, 0 drifted |
 | Per-reason area and volume | section C.1 |
 | Old and new outcomes and ranks | sections B.4, C.2, C.3 |
 | Paper dashboard | GREEN on every gate |
 | LaTeX build | `latexmk -pdf paper.tex` succeeds with the Elsevier class, 25 pages |
-| WS4 CI on the branch head | run 49727730786: Notebook outputs, Pre-commit parity, Green dashboard summary, Clean-checkout contract, and Quality gates all `success` |
+| WS4 CI on the branch head | run 49739836095: Notebook outputs, Pre-commit parity, Green dashboard summary, Clean-checkout contract, and Quality gates all `success` |
 | Paper pull request #38 | unchanged, draft and open |
 
 ### Verdict for TSA29: NO-GO
