@@ -88,7 +88,11 @@ that resets the age before a planned treatment, a partly treated block, and dete
 `tests/test_ecosystem_treatments.py` no longer asserts the last-row behaviour as if it were
 correct: the window test now asserts the strict result and the legacy result separately.
 
-Full suite on the branch: **2,718 passed**; `ruff format`, `ruff check`, and `mypy` are clean.
+On the branch: **2,719 tests pass**; `ruff format` and `ruff check` are clean; `mypy --strict`
+passes on all 537 configured files (`ws4`, `scripts`, `tests`, `docs/conf.py`); and the repository
+dashboard is green on every gate. The example notebooks were refreshed with
+`scripts/check_notebooks.py --refresh`, and the check now reports 42 cells compared and 0 drifted:
+the strict policy changes what the examples replay.
 
 ### B.3 The archived runs are reproducible under the legacy policy
 
@@ -277,7 +281,7 @@ python experiments/scripts/compare_selected.py --record experiments/run_matrix_e
 | WS4 pull request | [#1495](https://github.com/UBC-FRESH/ws4/pull/1495), draft, not merged |
 | WS4 branch and commit | `issue-1439-age-aware-treatments`, `acd829d0` |
 | Treatment contract | section A.2 |
-| Regression output | 27 new hand-computed cases; full suite 2,719 passed; `ruff format`, `ruff check`, `mypy` clean |
+| Regression output | 27 new hand-computed cases; full suite 2,719 passed; `ruff format`, `ruff check`, and `mypy --strict` (537 files) clean; repository dashboard green; notebooks refreshed, 0 drifted |
 | Per-reason area and volume | section C.1 |
 | Old and new outcomes and ranks | sections B.4, C.2, C.3 |
 | Paper dashboard | GREEN on every gate |
