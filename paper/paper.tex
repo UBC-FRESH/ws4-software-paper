@@ -38,9 +38,10 @@ volumes with fire disabled. Under an uncalibrated default fire regime, a portfol
 realized approximately 44\% of conventional harvest on average across 20 training realizations.
 Deterministic and ensemble ranking selected the same schedule, although 14 ranks changed.
 On 30 held-out realizations it outproduced the ensemble runner-up by 9,413 m$^3$ on average;
-neither attained its conventional harvest band. These experiments demonstrate interoperable
-schedule evaluation and disturbance-conditioned accounting, not a general decision advantage or
-a calibrated wildfire prediction.
+neither attained its conventional harvest band. The replay engines did not enforce treatment-age
+windows, limiting the interpretation to permissive schedule evaluation rather than operational
+feasibility. These experiments demonstrate interoperability and disturbance-conditioned accounting,
+not a general decision advantage or a calibrated wildfire prediction.
 \end{abstract}
 
 \begin{keyword}
@@ -139,13 +140,15 @@ state transitions follow the model recipe:
  s_{f,t+1} = T_t(s_{f,t},u_{b,t}),\qquad f\in B_b .
 \]
 Here $T_t$ denotes the combined treatment, growth and succession logic, not a new growth
-model. Treatment operability at block level is the intersection of the constituent
-fragment-level eligibility sets:
+model. For a block policy requiring all fragments to be eligible, the intended treatment
+operability set is the intersection of the constituent fragment-level eligibility sets:
 \[
  \mathcal U_{b,t}=\bigcap_{f\in B_b}\mathcal U_{f,t}.
 \]
 This preserves variation in stand development and eligibility within a management unit;
-aggregation may restrict the treatments available to that unit.
+aggregation may restrict the treatments available to that unit. The conventional optimizer uses
+age-window eligibility, but the replay implementations used in the pilot do not enforce it;
+the intersection is not a guarantee of replay feasibility (Section~\ref{sec:hybrid-pilot}).
 
 An additive state account can be expressed schematically as
 \[
@@ -418,9 +421,11 @@ graph fire, ignition disabled (retaining succession and regeneration), and
 the instance's p90 fire-weather scenario with a globally specified C3 fuel type.
 The 60 simulations were repeated at pre-merge integration revision \texttt{b590aec3}
 after correcting harvested-area reporting and a stale fuel-cache defect.
-The five associated pull requests have since been merged; the experiment's
-exact source revision and its equivalence to the merged tree remain to be
-independently archived and checked before final submission.
+The five associated pull requests have since been merged at \texttt{0274027}.
+The execution revision is publicly accessible on branch
+\texttt{e9d-hybrid-tested-20261215}; the recorded Git tree hashes match,
+and an editorial comparison confirmed identical blobs for the 18 changed files.
+The original execution pin is retained.
 Neither fire configuration was calibrated to observed fire frequency or sizes.
 The behaviour lane uses documented weather parameters but not stand-specific
 FBP curves or raster fire growth.
@@ -499,8 +504,11 @@ portfolio experiment \citep{ws4decision}. Candidate generation crossed four
 harvest-reference multipliers (0.6, 0.8, 1.0, 1.2), two search configurations
 (open or spatial repair) and two optimizer starts (7, 42). All 16 distinct
 clearcut schedules passed fresh conventional replay checks of the three
-decadal timber bands. This is a timber-band acceptance criterion; independent
-post-filter spatial feasibility was not established for every candidate.
+decadal timber bands. An independent implementation of the model's opening and green-up checks
+agreed with WS4 on the pre- and post-filter schedules: all eight spatial-regime
+candidates had zero violations under these two rules. The unconstrained
+candidates were not required to comply. This establishes compliance with the
+specified spatial checks, not treatment-age eligibility under disturbance.
 The schedule portfolio and ranking rule were fixed before scoring the
 training runs (seeds 301--320). H0 ranked by first-decade conventional
 harvest; H1 ranked by mean first-decade realized harvest, with the mean
@@ -509,13 +517,26 @@ as tie-breaker. The external ensemble loop evaluates a fixed portfolio;
 it is not a native multi-scenario optimization algorithm.
 
 Keyed random streams allow schedules to share random draws while their
-realized disturbance trajectories differ. In a diagnostic at seed 301,
-the severity at shared burned fragment-years matched exactly in the
-15 comparisons against a common reference schedule. Ignition sets differed
-by 24 pairwise unmatched events in total; the engine's fuel-dependent
-ignition eligibility permits this. This check establishes observed
+realized disturbance trajectories differ. In a diagnostic over ten training tapes (301--310), severity at shared
+burned fragment-years matched exactly in all 150 schedule pairs against a
+common reference. Of 23,231 ignition comparisons, 22,973 were shared and
+258 unmatched (1.1\%); the engine's fuel-dependent ignition eligibility permits
+differences in the realized ignition sets. This check establishes observed
 severity agreement at shared locations, not equality of every draw or
 ignition opportunity.
+
+An audit of the 320 training evaluations summed 155,355 ha of scheduled
+treatment exposure, 112,568 ha of reported harvested area and 42,787 ha skipped
+because the track did not offer the treatment (27.5\% of scheduled area).
+Of the reported harvested area, 65,764 ha (58.4\%) fell outside the age window
+of the selected treatment definition, with nonzero exposure in every run.
+These totals count repeated run and treatment exposures, not unique hectares.
+Both replay paths select the last compiled row for a track/treatment key,
+rather than resolving the row at the realized age. Consequently the diagnostic
+does not establish how much area was outside \emph{all} applicable windows.
+The reported harvests and rankings are permissive-replay results; they do
+not establish operational feasibility. Age-aware row selection and eligibility
+must be reconciled before confirmatory evaluation.
 
 The two ranking rules selected the same candidate, L120-open-s42.
 Fourteen of 16 candidates changed rank (Spearman rank correlation
@@ -774,9 +795,12 @@ from realized harvest under stochastic disturbance. The ensemble reordered most 
 but did not change the selected schedule. The held-out comparison supports the ordering of
 two finalists, not a decision-quality gain over conventional selection. A different ranking
 objective, candidate set or disturbance regime could yield different results; none can be
-inferred from this uncalibrated, single-subset, timber-only experiment. Treatment eligibility
-on disturbed states, state-dependent fuel mapping, calibration and larger independent
-instances should be examined before drawing operational conclusions. Explicitly comparing
+inferred from this uncalibrated, single-subset, timber-only experiment. The age-window audit identifies a material unresolved treatment-semantics
+problem in both replay paths. Before confirmatory runs, row selection and eligibility
+must be reconciled with the optimizer and tested on realized pre-treatment states,
+including no-fire controls. If outcomes change materially, the frozen TSA23
+portfolio must be re-evaluated. State-dependent fuel mapping, calibration and
+larger independent instances also require further evaluation. Explicitly comparing
 account semantics is essential: structural interoperability does not establish ecological
 or full accounting equivalence.
 
@@ -821,10 +845,12 @@ results is subject to the applicable rights.
 The public TSA23 pilot input bundle is available at
 \url{https://github.com/UBC-FRESH/femic-tsa23-instance/releases/tag/data-2026-10-21}.
 The paper repository contains \texttt{experiments/instances.lock.yaml}, experiment scripts,
-configurations, the schedule portfolio, run manifests, ranked summaries and paired
-held-out results in \texttt{paper/results/}; superseded outputs are not evidence for
-the pilot. The exact pre-merge process revision still requires publication and a
-tree comparison against the merged software; this is a reproducibility gate. The source inventories are pre-existing; the simulation and search results are new computational outputs. The eight compiled instances and their schedules are in
+configurations, the schedule portfolio, run manifests, 320 per-tape training outcomes, spatial
+audit, ranked summaries and paired held-out results in \texttt{paper/results/}.
+The execution revision \texttt{b590aec3} is published at
+\url{https://github.com/UBC-FRESH/ws4/tree/e9d-hybrid-tested-20261215};
+the matching merged tree is recorded in the lockfile. Original permissive-replay
+outputs remain archived and must not be silently replaced by corrected runs. The source inventories are pre-existing; the simulation and search results are new computational outputs. The eight compiled instances and their schedules are in
 the instance repositories of the UBC FRESH organisation, the software is at
 \url{https://github.com/UBC-FRESH/ws4}, and the result tables and experiment scripts are in
 \url{https://github.com/UBC-FRESH/ws4-software-paper}.
@@ -854,7 +880,7 @@ pinned inputs, WS4 software paper research repository (2026).
 \bibitem{ws4decision}
 UBC FRESH Lab, E9d-hybrid decision experiment: evidence, schedule portfolio and
 held-out comparisons, WS4 software paper research repository (2026).
-\url{https://github.com/UBC-FRESH/ws4-software-paper/blob/4c26ccd7f7fb5735f13328812911542e6aa6b5e3/notes/reference/e9d-hybrid-evidence.md}.
+\url{https://github.com/UBC-FRESH/ws4-software-paper/blob/0bff89aa38845f5f4e0d7481ba7609a58c3c44cd/notes/reference/e9d-hybrid-evidence.md}.
 
 \bibitem{ws4c5}
 UBC FRESH Lab, WS4 reference-model verification: parity harness and phase
