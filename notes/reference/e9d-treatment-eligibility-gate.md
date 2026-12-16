@@ -191,10 +191,26 @@ a harvested fragment carries no fuel and is not ignited.
 ### C.5 Conventional feasibility
 
 Only `L100-open-s42`, `L060-spatial-s42`, and `L060-open-s7` still meet their decadal band on the
-corrected engine. Neither schedule selected in C.2 does. The original comparison is retained; a
-prospectively frozen feasible portfolio on the corrected engine is being regenerated separately
-(`experiments/portfolio_v2`, runtime directories suffixed `_v2`, same optimizer budget as the
-original build). It has not been scored and is not part of this evidence.
+corrected engine. Neither schedule selected in C.2 does. The original comparison is retained.
+
+The portfolio was regenerated on the corrected engine with the same targets, levels, spatial
+regimes, seeds, and optimizer budget (`experiments/portfolio_v2`, runtime directories suffixed
+`_v2`):
+
+- **The optimizer produced the same 16 schedules.** Every regenerated schedule is byte-identical
+  to the original, and the manifest hashes agree. The corrected engine therefore does not change
+  the search for these targets.
+- **The strict replay accepts 3 of the 16**, the same three as in B.4. A prospectively frozen
+  feasible portfolio on the corrected engine is *not* obtained by re-running the optimizer.
+
+The reason is a block-policy gap, not a search failure. The optimizer schedules a block when its
+own accounting says the treatment is eligible; the strict replay resolves eligibility fragment by
+fragment, and a block whose fragments are not all inside the compiled window loses the ineligible
+fragments. The paired replays show the size of that gap: between 11 and 154 ha of outside-window
+area per candidate over 30 years, and 16,600 partly treated block-events in the 320 strict
+training runs. Closing it needs a decision the maintainer has to make: require every fragment of a
+block to be eligible before the optimizer may schedule it, re-derive the targets from the strict
+replay, or keep the band defined on the permissive replay and report the strict shortfall.
 
 ### C.6 Cost
 
@@ -260,9 +276,11 @@ Do not start TSA29 confirmatory process runs. The gate is not passed, for five r
 1. **The fix is unmerged.** Pull request #1495 is a draft. It needs review and a merge decision,
    and the maintainer has to confirm that skipping ineligible cohort area, rather than refusing a
    whole block, is the intended prescription semantics.
-2. **The corrected engine leaves the portfolio infeasible.** Only 3 of 16 candidates meet their
-   decadal band, and neither selected schedule does. A prospectively frozen feasible portfolio on
-   the corrected engine is being regenerated and has not been scored.
+2. **The corrected engine leaves the portfolio infeasible, and re-running the optimizer does not
+   fix it.** Only 3 of 16 candidates meet their decadal band, neither selected schedule does, and
+   a regeneration on the corrected engine reproduces the same 16 schedules. A feasible portfolio
+   needs a block-policy decision: schedule a block only when every fragment is eligible, re-derive
+   the targets from the strict replay, or keep the band on the permissive replay.
 3. **#1442 is still open.** The chain helpers disagree with `simulate()` on the post-event age
    fill, on the product criterion's denominator for a partly treated block, and
    `SplicedTimeline.state_at` returns 0.0 beyond its cached horizon. Those helpers price
