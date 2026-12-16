@@ -325,7 +325,7 @@ Acceptance criteria:
 
 ## Detailed Next Steps Notes
 
-1. P4.3 E0/E9 initial milestone complete on TSA23 subset only; see `notes/reference/e0-e9-milestone-evidence.md`. Materialize remaining TSR-grounded TSA29, TSA27, Gavin Lake and qualified scale instances; complete TSR crosswalk. Freeze confirmatory revision. E0 and E9 remain open.
+1. P4.3 E9d: merged-stack archive handoff completed on TSA23 subset; execution pin published and training outcomes archived. **Blocking next step:** `notes/handoff-e9d-treatment-eligibility.md` (WS4 #1439/#1442). Resolve age-aware treatment selection, verify strict replay, and repeat affected TSA23 runs before TSA29 confirmation. E0 and E9 remain open. Materialize remaining TSR-grounded instances and complete TSR crosswalk; freeze confirmatory revision after verification.
 2. P4.3 E1/E9: address process burned-area, metadata, FBP/FWI and schedule-interface issues (#1481–#1484), confirm common outcome semantics and existing reference regressions; greedy-seeding issue #1480 remains open. Cohort-area fix #1485 merged, current corrected pilot results are pinned.
 3. P4.3 E2–E5: pilot, freeze confirmatory settings, run paired comparisons (TSA29 primary, TSA23 transfer), controlled scaling, E7 native fire, E9 central ecosystem/process decision evaluation and E8 deployment audit; archive failures and independent replays.
 4. P4.3 E6: build maps, trade-offs, results and discussion from archived data; re-read EMS guide, obtain fresh-eyes test and author approval.
