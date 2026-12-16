@@ -100,7 +100,27 @@ def main() -> None:
     parser.add_argument("--record", required=True, type=Path, help="training run record CSV")
     parser.add_argument("--runtime", required=True, type=Path, help="runtime directory")
     parser.add_argument("--out", required=True, type=Path, help="ranking CSV to write")
+    parser.add_argument(
+        "--h0-table",
+        type=Path,
+        default=None,
+        help="CSV that carries the H0 value per candidate, for a replay under another policy",
+    )
+    parser.add_argument("--h0-column", default="decade1_m3", help="H0 column of --h0-table")
+    parser.add_argument(
+        "--feasible-column",
+        default=None,
+        help="column of --h0-table that records whether the candidate met its decadal band",
+    )
     args = parser.parse_args()
+
+    overrides: dict[str, float] = {}
+    feasibility: dict[str, str] = {}
+    if args.h0_table is not None:
+        for row in read_rows(args.h0_table):
+            overrides[row["candidate"]] = as_float(row[args.h0_column], args.h0_column)
+            if args.feasible_column is not None:
+                feasibility[row["candidate"]] = row.get(args.feasible_column, "")
 
     manifest = {row["candidate"]: row for row in read_rows(args.portfolio)}
     record = read_rows(args.record)
@@ -121,7 +141,10 @@ def main() -> None:
                 "level": row["level"],
                 "spatial": row["spatial"],
                 "seed": row["seed"],
-                "h0_decade1_m3": as_float(row["decade1_m3"], "decade1_m3"),
+                "h0_decade1_m3": overrides.get(
+                    candidate, as_float(row["decade1_m3"], "decade1_m3")
+                ),
+                "conventional_feasible": feasibility.get(candidate, row.get("feasible", "")),
                 "h1_tapes": len(values),
                 "h1_mean_m3": round(statistics.fmean(values), 1) if values else 0.0,
                 "h1_cvar_m3": round(lower_tail_cvar(values, CVAR_ALPHA), 1),
