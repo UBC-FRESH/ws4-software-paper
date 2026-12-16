@@ -279,13 +279,14 @@ python experiments/scripts/compare_selected.py --record experiments/run_matrix_e
 | WS4 issue | [#1439](https://github.com/UBC-FRESH/ws4/issues/1439) |
 | Related issue | [#1442](https://github.com/UBC-FRESH/ws4/issues/1442), not fixed here |
 | WS4 pull request | [#1495](https://github.com/UBC-FRESH/ws4/pull/1495), draft, not merged |
-| WS4 branch and commit | `issue-1439-age-aware-treatments`, `acd829d0` |
+| WS4 branch and commit | `issue-1439-age-aware-treatments`, runs at `acd829d0`, head `95296c9c` with green CI |
 | Treatment contract | section A.2 |
 | Regression output | 27 new hand-computed cases; full suite 2,719 passed; `ruff format`, `ruff check`, and `mypy --strict` (537 files) clean; repository dashboard green; notebooks refreshed, 0 drifted |
 | Per-reason area and volume | section C.1 |
 | Old and new outcomes and ranks | sections B.4, C.2, C.3 |
 | Paper dashboard | GREEN on every gate |
 | LaTeX build | `latexmk -pdf paper.tex` succeeds with the Elsevier class, 25 pages |
+| WS4 CI on the branch head | run 49727730786: Notebook outputs, Pre-commit parity, Green dashboard summary, Clean-checkout contract, and Quality gates all `success` |
 | Paper pull request #38 | unchanged, draft and open |
 
 ### Verdict for TSA29: NO-GO
