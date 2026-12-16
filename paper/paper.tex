@@ -451,7 +451,7 @@ the conventional replay in all five seeds for each schedule, to the reported
 precision. This verifies one common account in the tested configuration,
 not equivalence of all state variables or process kernels. Treatment age
 windows are enforced by the conventional optimizer but not the two replay paths;
-the process engine records area treated outside the window. Retention is zero
+the process engine records area treated outside the last selected definition's window,\nnot the union of all applicable age windows. Retention is zero
 in this subset, so the currently unused retention field does not affect these runs.
 
 \paragraph{Schedule-transfer results.}
@@ -880,7 +880,7 @@ pinned inputs, WS4 software paper research repository (2026).
 \bibitem{ws4decision}
 UBC FRESH Lab, E9d-hybrid decision experiment: evidence, schedule portfolio and
 held-out comparisons, WS4 software paper research repository (2026).
-\url{https://github.com/UBC-FRESH/ws4-software-paper/blob/0bff89aa38845f5f4e0d7481ba7609a58c3c44cd/notes/reference/e9d-hybrid-evidence.md}.
+\url{https://github.com/UBC-FRESH/ws4-software-paper/blob/10cd561039222c8f836dea5c1fe51c019435dc98/notes/reference/e9d-hybrid-evidence.md}.
 
 \bibitem{ws4c5}
 UBC FRESH Lab, WS4 reference-model verification: parity harness and phase
