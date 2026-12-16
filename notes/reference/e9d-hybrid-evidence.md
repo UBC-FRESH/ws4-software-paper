@@ -176,11 +176,15 @@ were never constrained and carry violations as expected. The table is
 
 **Treatment area against the compiled definitions.** Every training run reports the area each
 harvest scheduled, harvested, skipped because the track does not offer the treatment, and applied
-outside the compiled age window. Across the 320 training runs, 42,786.9 ha were skipped and
-65,763.6 ha were applied outside the window; every run has some outside-window area. Both replay
-paths apply a treatment wherever the track offers it and neither reads the window, so the
-optimizer's window-respecting schedule is applied to stands whose realized age is outside it. That
-is a shared property of the two paths and it is quantified here for the first time.
+outside the selected compiled age window. Across 320 training runs, 155,355.3 ha were scheduled,
+112,568.38 ha were reported harvested, 42,786.9 ha were skipped (27.54% of scheduled), and
+65,763.626 ha were outside the selected window (58.42% of reported harvested area; nonzero in
+every run). Totals count run/treatment exposures, not unique forest hectares. Both replay paths
+use the last row keyed by track/treatment, without age-aware selection. The diagnostic compares
+age with that row only, not the union of all applicable windows. Thus it cannot establish the
+fraction of genuinely ineligible harvest. See [WS4 #1439](https://github.com/UBC-FRESH/ws4/issues/1439#issuecomment-7757569898)
+and `notes/handoff-e9d-treatment-eligibility.md`. Strict replay verification is a blocking gate
+before TSA29 confirmation; current outcomes are permissive replay, not operational feasibility.
 
 ## 3. What the experiment shows
 
@@ -188,9 +192,9 @@ is a shared property of the two paths and it is quantified here for the first ti
   the decision is unchanged.
 - The process ensemble reorders the runners-up; the held-out comparison supports the ordering of its top two candidates only.
 - Under this regime the realized harvest is about 44 percent of the conventional harvest, and the
-  conventional band is not attainable on the process path. That is a property of the scenario, not
-  of the accounting.
-- The severity check at seed 301 agrees on shared burned fragment-years. Different ignition sets
+  conventional band was not attained by the evaluated finalists on held-out tapes. The observed
+  losses reflect the tested scenario and permissive treatment semantics; they do not prove infeasibility.
+- The expanded severity check on ten tapes (150 schedule pairs) agrees on shared burned fragment-years. Different ignition sets
   are compatible with management-dependent fuel eligibility; this does not independently verify
   every random draw or prove the cause of every unmatched ignition.
 
@@ -289,3 +293,8 @@ checks severity on shared fragment-years at one seed, not every stochastic draw.
 per-candidate per-tape training outcomes and the pre-scoring configuration provenance before
 final publication; ranking summaries and run records alone do not permit full independent
 recalculation of H1 from the committed files. No independent model execution was performed.
+
+
+## 2026-12-15 treatment eligibility gate (supersedes earlier interpretations)
+
+The exact execution pin is public and the recorded tree hashes match (see lockfile and stabilization section); the editor compared all 18 changed source-file blobs. The archived training outcomes, post-filter spatial-rule audit and expanded CRN check supersede the earlier editorial requests above. Do not rerun solely for the merge. The new age-window correctness gate is independent of source reproducibility: the existing rankings are preserved as a permissive-replay demonstration, not operational validation. See `notes/handoff-e9d-treatment-eligibility.md` for the diagnostic, fix and paired re-evaluation protocol. ChatGPT (GPT-6.2) recalculated aggregate exposure totals from the archived CSV and inspected treatment semantics; no new WS4 runs. The author approved posting the issue finding and updating this branch; scientific sign-off remains outstanding.
