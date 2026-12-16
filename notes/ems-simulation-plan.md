@@ -186,3 +186,8 @@ merged; publish exact execution revision and compare source trees before final r
 sign-off. Remaining E0 and flagship confirmation, documented calibration limits, independent
 spatial feasibility checks, raw training outcomes archive, L1/L2 and raster lane constraints stay
 open. No general H1 decision advantage or adaptive reoptimization claim.
+
+
+### 2026-12-15 merged handoff and treatment eligibility gate (current)
+
+The execution revision is published, the recorded tree hashes match, all 320 training outcomes are archived, and the independent post-filter opening/green-up checks pass for all eight constrained candidates. See `notes/reference/e9d-hybrid-evidence.md` and `experiments/instances.lock.yaml`. This completes the merged-stack archive handoff, not E9. The exposure audit flags 58.42% of reported harvested area outside the last selected compiled window; this is not a union-of-windows eligibility test. WS4 #1439/#1442 and the corresponding replay/candidate semantics must be resolved before TSA29 confirmatory process runs. `notes/handoff-e9d-treatment-eligibility.md` is the active executable handoff. Preserve the original TSA23 evidence and repeat the frozen portfolio as a paired correction exercise if semantics materially change outcomes. New independent confirmation tapes are required for TSA29. No changes to E0/E1/E2–E9 completion criteria, no claim of H1 decision improvement, and no submission authorization.
