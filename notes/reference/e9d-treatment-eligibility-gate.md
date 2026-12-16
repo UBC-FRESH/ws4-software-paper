@@ -65,20 +65,31 @@ was run.
 
 ### B.1 What changed in WS4
 
-Pull request #1495 (draft, not merged, no tag, no release):
+Pull request #1495 (draft, not merged, no tag, no release). Every last-row transition map in the
+package now goes through the shared resolver:
 
 - `ws4/sim/treatment_windows.py`: the resolver, with the statuses above.
 - `ws4/sim/engine.py`: the simulator resolves every treatment on the fragment's pre-event age;
   its chain helpers do the same at each event year; `apply_treatments` records a per-block
-  eligibility report; `ws4 simulate` exposes `--treatment-eligibility` and `--treatment-report`.
+  eligibility report; `ws4 simulate` exposes `--treatment-eligibility`, `--treatment-report`, and
+  `--final-state`.
+- `ws4/sim/kernels.py`: the numba product kernel no longer carries a `(track, treatment)` to
+  transition table. It carries a window index per key, resolves the age inside the kernel, refuses
+  conflicting eligible rows, and is rebuilt when the policy changes.
+- `ws4/opt/factorized_effects.py` and `ws4/opt/model2_trajectory.py`: the option descriptor, the
+  Model II block cells, the spliced timeline, and the period rows resolve on the pre-event age at
+  the event year, and honour a relative age offset, which the last-row maps ignored.
 - `ws4/ecosystem/treatments.py` and `ws4/ecosystem/management.py`: the process path resolves by
   cohort age, prices products only for eligible cohorts, reports the area by reason, separates the
   last-row diagnostic from the union-of-windows exposure, and flags partly treated blocks;
   `ws4 ecosystem run-dataset` exposes `--treatment-eligibility`.
 
+The only remaining readers of the legacy map are the fallback for a table without age bounds and
+two places that enumerate treatment labels.
+
 ### B.2 Tests
 
-`tests/test_treatment_windows.py` adds 27 cases whose expected values are computed by hand from a
+`tests/test_treatment_windows.py` adds 32 cases whose expected values are computed by hand from a
 two-fragment fixture: two disjoint windows with different destinations, inclusive endpoints and a
 gap, equivalent and conflicting overlaps, a relative transition, a mixed-age and mixed-track
 block, two treatments in one year, a repeated rotation, a no-treatment control, an ineligible
@@ -88,7 +99,13 @@ that resets the age before a planned treatment, a partly treated block, and dete
 `tests/test_ecosystem_treatments.py` no longer asserts the last-row behaviour as if it were
 correct: the window test now asserts the strict result and the legacy result separately.
 
-On the branch: **2,719 tests pass**; `ruff format` and `ruff check` are clean; `mypy --strict`
+Five further tests close the cached and optimizer paths: the cached per-block product path
+returns exactly what a full replay records, on a fresh simulator and on a warm cache, under both
+policies and with the native kernel disabled; a kernel built under one policy is not reused under
+the other; and the factorized descriptor and the Model II block cells skip a fragment whose age is
+outside every window.
+
+On the branch: **2,724 tests pass**; `ruff format` and `ruff check` are clean; `mypy --strict`
 passes on all 537 configured files (`ws4`, `scripts`, `tests`, `docs/conf.py`); and the repository
 dashboard is green on every gate. The example notebooks were refreshed with
 `scripts/check_notebooks.py --refresh`, and the check now reports 42 cells compared and 0 drifted:
@@ -115,6 +132,16 @@ policies and compares with the archived replay (`paper/results/e9d_conventional_
 
 The conventional candidates therefore cease to meet their targets on the corrected engine. That is
 recorded rather than repaired by re-tuning a band.
+
+**Per-year products and final state.** The comparison is also written per year
+(`paper/results/e9d_conventional_replay_policy_by_year.csv`, 469 candidate-years) and per
+fragment. Of the 469 candidate-years, 95 have a different harvested volume under the strict policy;
+the largest single-year difference is `L120-open-s7` in year 28, from 26,938 m3 to 13,216 m3. At
+the end of the 30-year replay, over the 1,797 fragments of each candidate, between 0 and 3 fragments
+end on a different track and between 1 and 18 on a different age; the largest age difference is
+106 years, because a refused cohort keeps the age it had while the permissive policy reset it. The
+legacy residual against the archived replays is still 0.0 for both the product and the feature
+accounts, so the later kernel and optimizer changes did not move the replay.
 
 ### B.5 Spatial rules on the blocks a replay actually treated
 
@@ -281,7 +308,7 @@ python experiments/scripts/compare_selected.py --record experiments/run_matrix_e
 | WS4 pull request | [#1495](https://github.com/UBC-FRESH/ws4/pull/1495), draft, not merged |
 | WS4 branch and commit | `issue-1439-age-aware-treatments`, runs at `acd829d0`, head `95296c9c` with green CI |
 | Treatment contract | section A.2 |
-| Regression output | 27 new hand-computed cases; full suite 2,719 passed; `ruff format`, `ruff check`, and `mypy --strict` (537 files) clean; repository dashboard green; notebooks refreshed, 0 drifted |
+| Regression output | 32 new hand-computed cases, including the cached and optimizer paths against the full replay; full suite 2,724 passed; `ruff format`, `ruff check`, and `mypy --strict` (537 files) clean; repository dashboard green; notebooks refreshed, 0 drifted |
 | Per-reason area and volume | section C.1 |
 | Old and new outcomes and ranks | sections B.4, C.2, C.3 |
 | Paper dashboard | GREEN on every gate |

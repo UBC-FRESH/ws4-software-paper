@@ -113,6 +113,70 @@ def residual(left: Path, right: Path) -> tuple[float, int]:
     )
 
 
+def product_by_year(path: Path) -> dict[int, dict[str, float]]:
+    """Return the product values of a replay, by year and account.
+
+    Parameters
+    ----------
+    path : Path
+        The replay directory.
+
+    Returns
+    -------
+    dict of int to dict of str to float
+        The value of each product account in each year.
+    """
+    by_year: dict[int, dict[str, float]] = {}
+    for row in read_rows(path / "product_values.csv"):
+        year = int(row["offset"])
+        account = str(row["account"])
+        bucket = by_year.setdefault(year, {})
+        bucket[account] = bucket.get(account, 0.0) + float(row["value"])
+    return by_year
+
+
+def areas_by_year(path: Path) -> dict[int, dict[str, float]]:
+    """Return the areas of a treatment report, by year.
+
+    Parameters
+    ----------
+    path : Path
+        The treatment report CSV.
+
+    Returns
+    -------
+    dict of int to dict of str to float
+        The summed areas of each year.
+    """
+    by_year: dict[int, dict[str, float]] = {}
+    for row in read_rows(path):
+        year = int(row["offset"])
+        bucket = by_year.setdefault(year, {})
+        for key, value in row.items():
+            if key.endswith("_area_ha"):
+                bucket[key] = bucket.get(key, 0.0) + float(value)
+    return by_year
+
+
+def final_state(path: Path) -> dict[int, tuple[int, int]]:
+    """Return each fragment's final track and age.
+
+    Parameters
+    ----------
+    path : Path
+        The final-state CSV.
+
+    Returns
+    -------
+    dict of int to tuple of (int, int)
+        The track and age of each fragment.
+    """
+    return {
+        int(row["fragment_id"]): (int(row["track_id"]), int(row["offset"]))
+        for row in read_rows(path)
+    }
+
+
 def report_areas(path: Path) -> dict[str, float]:
     """Return the areas of a treatment report, summed over every row.
 
@@ -148,16 +212,26 @@ def main() -> None:
     parser.add_argument("--portfolio", required=True, type=Path, help="portfolio manifest CSV")
     parser.add_argument("--ws4", required=True, type=Path, help="ws4 executable")
     parser.add_argument("--out", required=True, type=Path, help="comparison CSV to write")
+    parser.add_argument(
+        "--by-year-out",
+        type=Path,
+        default=None,
+        help="optional CSV with one row per candidate and year",
+    )
     args = parser.parse_args()
 
     dataset = args.runtime / args.dataset
     rows: list[dict[str, object]] = []
+    year_rows: list[dict[str, object]] = []
     for entry in read_rows(args.portfolio):
         candidate = entry["candidate"]
         schedule = args.portfolio.parent / entry["schedule"]
         archived = args.runtime / entry["replay"]
         band = float(entry["band_m3"])
         record: dict[str, object] = {"candidate": candidate, "band_m3": band}
+        per_policy_products: dict[str, dict[int, dict[str, float]]] = {}
+        per_policy_areas: dict[str, dict[int, dict[str, float]]] = {}
+        per_policy_state: dict[str, dict[int, tuple[int, int]]] = {}
         for policy in (LEGACY, STRICT):
             out = args.runtime / f"policy_replay_{candidate}_{policy}"
             if out.exists():
@@ -179,6 +253,8 @@ def main() -> None:
                     policy,
                     "--treatment-report",
                     str(out / "treatment_report.csv"),
+                    "--final-state",
+                    str(out / "final_state.csv"),
                 ],
                 capture_output=True,
                 text=True,
@@ -193,6 +269,9 @@ def main() -> None:
             )
             for name, value in sorted(areas.items()):
                 record[f"{policy}_{name}"] = round(value, 3)
+            per_policy_products[policy] = product_by_year(out)
+            per_policy_areas[policy] = areas_by_year(out / "treatment_report.csv")
+            per_policy_state[policy] = final_state(out / "final_state.csv")
             if policy == LEGACY and (archived / "product_values.csv").is_file():
                 product_residual, product_cells = residual(
                     out / "product_values.csv", archived / "product_values.csv"
@@ -204,6 +283,43 @@ def main() -> None:
                 record["legacy_product_cells"] = product_cells
                 record["legacy_account_residual"] = round(account_residual, 9)
                 record["legacy_account_cells"] = account_cells
+        legacy_state = per_policy_state[LEGACY]
+        strict_state = per_policy_state[STRICT]
+        shared = set(legacy_state) & set(strict_state)
+        record["fragments_compared"] = len(shared)
+        record["fragments_track_changed"] = sum(
+            1 for key in shared if legacy_state[key][0] != strict_state[key][0]
+        )
+        record["fragments_age_changed"] = sum(
+            1 for key in shared if legacy_state[key][1] != strict_state[key][1]
+        )
+        record["max_age_difference"] = max(
+            (abs(legacy_state[key][1] - strict_state[key][1]) for key in shared), default=0
+        )
+        legacy_products = per_policy_products[LEGACY]
+        strict_products = per_policy_products[STRICT]
+        legacy_areas = per_policy_areas[LEGACY]
+        strict_areas = per_policy_areas[STRICT]
+        for year in sorted(set(legacy_products) | set(strict_products)):
+            legacy_year = legacy_products.get(year, {})
+            strict_year = strict_products.get(year, {})
+            legacy_area = legacy_areas.get(year, {})
+            strict_area = strict_areas.get(year, {})
+            year_rows.append(
+                {
+                    "candidate": candidate,
+                    "year": year,
+                    "legacy_harvest_m3": round(legacy_year.get(HARVEST_ACCOUNT, 0.0), 3),
+                    "strict_harvest_m3": round(strict_year.get(HARVEST_ACCOUNT, 0.0), 3),
+                    "legacy_product_total": round(sum(legacy_year.values()), 3),
+                    "strict_product_total": round(sum(strict_year.values()), 3),
+                    "legacy_treated_area_ha": round(legacy_area.get("treated_area_ha", 0.0), 3),
+                    "strict_treated_area_ha": round(strict_area.get("treated_area_ha", 0.0), 3),
+                    "strict_refused_outside_area_ha": round(
+                        strict_area.get("status_outside_area_ha", 0.0), 3
+                    ),
+                }
+            )
         rows.append(record)
         print(
             f"  {candidate:<20} legacy decade1 {record['legacy_decade1_m3']:>10,.0f} "
@@ -212,6 +328,14 @@ def main() -> None:
             f"strict feasible {record['strict_feasible']} "
             f"residual {record.get('legacy_product_residual_m3')}"
         )
+
+    if args.by_year_out is not None:
+        args.by_year_out.parent.mkdir(parents=True, exist_ok=True)
+        with args.by_year_out.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, fieldnames=list(year_rows[0]), lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(year_rows)
+        print(f"per-year comparison {len(year_rows)} rows -> {args.by_year_out}")
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     fieldnames: list[str] = []
