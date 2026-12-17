@@ -223,7 +223,7 @@ Goal: complete the EMS research article evaluation and independent review. Prior
     - [x] TSA23 pilot portfolio under the permissive policy: 16 schedules, 20 training tapes, H0/H1 ranking and 30 paired held-out tapes (2026-12-15; H0 and H1 select the same schedule)
     - [x] Corrected TSA23 portfolio: 16 candidates, all admissible under an independent strict replay, with predicted and realized spatial rules agreeing (2026-12-17)
     - [x] T1 Rank the corrected TSA23 portfolio and evaluate the selection on fresh tapes 501-530 (#44)
-    - [ ] T2 TSA29 confirmation on the nested subset, tapes 601-620 and 701-730 (#45)
+    - [x] T2 TSA29 confirmation on the nested subset, tapes 601-620 and 701-730 (#45)
   - [ ] E6 Archive reproducible results and rebuild the EMS manuscript
     - [ ] T3 Consolidate the corrected evidence in `notes/reference/e9d-corrected-evidence.md` (#46)
     - [ ] T4 Replace the manuscript's pilot numbers and claims from the verified evidence (#47)
