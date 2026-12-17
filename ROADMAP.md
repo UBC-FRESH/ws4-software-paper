@@ -210,22 +210,26 @@ Goal: complete the EMS research article evaluation and independent review. Prior
   - [ ] Fix each problem in `UBC-FRESH/ws4`, or record why it stays
 - [ ] P4.3 Run the co-author review (#36)
   - [x] Circulate the draft together with the evidence records
-  - [ ] E0 Materialize and freeze public instances and WS4 version
+  - The remaining work is bounded by `notes/convergence-plan.md`: six tasks, three decisions, and a stop rule. A closed task creates no further task.
+  - [x] E0 Materialize and freeze public instances and WS4 version
     - [x] TSA23 transfer instance materialised and verified, and WS4 frozen at `88487697` (2026-12-15)
-    - [ ] Reference, pilot, flagship and scale instances, and the public TSR crosswalk
-  - [ ] E1 Verify fragment/block accounting, incremental evaluation and reference models
-  - [ ] E2 Test alternative management partitions
-  - [ ] E3 Run paired spatial trade-off experiments
-  - [ ] E4/E5 Benchmark search quality and scaling
-  - [ ] E7 Verify native fire behaviour and estate coupling
+    - [x] TSA29 instance retrieved through the local FEMIC DataLad hierarchy, verified against its annex keys, and qualified on a nested subset (2026-12-17)
+    - Deferred: reference, pilot, flagship and scale instances, and the public TSR crosswalk
+  - [x] E1 Verify fragment/block accounting, incremental evaluation and reference models
+    - [x] Age-aware treatment semantics in the simulator, the chain helpers, the native kernel, the optimizer paths and the process path, with the optimizer prediction verified against an independent strict full replay (ws4 pull request #1495; 2026-12-17)
   - [ ] E9 Verify unified stochastic ecosystem execution and process-conditioned decisions
     - [x] First stage of the hybrid workflow on the TSA23 pilot subset: three conventional schedules transferred and evaluated on five seeds, with the six protocol checks (2026-12-15)
     - [x] Process-path accounting and fire inputs: named burned-area measures, harvested volume from the compiled treatment and product definitions, documented FWI inputs for the fire-behaviour path, and a restart export from a realized state (ws4 pull requests #1487, #1489, #1490, #1492; 2026-12-15)
-    - [x] TSA23 pilot portfolio: 16 schedules, 20 training tapes, H0/H1 ranking and 30 paired held-out tapes (2026-12-15; H0 and H1 select the same schedule)
-    - [ ] Publish exact tested integration commit, verify tree equivalence with merged WS4, and confirm on flagship instance
-    - [ ] Lanes L1 and L2; the raster fire-growth sources need a fragment raster the public TSA23 dataset does not ship
-  - [ ] E8 Audit public deployment and portal reproducibility
+    - [x] TSA23 pilot portfolio under the permissive policy: 16 schedules, 20 training tapes, H0/H1 ranking and 30 paired held-out tapes (2026-12-15; H0 and H1 select the same schedule)
+    - [x] Corrected TSA23 portfolio: 16 candidates, all admissible under an independent strict replay, with predicted and realized spatial rules agreeing (2026-12-17)
+    - [ ] T1 Rank the corrected TSA23 portfolio and evaluate the selection on fresh tapes 501-530 (#44)
+    - [ ] T2 TSA29 confirmation on the nested subset, tapes 601-620 and 701-730 (#45)
   - [ ] E6 Archive reproducible results and rebuild the EMS manuscript
+    - [ ] T3 Consolidate the corrected evidence in `notes/reference/e9d-corrected-evidence.md` (#46)
+    - [ ] T4 Replace the manuscript's pilot numbers and claims from the verified evidence (#47)
+  - [ ] T5 Merge decision on ws4 pull request #1495 (#48)
+  - [ ] T6 Author sign-off and submission package (#49)
+  - Deferred by the convergence plan, with the consequence recorded there: E2 alternative partitions, E3 paired spatial trade-offs, E4/E5 search-quality and scaling benchmarks, E7 raster fire growth, E8 portal audit, lanes L1 and L2, and the additional instances
   - [ ] Collect the comments in one place
   - [ ] Record the decision for each comment
 - [x] P4.4 Revise the manuscript and record the review log (#37)
