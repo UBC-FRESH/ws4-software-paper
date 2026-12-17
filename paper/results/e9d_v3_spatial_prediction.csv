@@ -1,0 +1,17 @@
+candidate,spatial,predicted_opening_violations,realized_opening_violations,predicted_green_up_violations,realized_green_up_violations,predicted_blocks_harvested
+L060-open-s42,open,5,5,19,19,95
+L060-open-s7,open,3,3,18,16,95
+L060-spatial-s42,spatial,0,0,0,0,112
+L060-spatial-s7,spatial,0,0,0,0,112
+L080-open-s42,open,6,6,36,33,145
+L080-open-s7,open,6,6,33,32,130
+L080-spatial-s42,spatial,0,0,0,0,157
+L080-spatial-s7,spatial,0,0,0,0,159
+L100-open-s42,open,11,11,47,46,151
+L100-open-s7,open,3,3,65,59,170
+L100-spatial-s42,spatial,0,0,0,0,191
+L100-spatial-s7,spatial,0,0,0,0,198
+L120-open-s42,open,11,10,50,48,170
+L120-open-s7,open,4,4,45,43,164
+L120-spatial-s42,spatial,0,0,0,0,218
+L120-spatial-s7,spatial,0,0,0,0,226

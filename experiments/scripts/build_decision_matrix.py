@@ -60,6 +60,23 @@ def main() -> None:
         default="",
         help="comma-separated candidates to include; empty means every accepted candidate",
     )
+    parser.add_argument(
+        "--runtime-subdir",
+        default="portfolio",
+        help="runtime directory the schedules are copied into, so a new portfolio never "
+        "overwrites an archived one",
+    )
+    parser.add_argument(
+        "--seeds",
+        default="",
+        help="comma-separated tape seeds; empty uses the frozen set of the phase",
+    )
+    parser.add_argument(
+        "--tag",
+        default="",
+        help="suffix for run identifiers and output directories, so a new plan never overwrites "
+        "an archived run",
+    )
     args = parser.parse_args()
 
     manifest = read_manifest(args.portfolio)
@@ -71,7 +88,9 @@ def main() -> None:
         raise SystemExit("no accepted portfolio schedules for this plan")
 
     seeds = TRAIN_SEEDS if args.phase == "train" else HELD_OUT_SEEDS
-    runtime_portfolio = args.runtime / "portfolio"
+    if args.seeds:
+        seeds = tuple(int(value) for value in args.seeds.split(",") if value.strip())
+    runtime_portfolio = args.runtime / args.runtime_subdir
     runtime_portfolio.mkdir(parents=True, exist_ok=True)
 
     rows: list[dict[str, str]] = []
@@ -83,15 +102,15 @@ def main() -> None:
         for seed in seeds:
             rows.append(
                 {
-                    "run_id": f"{candidate}-{args.phase}-seed{seed}",
+                    "run_id": f"{candidate}-{args.phase}-seed{seed}{args.tag}",
                     "lane": "fire",
                     "arm": candidate,
                     "seed": str(seed),
                     "years": str(YEARS),
                     "dataset": DATASET,
-                    "schedule": f"portfolio/{source.name}",
+                    "schedule": f"{args.runtime_subdir}/{source.name}",
                     "topology": f"{DATASET}/topology.csv",
-                    "output": f"e9d_{args.phase}_{candidate}_{seed}",
+                    "output": f"e9d_{args.phase}_{candidate}_{seed}{args.tag}",
                     "extra": "",
                 }
             )
