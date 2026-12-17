@@ -47,7 +47,7 @@ Each task closes when its exit criterion is met. A closed task creates no furthe
 | T1 | Rank the corrected TSA23 portfolio over the original tapes, select by the frozen rule, and evaluate the selection on fresh tapes 501 to 530 | `paper/results/e9d_v3_ranking.csv`, `paper/results/e9d_v3_heldout_comparison.csv`, and a note committed |
 | T2 | Verify the TSA29 portfolio's admissibility by independent strict replay, rank it over tapes 601 to 620, and confirm on tapes 701 to 730 | `paper/results/tsa29_admissibility.csv`, `tsa29_ranking.csv`, `tsa29_confirmation.csv`, and a note committed |
 | T3 | Consolidate the evidence: final numbers, verification residuals, feasibility, rankings, cost, limitations | `notes/reference/e9d-corrected-evidence.md` committed |
-| T4 | Replace the manuscript's pilot numbers and claims from T3 | the manuscript cites only verified outputs; no new experiment is run |
+| T4 | Prepare the manuscript update sheet: every number and claim to replace, with its verified source | `notes/reference/manuscript-update-sheet.md` is committed; the manuscript itself is edited by the author, because the standing instruction is not to rewrite it |
 | T5 | Merge decision on WS4 pull request #1495 | the maintainer merges it, or records a decision; the paper cites the revision the evidence was made at |
 | T6 | Author sign-off and submission package | Phase 4 closes and Phase 5 starts |
 
@@ -60,6 +60,8 @@ Each task closes when its exit criterion is met. A closed task creates no furthe
 | D3 Author sign-off | author | Phase 5 cannot start |
 
 Nothing else blocks. No task waits on a new diagnostic, a new gate, or a new handoff.
+
+Amendment 2026-12-17: T4 no longer edits the manuscript. The standing instruction is not to rewrite it, so T4 produces the update sheet and the edit belongs to the author, inside T6.
 
 ## Stop rule
 

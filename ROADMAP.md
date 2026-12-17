@@ -225,7 +225,7 @@ Goal: complete the EMS research article evaluation and independent review. Prior
     - [x] T1 Rank the corrected TSA23 portfolio and evaluate the selection on fresh tapes 501-530 (#44)
     - [x] T2 TSA29 confirmation on the nested subset, tapes 601-620 and 701-730 (#45)
   - [ ] E6 Archive reproducible results and rebuild the EMS manuscript
-    - [ ] T3 Consolidate the corrected evidence in `notes/reference/e9d-corrected-evidence.md` (#46)
+    - [x] T3 Consolidate the corrected evidence in `notes/reference/e9d-corrected-evidence.md` (#46)
     - [ ] T4 Replace the manuscript's pilot numbers and claims from the verified evidence (#47)
   - [ ] T5 Merge decision on ws4 pull request #1495 (#48)
   - [ ] T6 Author sign-off and submission package (#49)
