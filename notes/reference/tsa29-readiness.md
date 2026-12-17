@@ -7,43 +7,89 @@ Gate evidence: `notes/reference/e9d-treatment-eligibility-gate.md`
 
 ## Status
 
-**TSA29 confirmation has not started.** The instance is a DataLad-managed dataset. Git-annex pointers are normal; their presence does not establish that data are unavailable. The required files have not yet been shown to be retrieved and verified in this environment. One recorded checksum differs from the current XML. No TSA29 run, schedule,
-or tape is claimed anywhere in this project.
+**The inputs are retrieved and verified, the instance is qualified, and the confirmation protocol
+is frozen. Candidate generation and the confirmation runs have not started.** No TSA29 schedule,
+ranking, or tape result is claimed.
 
-## Instance
+## Retrieval, through the local FEMIC DataLad hierarchy
 
-| Item | Value |
+The instance lives at `external/femic-tsa29-instance` in the local FEMIC clone. `datalad status`
+reports a clean working tree; the annex holds 217 local keys and 9.56 GB.
+
+| File | Size | Verification |
+| --- | --- | --- |
+| `output/patchworks_tsa29_validated/fragments/fragments.shp` | 583,443,688 bytes | MD5 `c2feb018b3823dbc03f55cd9bea7920f`, equal to its annex key `MD5E-s583443688--c2feb018b3823dbc03f55cd9bea7920f.shp` |
+| `output/patchworks_tsa29_validated/fragments/fragments.dbf` | 186,078,099 bytes | MD5 `41ae99a8e48903463785420aeffa29cd`, equal to its annex key |
+| `models/tsa29_patchworks_model/blocks/blocks.shp` | 583,443,688 bytes | MD5 `bba4a63735148f736d64c5ea53118c53`, equal to its annex key |
+
+The fragments are real geometry in the working tree, not pointers; the pointers seen on GitHub are
+the thin-repo representation of the same annex content.
+
+## The compiled dataset is reused, not rebuilt
+
+The existing validated build carries its own provenance record: its manifest lists
+`forestmodel.xml` with SHA-256 `d70d69124864b2abf35c492d05c821e46b6b75ddf3a7c7dc76af869993d76d5a`,
+which is the hash of the model the instance repository ships today, and
+`fragments_tsa29_full.parquet` with SHA-256 `0a5a6a249d11b4d27d7aedb2e973e09a7b624ce92e7c006c6551a94397784085`.
+No TIPSY rebuild was attempted, because the compiled output already matches the validated model.
+
+## The checksum discrepancy, resolved against the revision history
+
+`metadata/large_artifacts.sha256` records `b03a5568e91f9bbcbe4c555bac9200bedb2f9f0536e76e6964b28a89fb6923d1`
+for the model XML. The history explains it:
+
+| Revision | What the path held |
 | --- | --- |
-| Repository | `UBC-FRESH/femic-tsa29-instance`, public, default branch `main` |
-| Release | `v1.0.0-alpha1`, published 2026-06-07, no release assets |
-| Provenance, from its README | FEMIC source repo `https://github.com/UBC-FRESH/femic`; published snapshot source commit `b072025`; snapshot date 2026-04-03 |
-| TSR material | `config/tsr/` carries the source-layer recipe, the net-down recipe and audit, the reconstructed audit, and the locked THLB chain ledger |
-| Model | `output/patchworks_tsa29_validated/forestmodel.xml`, 422,918 bytes, a Patchworks `ForestModel` export with `horizon="300"` |
-| Inputs present in git | `data/03_input-tsa29.csv`, `data/04_output-tsa29.csv`, `data/tipsy_curves_tsa29.csv`, `data/vdyp_lyr-tsa29.feather`, `data/vdyp_ply-tsa29.feather`, `data/model_input_bundle/` |
+| `ccdb50e`, 2026-04-03, the manifest's last update | an annex pointer to `MD5E-s1632626--8bb793a91698ec97bba84e316295566b.xml`, a 1,632,626-byte model |
+| `1ca285b`, 2026-05-11, "P69.2b rebuild TSA29 Patchworks package from row23 THLB" | the current inline 422,918-byte model, SHA-256 `d70d69124864b2abf35c492d05c821e46b6b75ddf3a7c7dc76af869993d76d5a` |
 
-## What blocks qualification
+The model was rebuilt after the manifest was written, and the manifest was not updated. **The
+manifest is stale, not the file.** The manifest was not changed here; that is the instance
+maintainer's to update.
 
-1. **The fragment and block geometry is externalized.** `output/patchworks_tsa29_validated/fragments/fragments.{shp,dbf,shx}` and `data/shp/tsa29.shp/stands.*` are git-annex pointers of 65 to 69 bytes. The fragments README says to retrieve the validated bundle "through the shared FEMIC data access workflow" and records a reference hash in `metadata/large_artifacts.sha256`. No attempted DataLad retrieval or actual retrieval error is documented here; investigate the existing local FEMIC datasets and configured annex remotes before declaring a blocker.
-2. **The supported rebuild path needs a Windows executable.** The README's active rebuild path is `data/03_input-tsa29.csv` through unattended BTC (`TIPSYbtc.exe /TSR`) to `data/04_output-tsa29.csv`. No compiled runtime bundle is published, unlike the TSA23 release the E9 experiments used.
-3. **A provenance record does not match its file.** `metadata/large_artifacts.sha256` records `b03a5568e91f9bbcbe4c555bac9200bedb2f9f0536e76e6964b28a89fb6923d1` for `output/patchworks_tsa29_validated/forestmodel.xml`. The committed file hashes to `d70d69124864b2abf35c492d05c821e46b6b75ddf3a7c7dc76af869993d76d5a`. The manifest was last updated in `ccdb50e` on 2026-04-03; the XML was last changed in `1ca285b` on 2026-05-11. Either the manifest is stale or the file changed after it was written; the instance owner has to say which.
+## Qualification
 
-## Preconditions for confirmation
+`experiments/scripts/qualify_instance.py` records both the full instance and the nested subset.
 
-| Precondition | State |
-| --- | --- |
-| Optimizer prediction agrees with an independent strict full replay | **Verified on TSA23**: product accounts 0.0 over 453 cells, feature accounts 0.0 over 2,449 cells, treatment areas 5.1e-06 ha, final state 0 over 1,797 fragments, for an archived schedule and for the corrected optimizer's own output (`scripts/verify_chain_parity.py` in WS4) |
-| Instance qualified: public provenance, compiled dataset, accounts and geometry checked | **Not met**: retrieval and compilation not yet verified; one hash mismatch |
-| Justified, documented disturbance scenario | **Not started**: the TSA23 scenario is the engine's default and is labelled a hypothetical stress test; a TSA29 scenario would need its own justification |
-| Software revision, candidate-generation protocol, ranking rules and confirmation seeds frozen | Protocol frozen in `experiments/configs/e9d_corrected_protocol.yaml`; the TSA29 revision and confirmation seeds are frozen when the instance is qualified, and must be distinct from the TSA23 sets 301-320, 401-430 and 501-530 |
+| Item | Full instance | Nested subset |
+| --- | --- | --- |
+| Fragments | 646,031 | 1,554 |
+| Unique blocks | 421,945 | 1,000 |
+| Total area (ha) | 3,785,992.1 | not recorded separately |
+| Managed area (ha) | 1,218,310.5 | 4,355.6 |
+| Managed area eligible now (ha) | 410,294.7 | 1,578.2 |
+| Treatments | clear-cut only, 210 keys, one window each, ages 70 to 1,000, retention 0, no relative ages | same |
+| Topology | 28,943 edges, all inside the dataset, covering 9,720 blocks, 2.3 percent of them | 2,862 induced edges, covering every block of the subset |
 
-## What to do when the data becomes available
+Two observations are recorded rather than resolved: the topology covers only 2.3 percent of the
+full instance's blocks, which is why the protocol runs on a nested subset; and the managed area
+computed from the tracks that offer a treatment, 1,218,310.5 ha, differs from the 1,660,053 ha the
+instance inventory records, which needs the instance maintainer's definition.
 
-1. Retrieve the fragment and block geometry through the documented data access workflow and verify it against `metadata/large_artifacts.sha256`, after the instance owner resolves the hash mismatch on the model XML.
-2. Compile the dataset, and record fragments, unique blocks, edges, treatments, eligible options, periods, managed area and enabled accounts.
-3. Check the area denominators, the topology and the time windows independently.
-4. Re-run `scripts/verify_chain_parity.py` on the compiled instance under the strict policy; confirmation starts only when the residuals are zero.
-5. Freeze the revision, the protocol, the ranking rules and the confirmation seeds, then run the candidate generation and the confirmation.
+## Precondition: the optimizer agrees with the strict full replay
 
+`scripts/verify_chain_parity.py` on the nested subset, under all three policies:
+
+| Metric | Cells | Largest difference |
+| --- | --- | --- |
+| Product accounts | 3 | 0.0 |
+| Feature accounts | 1,254 | 0.0 |
+| Treatment areas | 11 | 3.6e-06 ha |
+| Final state | 1,554 fragments | 0 |
+
+## Frozen protocol
+
+`experiments/configs/tsa29_confirmation_protocol.yaml` freezes the software branch, the instance
+and subset, the candidate-generation settings, the admissibility rule, the ranking objectives, and
+the tapes: training 601 to 620 and confirmation 701 to 730, distinct from every TSA23 set.
+
+## What remains
+
+1. Candidate generation on the nested subset, and the admissibility replay of every candidate.
+2. The training ensemble and the ranking over the admissible set.
+3. The confirmation on the fresh tapes.
+4. The disturbance scenario stays the engine's default fire regime, labelled a hypothetical stress
+   test; a calibrated TSA29 scenario is not claimed.
 
 ## Immediate action (2026-12-17)
 

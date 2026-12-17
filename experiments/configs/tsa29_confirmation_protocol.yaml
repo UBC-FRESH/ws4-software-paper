@@ -1,0 +1,69 @@
+# TSA29 confirmation protocol
+
+Status: frozen before any tape of this protocol was scored
+Date: 2026-12-17
+Task: P4.3 (#36), parent #5, branch `feature/p4-internal-review`
+Precondition evidence: `notes/reference/tsa29-readiness.md`, `paper/results/tsa29_subset1000_chain_parity.csv`
+
+## Software
+
+| Item | Value |
+| --- | --- |
+| WS4 branch | `issue-1439-age-aware-treatments`, draft pull request #1495 |
+| Commit the runs were made at | recorded in `experiments/instances.lock.yaml` |
+| Eligibility policy | `strict`; `block` stays available and is not used |
+
+## Instance
+
+| Item | Value |
+| --- | --- |
+| Compiled dataset | the validated `compiled_tsa29` build, whose manifest records `forestmodel.xml` with SHA-256 `d70d69124864b2abf35c492d05c821e46b6b75ddf3a7c7dc76af869993d76d5a`, the hash of the model the instance repository ships today |
+| Fragment geometry | `output/patchworks_tsa29_validated/fragments/fragments.shp`, 583,443,688 bytes, retrieved through the local FEMIC DataLad hierarchy and verified against its annex key |
+| Nested subset | 1,000 blocks and 1,554 fragments, built by a deterministic breadth-first neighbourhood of the topology from ascending seed identifiers, with the induced graph |
+| Qualification records | `paper/results/tsa29_qualification.json`, `paper/results/tsa29_subset1000_qualification.json` |
+
+## Candidate generation
+
+| Item | Value |
+| --- | --- |
+| Levels | 0.6, 0.8, 1.0, 1.2 times the decadal reference of the no-action replay |
+| Spatial regimes | `open`, and a 40 ha maximum opening with a ten-year green-up |
+| Optimizer seeds | 42 and 7 |
+| Optimizer budget | 20,000 iterations, 00:05:00 wall clock, 4 threads |
+| Action set | clear-cut rows only |
+| Band | every decade within plus or minus 5 percent of the level times the reference |
+
+## Admissibility
+
+A candidate is admissible when an independent strict replay shows every decade inside its band and,
+for a constrained candidate, zero opening and zero green-up violations on the blocks the replay
+actually treated.
+
+## Ranking and tapes
+
+| Item | Value |
+| --- | --- |
+| H0 | first-decade harvested volume of the strict conventional replay |
+| H1 | mean harvested volume over the training tapes, lower-tail CVaR at alpha 0.2 as the tie-break |
+| Selection | the top of each ranking; when they agree, the top two H1 schedules |
+| Training tapes | 601 to 620 |
+| Confirmation tapes | 701 to 730 |
+
+The tape sets are distinct from every TSA23 set (301-320, 401-430, 501-530).
+
+## Preconditions, all met before scoring
+
+1. The optimizer's per-block prediction agrees with an independent strict full replay on this
+   instance: product accounts 0.0 over 3 cells, feature accounts 0.0 over 1,254 cells, treatment
+   areas 3.6e-06 ha, final state 0 over 1,554 fragments, under the strict, legacy, and whole-block
+   policies.
+2. The instance is qualified: public provenance, compiled dataset, and independently checked
+   accounts, geometry and time windows.
+3. The disturbance scenario is the engine's default fire regime, labelled a hypothetical stress
+   test. It is not a calibrated ecological projection for TSA29, and no claim is made that it is.
+
+## Reporting rules
+
+- Constrained and unconstrained regimes are reported separately as well as together.
+- A null result is reported as a null result.
+- No target, band, regime, or tape is changed after scoring.
