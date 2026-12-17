@@ -1,0 +1,11 @@
+run_id,arm,tape,status,legacy_output,archived_output,accounts_compared,max_abs_difference
+L060-open-s42-train-seed301-legacy,L060-open-s42,301,ok,e9d_train_L060-open-s42_301_legacy,e9d_train_L060-open-s42_301,33,0.0
+L060-open-s42-train-seed302-legacy,L060-open-s42,302,ok,e9d_train_L060-open-s42_302_legacy,e9d_train_L060-open-s42_302,33,0.0
+L060-open-s42-train-seed303-legacy,L060-open-s42,303,ok,e9d_train_L060-open-s42_303_legacy,e9d_train_L060-open-s42_303,33,0.0
+L060-open-s42-train-seed304-legacy,L060-open-s42,304,ok,e9d_train_L060-open-s42_304_legacy,e9d_train_L060-open-s42_304,33,0.0
+L060-open-s42-train-seed305-legacy,L060-open-s42,305,ok,e9d_train_L060-open-s42_305_legacy,e9d_train_L060-open-s42_305,33,0.0
+L120-open-s42-train-seed301-legacy,L120-open-s42,301,ok,e9d_train_L120-open-s42_301_legacy,e9d_train_L120-open-s42_301,30,0.0
+L120-open-s42-train-seed302-legacy,L120-open-s42,302,ok,e9d_train_L120-open-s42_302_legacy,e9d_train_L120-open-s42_302,30,0.0
+L120-open-s42-train-seed303-legacy,L120-open-s42,303,ok,e9d_train_L120-open-s42_303_legacy,e9d_train_L120-open-s42_303,30,0.0
+L120-open-s42-train-seed304-legacy,L120-open-s42,304,ok,e9d_train_L120-open-s42_304_legacy,e9d_train_L120-open-s42_304,30,0.0
+L120-open-s42-train-seed305-legacy,L120-open-s42,305,ok,e9d_train_L120-open-s42_305_legacy,e9d_train_L120-open-s42_305,30,0.0

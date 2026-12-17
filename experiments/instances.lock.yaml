@@ -1,0 +1,132 @@
+# WS4 EMS milestone: pinned inputs and configuration
+
+Status: frozen for the first experimental milestone (E0 plus a minimum viable E9 hybrid workflow)
+Date: 2026-12-15
+Task: P4.3 (#36), parent #5, PR #38, branch `feature/p4-internal-review`
+Protocol: `notes/ems-simulation-plan.md` (E0, E9c, E9d-hybrid)
+
+Every input below is pinned by a tag or commit and, where it is a file, by a SHA-256 recorded when
+the run was made. Nothing in this file was downloaded into the paper repository.
+
+## Software
+
+| Item | Value |
+| --- | --- |
+| WS4 revision, conventional work | `884876971c3d5cf5116d8dab937063ea615500f7`, which the subset, the harvest reference, the three schedules and the conventional replays were made at |
+| WS4 revision, process lanes | `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42`, the integration of pull requests #1487, #1489, #1490, #1492 and #1494 on top of that revision; not merged when the runs were made |
+| Fuel-cache defect | `UBC-FRESH/ws4#1493`: the fire fuel cache was keyed by frame identity and could return stale fuel, which silently removed a year of ignitions. The process lanes were re-run after the fix, and the reproduction at the previous revision is kept for comparison |
+| Package version string | `0.2.0` |
+| Install source | `git archive` of the pinned commit, installed into a fresh virtual environment |
+| Python | 3.12.3 |
+| numpy / pandas / pyarrow | 2.5.5 / 3.1.2 / 26.0.1 |
+| scipy / numba / networkx | 1.18.1 / 0.68.1 / 3.7 |
+| WS4 final merged main, not the execution pin | `0274027af77a5af7682bf6a4e516ed330139b18c` (five PR merges on 2026-12-15; combined CI and tree equivalence remain to be checked) |
+| Exact execution revision availability | GitHub could not resolve `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42` during manuscript audit; publish that commit and compare Git trees before treating main as equivalent. |
+| Why the integration revision | It carries the named burned-area measures (#1487), harvested-volume accounting from the compiled treatment and product definitions (#1489), documented FWI inputs for the fire-behaviour path (#1490), the restart export (#1492), and the fuel-cache fix (#1494). The dashboard is green on the integration branch |
+| If a pull request changes | The process lanes have to be re-run; this row records the exact commit the numbers came from |
+| WS4 revision, strict eligibility runs | `acd829d0`, branch `issue-1439-age-aware-treatments` (draft pull request #1495), which the 320 strict training runs, the 60 strict held-out runs, the 10 legacy parity runs, the 32 paired conventional replays, and the portfolio regeneration were made at. It is the merged revision `0274027af77a5af7682bf6a4e516ed330139b18c` plus the age-aware treatment resolution of `UBC-FRESH/ws4#1439`. The corrected portfolio, its admissibility replay, the 320 training runs, the 60 fresh-tape runs, and every TSA29 run were made on the same branch between `12e9f8cd` and `6d241388`. Those commits differ only in the verification script, four typed-return annotations, and the refreshed notebooks, so the library behaviour is identical across them. CI is green on `6d241388` |
+| Legacy parity | The corrected engine under `--treatment-eligibility legacy` reproduces the archived permissive runs exactly: 315 account cells across 10 process runs and every product and feature account of the 16 conventional replays, largest difference 0.0 |
+
+## Public data
+
+| Item | Value |
+| --- | --- |
+| Instance | `UBC-FRESH/femic-tsa23-instance` |
+| Release | `data-2026-10-21`, published 2026-10-21T01:12:29Z |
+| Asset | `tsa23-runtime-bundle-2026-10-21.tar.gz`, 89,019,661 bytes |
+| SHA-256 | `d7d6a2ae3ac4b17bdb27c2d25f55ed7e36d1893b20b131e1e3496965c642b775`, verified against the published `.sha256` |
+| FEMIC parent | `cc09aac39377d83f2df1bbed936fdf4afaf24694` |
+| Gitlink | `external/femic-tsa23-instance` at `83ddbfd0bdad53de5d85dfc40d54a869ba882555` |
+| Local inventory before download | The FEMIC clone's `external/` checkout does not contain `femic-tsa23-instance`; a separate non-git `tsa23-tsr-instance` working directory exists and is not the public instance. The public bundle was therefore downloaded once and verified |
+
+## Base dataset and topology
+
+| Item | Value |
+| --- | --- |
+| Base dataset | `runtime/ws4/compiled_ft_econ`, schema 0.1 |
+| Size | 168,405 fragments, 168,405 block rows, 988,816 ha |
+| Why this one | It is the conventional account set. `compiled_fb_haz` adds `feature.FuelHazard` and `product.FuelBreakCost`; `compiled_sf` adds those and `product.SurfaceFuelCost` |
+| Treatments available | `CC` 84,078 and `FT` 100,388 |
+| Topology | `runtime/ws4/topology_tsa23.csv`, 410,823 edges, SHA-256 `7bb55b9ac2db08a9db2f12070321cc10cec38a50f446d307ee9da6e6468005d6` |
+| Manifest SHA-256 | `671ad7faf71677e17a8aa9030402b64bcdf6196ed825a24624dfdf558ab448ff` |
+
+## Subset
+
+| Item | Value |
+| --- | --- |
+| Rule | Breadth-first neighbourhood over the instance topology from the smallest block identifier with at least four neighbours, kept until 1,000 blocks |
+| Builder | `experiments/scripts/build_subset.py` |
+| Result | 1,000 unique block identifiers, 1,797 block rows, 1,797 fragments, 12,850.1 ha, 3,496 induced edges |
+| Managed area | 8,633.9 ha |
+| Track-scoped tables | 3,219 tracks, 4,016 treatments, 62,272 features, 73,430 products, 7,602 curves, 3,219 strata, 1,797 groups. These are filtered as well as the block-scoped tables. A build that filtered only fragments and blocks left the whole estate's 143,258 tracks and 2.9 M feature rows in place, and a one-year process run on 100 blocks then did not finish in 600 s; with the track-scoped tables filtered the same run takes 2.13 s |
+| Manifest | Copied verbatim from the base dataset, so its SHA-256 equals the base manifest. It names tables and options only and carries no counts, so nothing in it is stale |
+| Validation | `ws4 validate` reports the subset valid |
+| SHA-256 | fragments `a09943c96a4eb611c8287ed55e20a69745a0646cf8b3f63fe6a9baf2d7a387c6`, blocks `a6460ad7ab0ac5554775c98bf4961fc920def42994cf25c2cba6afb6ad658db5`, topology `fef700246cab564b6a22158b60a42d6ec60fb7bdfbbb93455f5fd854a8b80baa` |
+| Schedule provenance | The three schedules were optimised against an earlier build of this subset that carried the unfiltered track-scoped tables. Each was replayed on the pinned subset above and returned decadal harvest identical to three decimal places, so the optimisation input and the evaluation input differ only in tables the conventional replay does not read |
+
+## Harvest reference
+
+The public bundle ships fuel-treatment targets only, so it carries no conventional timber target. The
+pilot reference is therefore derived from the subset itself:
+
+- Rule: the increase in `feature.Yield.managed.Total` between offset 0 and offset 9 of the
+  no-action replay, computed by `experiments/scripts/build_targets.py`.
+- Value: 89,457 m3 per decade, a mean annual increment of 8,945.7 m3.
+- Wording caveat: the `notes` string in `targets_s3_low.yaml` says "within 5 percent of the
+  decadal reference" while that arm's band is centred on 0.8 of the reference. The numeric band is
+  authoritative. The string was left unchanged so that the tracked configuration is exactly the
+  file that produced the schedules.
+- Status: a pilot reference, not the estate's documented target. The plan requires the estate target
+  for confirmatory runs, and the provenance difference between this bundle and the earlier TSR
+  replay has not been reconciled.
+
+## Arms
+
+| Arm | Targets | Spatial rules | Schedule SHA-256 |
+| --- | --- | --- | --- |
+| C0 control | none | none | `a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89` |
+| S1 timber | band within 5 percent of 89,457 m3 | none | `14e030a96e8450c2902e1f4b88ec04df58f0bde26f0163d4a26126e326513912` |
+| S2 spatial | the same band | 40 ha maximum opening, ten-year green-up, repair | `7ec017e5caf55d9197c5ff5a620295f43767f798c7b7461a0e6fa9ce8befd14d` |
+| S3 low harvest | band at 0.8 of the reference | the same rules | `bb9a59e244cb807ea4d58b967a08dceef29beb936d7f559b76efeadd627b4117` |
+
+Schedule horizon: 30 years, three decadal periods, which is what the conventional optimiser solved.
+Process horizon: 10 years, the first decadal period of each schedule. Seeds 301 to 305, common to every
+arm. The shorter process horizon is a cost decision recorded with the measured run times in the
+evidence report, not a property of the schedules.
+
+Lanes: `experiments/run_matrix.csv` plans three lanes over the same subset, schedules, topology,
+horizon and seeds.
+
+| Lane | Extra flags | What it answers |
+| --- | --- | --- |
+| `fire` | none | the default fire regime |
+| `nofire` | `--ignition-rate 0` | the schedules without disturbance, where the process path's harvested volume must equal the conventional replay |
+| `behaviour` | `--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3` | the documented fire-weather parameterization of the instance |
+
+## Reproducibility gate
+
+The 440 process runs were made at a pre-merge integration revision. The merged `main` carries the
+same tree, so the runs stand and were not repeated.
+
+| Item | Value |
+| --- | --- |
+| Execution revision | `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42`, published as the branch `e9d-hybrid-tested-20261215` in `UBC-FRESH/ws4` |
+| Merged revision | `0274027af77a5af7682bf6a4e516ed330139b18c`, the merge of pull request #1494 into `main` |
+| Execution tree | `7bc9b3d3e429e4fc50fdad37f7055354d20ffeec` |
+| Merged tree | `7bc9b3d3e429e4fc50fdad37f7055354d20ffeec` |
+| Difference | `git diff --stat b590aec3 0274027` is empty |
+| Integrated CI | run 49658489832 (`CI`) and run 49658489968 (`Docs`), both `success` on `0274027` |
+
+## Superseded lanes
+
+The first process runs of this milestone were made before the LANDIS area-scaling defect
+(`UBC-FRESH/ws4#1485`) was fixed, and the second set before the account names and the
+harvested-volume accounting changed. Both are kept for audit in `experiments/superseded/` and
+`paper/results/superseded/`, and neither is the milestone's result.
+
+| Item | Value |
+| --- | --- |
+| First set | `884876971c3d5cf5116d8dab937063ea615500f7`, before #1485 |
+| Second set | `07054c10b92029490f35b26b73df62f09b5130b2`, the merge of #1486 |
+| Third set | `680c27004d2308b1f6064a291e74d1d751c38a8f`, the integration without the fuel-cache fix; its behaviour lane lost a year of ignitions in some runs |
+| Reported set | `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42`, the integration with #1487, #1489, #1490, #1492 and #1494 |

@@ -1,0 +1,44 @@
+{
+  "account_groups": [
+    "_ALL_",
+    "_MANAGED_",
+    "_UNMANAGED_"
+  ],
+  "accounts": 117,
+  "accounts_carry_weights_not_areas": true,
+  "age_max": 553,
+  "age_min": 0,
+  "dataset": "compiled_tsa29",
+  "fragments": 646031,
+  "managed_area_accounts": 1,
+  "managed_area_eligible_now_ha": 410294.728,
+  "managed_area_ha": 1218310.466,
+  "product_labels": [
+    "product.HarvestedVolume.managed.Total.CC",
+    "product.Treated.managed.CC",
+    "product.Yield.managed.Total"
+  ],
+  "relative_column": false,
+  "retain_values": [
+    0
+  ],
+  "strata_rows": 524,
+  "topology_blocks_covered": 9720,
+  "topology_coverage_of_blocks": 0.023,
+  "topology_edges": 28943,
+  "topology_edges_inside_dataset": 28943,
+  "total_area_ha": 3785992.133,
+  "treatment_keys": 210,
+  "treatment_labels": [
+    "CC"
+  ],
+  "treatment_rows": 210,
+  "unique_blocks": 421945,
+  "unique_tracks": 520,
+  "unmanaged_area_accounts": 1,
+  "window_begin_min": 70,
+  "window_end_max": 1000,
+  "windows_per_key": [
+    1
+  ]
+}

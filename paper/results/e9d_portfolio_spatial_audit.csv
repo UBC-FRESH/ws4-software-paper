@@ -1,0 +1,17 @@
+candidate,spatial_regime,max_opening_ha,min_green_up_years,filtered_available,filtered_years_with_harvest,filtered_blocks_harvested,filtered_opening_violations,filtered_green_up_violations,filtered_largest_same_year_block_area_ha,optimizer_available,optimizer_years_with_harvest,optimizer_blocks_harvested,optimizer_opening_violations,optimizer_green_up_violations,optimizer_largest_same_year_block_area_ha
+L060-open-s42,open,40.0,10,True,30,95,6,18,115.285,True,30,119,9,36,161.189
+L060-open-s7,open,40.0,10,True,26,81,9,14,101.052,True,28,109,13,25,196.734
+L060-spatial-s42,spatial,40.0,10,True,29,122,0,0,83.412,True,29,144,0,0,106.483
+L060-spatial-s7,spatial,40.0,10,True,29,116,0,0,99.157,True,30,142,0,0,103.776
+L080-open-s42,open,40.0,10,True,29,119,7,29,98.344,True,29,142,10,43,174.679
+L080-open-s7,open,40.0,10,True,28,122,5,25,332.348,True,30,153,10,49,410.463
+L080-spatial-s42,spatial,40.0,10,True,30,150,0,0,120.631,True,30,169,0,0,120.631
+L080-spatial-s7,spatial,40.0,10,True,29,153,0,0,119.899,True,29,172,0,0,155.514
+L100-open-s42,open,40.0,10,True,30,160,11,40,148.565,True,30,191,17,68,241.015
+L100-open-s7,open,40.0,10,True,30,163,7,47,313.135,True,30,202,13,93,404.267
+L100-spatial-s42,spatial,40.0,10,True,30,208,0,0,161.834,True,30,239,0,0,161.834
+L100-spatial-s7,spatial,40.0,10,True,29,195,0,0,162.246,True,30,228,0,0,176.524
+L120-open-s42,open,40.0,10,True,30,186,12,59,159.712,True,30,235,20,118,264.895
+L120-open-s7,open,40.0,10,True,30,178,12,66,362.27,True,30,228,20,125,373.668
+L120-spatial-s42,spatial,40.0,10,True,30,234,0,0,184.943,True,30,257,0,0,184.943
+L120-spatial-s7,spatial,40.0,10,True,30,238,0,0,167.204,True,30,271,0,0,208.761

@@ -1,0 +1,17 @@
+candidate,level,spatial,seed,clear_cut_rows,decade1_m3,decade2_m3,decade3_m3,band_m3,feasible,distinct,accepted,schedule,schedule_sha256,replay
+L060-open-s42,0.6,open,42,95,53166.5,53138.2,54680.4,53674.2,True,True,True,sched_L060-open-s42.csv,9e8c9ade9444b85515a4d34f33d9aa4bc30771038728a470a1f654a4ad8b99fa,portfolio_replay_L060-open-s42
+L060-open-s7,0.6,open,7,81,51490.6,53665.5,55866.9,53674.2,True,True,True,sched_L060-open-s7.csv,3843ce5b0c0241b3f4f21d1402759bd4c94790ae93927e56f7cf439d2bb482e2,portfolio_replay_L060-open-s7
+L060-spatial-s42,0.6,spatial,42,122,51478.6,55482.8,53928.9,53674.2,True,True,True,sched_L060-spatial-s42.csv,5cb7b0c40f3bea3717a825c78a9f13a062b4ef06053398558122b674188db2b8,portfolio_replay_L060-spatial-s42
+L060-spatial-s7,0.6,spatial,7,116,51770.2,51463.1,52231.7,53674.2,True,True,True,sched_L060-spatial-s7.csv,f152f38474453baa8416449f9270c5369e0090b82cf4841edcda383ba6672d17,portfolio_replay_L060-spatial-s7
+L080-open-s42,0.8,open,42,119,68343.6,72268.6,68620.0,71565.6,True,True,True,sched_L080-open-s42.csv,db487d6aa853e3105d612863a64574f44780c8f58382d339869beca086e44269,portfolio_replay_L080-open-s42
+L080-open-s7,0.8,open,7,122,68912.1,68902.1,68774.3,71565.6,True,True,True,sched_L080-open-s7.csv,aa7aec661c0f99a365faf2ab7718b2d728b232fe8405ba88a2955dc37a081b8b,portfolio_replay_L080-open-s7
+L080-spatial-s42,0.8,spatial,42,150,68630.1,68501.2,71491.3,71565.6,True,True,True,sched_L080-spatial-s42.csv,bb9a59e244cb807ea4d58b967a08dceef29beb936d7f559b76efeadd627b4117,portfolio_replay_L080-spatial-s42
+L080-spatial-s7,0.8,spatial,7,153,71971.5,68262.8,68740.5,71565.6,True,True,True,sched_L080-spatial-s7.csv,c72a4fe3c7dbb23d22be6d68009c75ddfbc681d44b05a89b6d867597111e0401,portfolio_replay_L080-spatial-s7
+L100-open-s42,1.0,open,42,160,90797.4,88960.6,92309.0,89457.0,True,True,True,sched_L100-open-s42.csv,14e030a96e8450c2902e1f4b88ec04df58f0bde26f0163d4a26126e326513912,portfolio_replay_L100-open-s42
+L100-open-s7,1.0,open,7,163,85812.4,86833.6,86362.3,89457.0,True,True,True,sched_L100-open-s7.csv,5b0de5920c2a3bd1bffafa08c634c2b1e5b770de9de871d49ca9a3c2e794dfbb,portfolio_replay_L100-open-s7
+L100-spatial-s42,1.0,spatial,42,208,85956.0,85071.6,87952.8,89457.0,True,True,True,sched_L100-spatial-s42.csv,7ec017e5caf55d9197c5ff5a620295f43767f798c7b7461a0e6fa9ce8befd14d,portfolio_replay_L100-spatial-s42
+L100-spatial-s7,1.0,spatial,7,195,87797.4,85620.7,86403.1,89457.0,True,True,True,sched_L100-spatial-s7.csv,63ab4cf68e5c3ae228857de0ad2ccd117e9c1a1f1f120de7b2acbd6f0806429c,portfolio_replay_L100-spatial-s7
+L120-open-s42,1.2,open,42,186,103524.4,105216.2,103977.9,107348.4,True,True,True,sched_L120-open-s42.csv,8157b4085041b27b801d9191fdb0eadd9f08fcaa27204cddade86ba4d4f6a80f,portfolio_replay_L120-open-s42
+L120-open-s7,1.2,open,7,178,102484.2,102098.1,102310.7,107348.4,True,True,True,sched_L120-open-s7.csv,c83320eb6c58e2eb1d39195a274f4e655a5ef93fe2cb23ab7b4b8a2cf6680b9a,portfolio_replay_L120-open-s7
+L120-spatial-s42,1.2,spatial,42,234,102333.5,103570.2,102166.8,107348.4,True,True,True,sched_L120-spatial-s42.csv,4cd4d64f9addc51cad7cdb3a27a1b0d08fb81b118d490f70a0611c147f0d7750,portfolio_replay_L120-spatial-s42
+L120-spatial-s7,1.2,spatial,7,238,102717.6,102224.6,104963.3,107348.4,True,True,True,sched_L120-spatial-s7.csv,1f86b9faa50d324e60833943ba330faa8e5172934d01997b44a8ffc347b47676,portfolio_replay_L120-spatial-s7
