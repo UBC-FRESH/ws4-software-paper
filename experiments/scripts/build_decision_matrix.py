@@ -77,6 +77,11 @@ def main() -> None:
         help="suffix for run identifiers and output directories, so a new plan never overwrites "
         "an archived run",
     )
+    parser.add_argument(
+        "--dataset",
+        default=DATASET,
+        help="compiled dataset directory name inside the runtime",
+    )
     args = parser.parse_args()
 
     manifest = read_manifest(args.portfolio)
@@ -107,9 +112,9 @@ def main() -> None:
                     "arm": candidate,
                     "seed": str(seed),
                     "years": str(YEARS),
-                    "dataset": DATASET,
+                    "dataset": args.dataset,
                     "schedule": f"{args.runtime_subdir}/{source.name}",
-                    "topology": f"{DATASET}/topology.csv",
+                    "topology": f"{args.dataset}/topology.csv",
                     "output": f"e9d_{args.phase}_{candidate}_{seed}{args.tag}",
                     "extra": "",
                 }

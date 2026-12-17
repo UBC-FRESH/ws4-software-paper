@@ -1,0 +1,17 @@
+candidate,spatial,band_m3,decade1_m3,decade2_m3,decade3_m3,decade1_deviation,decade2_deviation,decade3_deviation,decades_within_band,opening_violations,green_up_violations,spatial_enforced,spatial_ok,admissible
+L060-open-s42,open,16314.6,15842.0,15747.2,15907.5,-0.029,-0.0348,-0.025,True,5,14,False,True,True
+L060-open-s7,open,16314.6,16052.5,15611.2,16879.3,-0.0161,-0.0431,0.0346,True,5,7,False,True,True
+L060-spatial-s42,spatial,16314.6,16025.9,15532.1,16120.0,-0.0177,-0.048,-0.0119,True,0,0,True,True,True
+L060-spatial-s7,spatial,16314.6,16397.7,15529.5,16193.8,0.0051,-0.0481,-0.0074,True,0,0,True,True,True
+L080-open-s42,open,21752.8,20674.6,21628.7,22589.1,-0.0496,-0.0057,0.0384,True,6,22,False,True,True
+L080-open-s7,open,21752.8,21815.5,20841.4,22171.6,0.0029,-0.0419,0.0193,True,8,16,False,True,True
+L080-spatial-s42,spatial,21752.8,20842.7,20722.7,20734.0,-0.0418,-0.0474,-0.0468,True,0,0,True,True,True
+L080-spatial-s7,spatial,21752.8,21220.5,21071.2,20753.8,-0.0245,-0.0313,-0.0459,True,0,0,True,True,True
+L100-open-s42,open,27191.0,28046.8,28438.1,28414.8,0.0315,0.0459,0.045,True,5,42,False,True,True
+L100-open-s7,open,27191.0,28447.5,28510.8,28167.4,0.0462,0.0485,0.0359,True,11,24,False,True,True
+L100-spatial-s42,spatial,27191.0,25995.9,26236.7,25993.6,-0.044,-0.0351,-0.044,True,0,0,True,True,True
+L100-spatial-s7,spatial,27191.0,28537.8,25845.1,25935.9,0.0495,-0.0495,-0.0462,True,0,0,True,True,True
+L120-open-s42,open,32629.2,31317.0,31531.7,32720.7,-0.0402,-0.0336,0.0028,True,8,34,False,True,True
+L120-open-s7,open,32629.2,52533.7,33631.4,34159.5,0.61,0.0307,0.0469,False,5,30,False,True,False
+L120-spatial-s42,spatial,32629.2,31077.1,31412.2,31531.6,-0.0476,-0.0373,-0.0336,True,0,0,True,True,True
+L120-spatial-s7,spatial,32629.2,31451.1,31661.8,32360.5,-0.0361,-0.0296,-0.0082,True,0,0,True,True,True
