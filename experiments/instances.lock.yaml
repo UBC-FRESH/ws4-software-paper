@@ -130,3 +130,18 @@ harvested-volume accounting changed. Both are kept for audit in `experiments/sup
 | Second set | `07054c10b92029490f35b26b73df62f09b5130b2`, the merge of #1486 |
 | Third set | `680c27004d2308b1f6064a291e74d1d751c38a8f`, the integration without the fuel-cache fix; its behaviour lane lost a year of ignitions in some runs |
 | Reported set | `b590aec3fbf8b2b3f9a80d59cbb9ddbedfbcde42`, the integration with #1487, #1489, #1490, #1492 and #1494 |
+
+## Whole-block treatment eligibility correction
+
+Author-directed correction of the model semantics (WS4 #1498; `notes/handoff-block-eligibility.md`).
+
+| Item | Value |
+| --- | --- |
+| WS4 pull request | `UBC-FRESH/ws4#1499` |
+| WS4 revision | `4f7128044e4191d2db3edf273d6297758a8b9c9c`, tree `bcdfed1508414829ac33f4dee97b56b6c9b84bb0` |
+| TSA23 subset | pinned `subset_1000`, manifest.json SHA-256 `671ad7faf71677e17a8aa9030402b64bcdf6196ed825a24624dfdf558ab448ff` |
+| TSA29 subset | pinned `tsa29_subset_1000`, manifest.json SHA-256 `d61382371dc0fa67fafce2298798cbb4a4f478069299b0d84303b2ea41b75053` |
+| Protocol and outcome | `experiments/configs/block_eligibility_protocol.yaml` |
+| Evidence note | `notes/reference/block-eligibility-corrected-evidence.md` |
+| Outcome | no admissible schedule: 0 of 1,000 blocks operable for clear-cut on either subset; 16 candidate slots per subset empty and inadmissible; 32 archived schedules treat 0 ha and harvest 0 m3 |
+| Superseded outputs | every result under the former permissive or partial-block policies (`paper/results/e9d_*`, `experiments/portfolio`, `portfolio_v3`, `portfolio_tsa29`) is preserved unchanged and is historical evidence for those policies only, not confirmation of the intended model |

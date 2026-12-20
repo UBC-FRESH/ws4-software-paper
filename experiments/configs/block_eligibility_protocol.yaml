@@ -1,0 +1,38 @@
+# Whole-block treatment eligibility: corrected protocol and outcome
+
+Status: frozen; executed; no admissible schedule found
+Date: 2026-12-20
+Task: P4.3 (#36), author review #49, branch `feature/p4-scientific-rebuild`
+Handoff: `notes/handoff-block-eligibility.md`
+Evidence note: `notes/reference/block-eligibility-corrected-evidence.md`
+
+## Software
+
+| Item | Value |
+| --- | --- |
+| WS4 pull request | UBC-FRESH/ws4#1499 (issue #1498) |
+| WS4 revision | `4f7128044e4191d2db3edf273d6297758a8b9c9c`, tree `bcdfed1508414829ac33f4dee97b56b6c9b84bb0` |
+| Default semantics | whole-block intersection of the constituent fragments' treatment operability; nonstandard partial-block (`strict`) and last-row (`legacy`) modes are historical audit only |
+
+## Inputs, unchanged
+
+| Item | Value |
+| --- | --- |
+| TSA23 subset | pinned `subset_1000` build, manifest.json SHA-256 `671ad7faf71677e17a8aa9030402b64bcdf6196ed825a24624dfdf558ab448ff`; 1,000 blocks, 1,797 fragments, 12,850.059 ha |
+| TSA29 subset | pinned `tsa29_subset_1000` nested build, manifest.json SHA-256 `d61382371dc0fa67fafce2298798cbb4a4f478069299b0d84303b2ea41b75053`; 1,000 blocks, 1,554 fragments, 10,945.602 ha |
+| Old TSA23 portfolio | `experiments/portfolio/portfolio.csv`, SHA-256 `6ccaa17c6b03a6f0d64a49bebbbac76088023cee6cc373feab594339831d24ec` (archived policy experiment) |
+| Old TSA29 portfolio | `experiments/portfolio_tsa29/portfolio.csv`, SHA-256 `bcf0bc4d0b4514852ee36e83b5733e4b974d84e386cdfb331af91a8f020822f2` (archived policy experiment) |
+| Candidate slots | 4 reference multipliers (0.6, 0.8, 1.0, 1.2) x (unrestricted, 40-ha opening and ten-year green-up) x 2 optimizer seeds (7, 42), clear-cut, 30-year horizon, 20,000 iterations, five minutes, four threads, plus or minus 5 percent bands |
+
+## Seeds
+
+Not consumed: the feasible clear-cut set is empty on both subsets, so no screening, ranking,
+holdout or confirmation run was performed. The prior seed sets (301-320, 401-430, 501-530, 601-620,
+701-730) are untouched and remain reserved.
+
+## Outcome
+
+No admissible schedule on either subset: no block is operable for clear-cut at the base year
+(0 of 1,000 blocks on each), the corrected optimizer produces no clear-cut candidate chain, all 16
+candidate slots in every regime are empty, and the 32 archived schedules treat 0 ha and harvest
+0 m3. See the evidence note for the tables and reproduction commands.

@@ -216,7 +216,7 @@ Goal: complete the EMS research article evaluation and independent review. Prior
     - [x] TSA29 instance retrieved through the local FEMIC DataLad hierarchy, verified against its annex keys, and qualified on a nested subset (2026-12-17)
     - Deferred: reference, pilot, flagship and scale instances, and the public TSR crosswalk
   - [ ] E1 Verify fragment/block accounting, incremental evaluation and reference models
-    - [ ] Whole-block intersection of fragment eligibility and operability on every execution path, with corrected experiment replays (UBC-FRESH/ws4#1498; `notes/handoff-block-eligibility.md`)
+    - [x] Whole-block intersection of fragment eligibility and operability on every execution path, with corrected experiment replays (UBC-FRESH/ws4#1498; `notes/handoff-block-eligibility.md`; 2026-12-20: no admissible schedule on either pinned subset)
     - [x] Age-aware treatment semantics in the simulator, the chain helpers, the native kernel, the optimizer paths and the process path, with the optimizer prediction verified against an independent strict full replay (ws4 pull request #1495; 2026-12-17)
   - [ ] E9 Verify unified stochastic ecosystem execution and process-conditioned decisions
     - [x] First stage of the hybrid workflow on the TSA23 pilot subset: three conventional schedules transferred and evaluated on five seeds, with the six protocol checks (2026-12-15)
@@ -225,7 +225,7 @@ Goal: complete the EMS research article evaluation and independent review. Prior
     - [x] Historical partial-block TSA23 portfolio: 16 candidates, all admissible under an independent strict replay, with predicted and realized spatial rules agreeing (2026-12-17)
     - [x] T1 Rank the corrected TSA23 portfolio and evaluate the selection on fresh tapes 501-530 (#44)
     - [x] T2 TSA29 confirmation on the nested subset, tapes 601-620 and 701-730 (#45)
-    - [ ] Replace both partial-block portfolios and dependent results after the whole-block correction; preserve the historical results and use the existing experimental design.
+    - [x] Replace both partial-block portfolios and dependent results after the whole-block correction; preserve the historical results and use the existing experimental design. (2026-12-20: the corrected optimizer produces no clear-cut candidate and no admissible schedule on either pinned subset; reported, not forced.)
   - [ ] E6 Archive reproducible results and rebuild the EMS manuscript
     - [x] T3 Consolidate the corrected evidence in `notes/reference/e9d-corrected-evidence.md` (#46)
     - [x] T4 Manuscript update sheet from the historical evidence (#47)
