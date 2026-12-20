@@ -14,7 +14,7 @@ The current venue is Environmental Modelling & Software (ADR 0006). The detailed
 | P1 Scope and design | #2 | `feature/p1-scope-design` | complete |
 | P2 Evidence and readiness | #3 | `feature/p2-evidence-readiness` | complete |
 | P3 Manuscript | #4 | `feature/p3-manuscript` | complete |
-| P4 Internal review | #5 | `feature/p4-internal-review` | active |
+| P4 Internal review | #5 | `feature/p4-scientific-rebuild` | active |
 | P5 Submission and review | #6 | `feature/p5-submission` | planned |
 | P6 Publication and maintenance | #7 | `feature/p6-publication` | planned |
 
@@ -195,7 +195,7 @@ Acceptance criteria:
 ## Phase 4: Internal review
 
 Parent issue: #5
-Branch: `feature/p4-internal-review`
+Branch: `feature/p4-scientific-rebuild`
 Status: active
 
 Goal: complete the EMS research article evaluation and independent review. Prior SoftwareX rebuild tasks P4.5–P4.9 remain historical completed work, not sufficient for EMS.
@@ -210,23 +210,26 @@ Goal: complete the EMS research article evaluation and independent review. Prior
   - [ ] Fix each problem in `UBC-FRESH/ws4`, or record why it stays
 - [ ] P4.3 Run the co-author review (#36)
   - [x] Circulate the draft together with the evidence records
-  - The remaining work is bounded by `notes/convergence-plan.md`: six tasks, three decisions, and a stop rule. A closed task creates no further task.
+  - The remaining work is bounded by `notes/convergence-plan.md`: six tasks, three decisions, and a stop rule. The named change to treatment eligibility reopens the affected checks and experiments only.
   - [x] E0 Materialize and freeze public instances and WS4 version
     - [x] TSA23 transfer instance materialised and verified, and WS4 frozen at `88487697` (2026-12-15)
     - [x] TSA29 instance retrieved through the local FEMIC DataLad hierarchy, verified against its annex keys, and qualified on a nested subset (2026-12-17)
     - Deferred: reference, pilot, flagship and scale instances, and the public TSR crosswalk
-  - [x] E1 Verify fragment/block accounting, incremental evaluation and reference models
+  - [ ] E1 Verify fragment/block accounting, incremental evaluation and reference models
+    - [ ] Whole-block intersection of fragment eligibility and operability on every execution path, with corrected experiment replays (UBC-FRESH/ws4#1498; `notes/handoff-block-eligibility.md`)
     - [x] Age-aware treatment semantics in the simulator, the chain helpers, the native kernel, the optimizer paths and the process path, with the optimizer prediction verified against an independent strict full replay (ws4 pull request #1495; 2026-12-17)
-  - [x] E9 Verify unified stochastic ecosystem execution and process-conditioned decisions
+  - [ ] E9 Verify unified stochastic ecosystem execution and process-conditioned decisions
     - [x] First stage of the hybrid workflow on the TSA23 pilot subset: three conventional schedules transferred and evaluated on five seeds, with the six protocol checks (2026-12-15)
     - [x] Process-path accounting and fire inputs: named burned-area measures, harvested volume from the compiled treatment and product definitions, documented FWI inputs for the fire-behaviour path, and a restart export from a realized state (ws4 pull requests #1487, #1489, #1490, #1492; 2026-12-15)
     - [x] TSA23 pilot portfolio under the permissive policy: 16 schedules, 20 training tapes, H0/H1 ranking and 30 paired held-out tapes (2026-12-15; H0 and H1 select the same schedule)
-    - [x] Corrected TSA23 portfolio: 16 candidates, all admissible under an independent strict replay, with predicted and realized spatial rules agreeing (2026-12-17)
+    - [x] Historical partial-block TSA23 portfolio: 16 candidates, all admissible under an independent strict replay, with predicted and realized spatial rules agreeing (2026-12-17)
     - [x] T1 Rank the corrected TSA23 portfolio and evaluate the selection on fresh tapes 501-530 (#44)
     - [x] T2 TSA29 confirmation on the nested subset, tapes 601-620 and 701-730 (#45)
-  - [x] E6 Archive reproducible results and rebuild the EMS manuscript
+    - [ ] Replace both partial-block portfolios and dependent results after the whole-block correction; preserve the historical results and use the existing experimental design.
+  - [ ] E6 Archive reproducible results and rebuild the EMS manuscript
     - [x] T3 Consolidate the corrected evidence in `notes/reference/e9d-corrected-evidence.md` (#46)
-    - [x] T4 Manuscript update sheet from the verified evidence (#47)
+    - [x] T4 Manuscript update sheet from the historical evidence (#47)
+    - [ ] Scientific manuscript rebuilt on the active branch; integrate corrected results and study-area maps, confirm evidence and declarations, and obtain author approval.
   - [x] T5 Merge decision on ws4 pull request #1495 (#48)
   - [ ] T6 Author sign-off and submission package (#49)
   - Deferred by the convergence plan, with the consequence recorded there: E2 alternative partitions, E3 paired spatial trade-offs, E4/E5 search-quality and scaling benchmarks, E7 raster fire growth, E8 portal audit, lanes L1 and L2, and the additional instances

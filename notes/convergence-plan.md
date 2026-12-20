@@ -1,7 +1,7 @@
 # Convergence plan: finishing the EMS article
 
 Date: 2026-12-17
-Task: P4.3 (#36), parent #5, branch `feature/p4-internal-review`
+Task: P4.3 (#36), parent #5, branch `feature/p4-scientific-rebuild`
 Status: published; execution started
 
 ## Why this plan exists
@@ -90,3 +90,8 @@ with its own exit criterion and its own decision.
   with predicted and realized spatial rules agreeing.
 - TSA29 inputs retrieved and verified, the instance qualified, and the confirmation protocol
   frozen.
+
+
+## Correction to treatment eligibility and author-directed manuscript rebuild (2026-12-20)
+
+The author's review comment on WS4 PR #1495 requires the XML-defined intersection of **all** constituent fragments' eligibility and operability at the time of treatment. The merged implementation and the completed T1/T2 simulations allowed partial-block treatment instead. This is a named change to the model formulation, not a new experiment; it triggers the stop-rule exception for a changed WS4 revision. The historical simulations are retained as preliminary partial-block evidence. WS4 #1498 and `notes/handoff-block-eligibility.md` specify correction, independent tests, both unchanged portfolio designs and the needed replacement runs. T1–T4 are complete only for the historical partial-block formulation; their scientific conclusions must be replaced with corrected results for the intended formulation. T5 remains a historical merge decision. T6 remains open. The author explicitly authorized the assistant to rebuild the complete manuscript on December 20, superseding the restriction on manuscript edits in T4. No deferred experiment is reopened. The only remaining computational work is the named eligibility correction and the affected comparisons, including the study landscape maps and inventory provenance needed to interpret them.
