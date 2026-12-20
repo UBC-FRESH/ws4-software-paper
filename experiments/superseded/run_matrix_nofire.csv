@@ -1,0 +1,21 @@
+run_id,arm,seed,years,dataset,schedule,topology,output,extra
+c0-nofire-seed301,c0,301,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,proc_nf_c0_301,--ignition-rate 0
+c0-nofire-seed302,c0,302,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,proc_nf_c0_302,--ignition-rate 0
+c0-nofire-seed303,c0,303,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,proc_nf_c0_303,--ignition-rate 0
+c0-nofire-seed304,c0,304,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,proc_nf_c0_304,--ignition-rate 0
+c0-nofire-seed305,c0,305,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,proc_nf_c0_305,--ignition-rate 0
+s1-nofire-seed301,s1,301,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,proc_nf_s1_301,--ignition-rate 0
+s1-nofire-seed302,s1,302,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,proc_nf_s1_302,--ignition-rate 0
+s1-nofire-seed303,s1,303,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,proc_nf_s1_303,--ignition-rate 0
+s1-nofire-seed304,s1,304,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,proc_nf_s1_304,--ignition-rate 0
+s1-nofire-seed305,s1,305,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,proc_nf_s1_305,--ignition-rate 0
+s2-nofire-seed301,s2,301,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,proc_nf_s2_301,--ignition-rate 0
+s2-nofire-seed302,s2,302,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,proc_nf_s2_302,--ignition-rate 0
+s2-nofire-seed303,s2,303,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,proc_nf_s2_303,--ignition-rate 0
+s2-nofire-seed304,s2,304,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,proc_nf_s2_304,--ignition-rate 0
+s2-nofire-seed305,s2,305,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,proc_nf_s2_305,--ignition-rate 0
+s3-nofire-seed301,s3,301,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,proc_nf_s3_301,--ignition-rate 0
+s3-nofire-seed302,s3,302,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,proc_nf_s3_302,--ignition-rate 0
+s3-nofire-seed303,s3,303,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,proc_nf_s3_303,--ignition-rate 0
+s3-nofire-seed304,s3,304,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,proc_nf_s3_304,--ignition-rate 0
+s3-nofire-seed305,s3,305,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,proc_nf_s3_305,--ignition-rate 0

@@ -1,0 +1,5 @@
+metric,cells_compared,max_abs_difference,predicted_total,replayed_total
+product_accounts,3,0.0,73788.175324,73788.175324
+feature_accounts,1254,0.0,9744173.961734,9744173.961734
+treatment_areas,11,632.014369,2646.218396,4183.37152
+final_state,1554,0,1554,1554

@@ -4,7 +4,7 @@ This roadmap is the plan of record and the issue tracker map for the WS4 softwar
 
 Every phase starts as `planned`. Activate a phase only after its parent issue exists and the maintainer approves it.
 
-The plan behind these phases is in `notes/paper-plan.md`. The venue decision is in `notes/adr/0004-softwarex-venue.md`: the paper is an Original Software Publication in SoftwareX. Its requirements are in `notes/reference/softwarex-requirements.md`, the comparison with the other venues is in `notes/reference/venue-comparison.md`, and the decision about where the manuscript lives is in `notes/adr/0002-manuscript-location.md`.
+The current venue is Environmental Modelling & Software (ADR 0006). The detailed experimental protocol is `notes/ems-simulation-plan.md`, and the section plan is `notes/section-plan.md`. Completed P0–P3 work below is historical; the new EMS evidence gates in active P4 supersede its SoftwareX-specific acceptance criteria.
 
 ## Issue Tracker Map
 
@@ -14,7 +14,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 | P1 Scope and design | #2 | `feature/p1-scope-design` | complete |
 | P2 Evidence and readiness | #3 | `feature/p2-evidence-readiness` | complete |
 | P3 Manuscript | #4 | `feature/p3-manuscript` | complete |
-| P4 Internal review | #5 | `feature/p4-internal-review` | planned |
+| P4 Internal review | #5 | `feature/p4-internal-review` | active |
 | P5 Submission and review | #6 | `feature/p5-submission` | planned |
 | P6 Publication and maintenance | #7 | `feature/p6-publication` | planned |
 
@@ -32,23 +32,7 @@ The plan behind these phases is in `notes/paper-plan.md`. The venue decision is 
 
 ## Schedule
 
-Set in P1.5 on 2026-12-14. The venue has no submission gate, so the dates are set by evidence
-readiness. They are a proposal, and the review cadence revisits them.
-
-| Phase | Window | Note |
-| --- | --- | --- |
-| Phase 1 Scope and design | to 2026-12-19 | The remaining items are the maintainer's: authorship, the license choice, the confirmation of ADR 0002, and the discount percentage |
-| Phase 2 Evidence and readiness | 2026-12-22 to 2027-02-12 | The impact evidence, the worked example, the support contact, and the named release |
-| Phase 3 Manuscript | 2027-02-15 to 2027-03-26 | The draft in the journal's template |
-| Phase 4 Internal review | 2027-03-29 to 2027-04-16 | The internal review date is 2027-04-16 |
-| Phase 5 Submission and review | submission window 2027-04-19 to 2027-04-30, target 2027-04-23 | The publisher states about 98 days from submission to acceptance |
-| Phase 6 Publication and maintenance | after acceptance, to 2027-09-30 | Citation metadata, announcement, and cadence |
-
-The plan is reviewed every two weeks. The first review is 2026-12-28.
-
-One date dependency is open: the institutional discount agreement listed by UBC covers 2024 to 2026,
-so a 2027 submission depends on a renewal. If the renewal is not confirmed, the full article
-processing charge of USD 1,920 is budgeted instead.
+EMS submission is gated by E0–E6 and author sign-off, not the previous SoftwareX dates. E0 public data freeze and E1 verification precede pilot runs; confirmatory E2–E5 precede E6 archival, manuscript completion and review. The prior April 2027 target and fee assumptions are superseded. Reassess dates and publication funding after pilot evidence and current EMS guide review.
 
 ## Conventions
 
@@ -212,33 +196,73 @@ Acceptance criteria:
 
 Parent issue: #5
 Branch: `feature/p4-internal-review`
-Status: planned
+Status: active
 
-Goal: have the paper reviewed by people who did not write it, before it is submitted.
+Goal: complete the EMS research article evaluation and independent review. Prior SoftwareX rebuild tasks P4.5–P4.9 remain historical completed work, not sufficient for EMS.
 
-- [ ] P4.1 Check the draft against the journal's template and guide
-  - [ ] Walk the hard requirements in `notes/reference/softwarex-requirements.md` item by item
-  - [ ] Record the evidence for each item in `notes/`
-  - [ ] List the items that are not yet satisfied
-- [ ] P4.2 Run a fresh-eyes install and usage test
+- [x] P4.1 Check the draft against the journal's template and guide (#34)
+  - [x] Walk the hard requirements in `notes/reference/softwarex-requirements.md` item by item
+  - [x] Record the evidence for each item in `notes/`
+  - [x] List the items that are not yet satisfied
+- [ ] P4.2 Run a fresh-eyes install and usage test (#35)
   - [ ] Ask a colleague who is not an author to install WS4 and run the documented example
   - [ ] Record what confused them, in their words
   - [ ] Fix each problem in `UBC-FRESH/ws4`, or record why it stays
-- [ ] P4.3 Run the co-author review
-  - [ ] Circulate the draft together with the evidence records
+- [ ] P4.3 Run the co-author review (#36)
+  - [x] Circulate the draft together with the evidence records
+  - The remaining work is bounded by `notes/convergence-plan.md`: six tasks, three decisions, and a stop rule. A closed task creates no further task.
+  - [x] E0 Materialize and freeze public instances and WS4 version
+    - [x] TSA23 transfer instance materialised and verified, and WS4 frozen at `88487697` (2026-12-15)
+    - [x] TSA29 instance retrieved through the local FEMIC DataLad hierarchy, verified against its annex keys, and qualified on a nested subset (2026-12-17)
+    - Deferred: reference, pilot, flagship and scale instances, and the public TSR crosswalk
+  - [x] E1 Verify fragment/block accounting, incremental evaluation and reference models
+    - [x] Age-aware treatment semantics in the simulator, the chain helpers, the native kernel, the optimizer paths and the process path, with the optimizer prediction verified against an independent strict full replay (ws4 pull request #1495; 2026-12-17)
+  - [x] E9 Verify unified stochastic ecosystem execution and process-conditioned decisions
+    - [x] First stage of the hybrid workflow on the TSA23 pilot subset: three conventional schedules transferred and evaluated on five seeds, with the six protocol checks (2026-12-15)
+    - [x] Process-path accounting and fire inputs: named burned-area measures, harvested volume from the compiled treatment and product definitions, documented FWI inputs for the fire-behaviour path, and a restart export from a realized state (ws4 pull requests #1487, #1489, #1490, #1492; 2026-12-15)
+    - [x] TSA23 pilot portfolio under the permissive policy: 16 schedules, 20 training tapes, H0/H1 ranking and 30 paired held-out tapes (2026-12-15; H0 and H1 select the same schedule)
+    - [x] Corrected TSA23 portfolio: 16 candidates, all admissible under an independent strict replay, with predicted and realized spatial rules agreeing (2026-12-17)
+    - [x] T1 Rank the corrected TSA23 portfolio and evaluate the selection on fresh tapes 501-530 (#44)
+    - [x] T2 TSA29 confirmation on the nested subset, tapes 601-620 and 701-730 (#45)
+  - [x] E6 Archive reproducible results and rebuild the EMS manuscript
+    - [x] T3 Consolidate the corrected evidence in `notes/reference/e9d-corrected-evidence.md` (#46)
+    - [x] T4 Manuscript update sheet from the verified evidence (#47)
+  - [x] T5 Merge decision on ws4 pull request #1495 (#48)
+  - [ ] T6 Author sign-off and submission package (#49)
+  - Deferred by the convergence plan, with the consequence recorded there: E2 alternative partitions, E3 paired spatial trade-offs, E4/E5 search-quality and scaling benchmarks, E7 raster fire growth, E8 portal audit, lanes L1 and L2, and the additional instances
   - [ ] Collect the comments in one place
   - [ ] Record the decision for each comment
-- [ ] P4.4 Revise the manuscript and record the review log
-  - [ ] Apply the accepted changes
-  - [ ] Re-run the claim check after the revision
-  - [ ] Record the review log in `notes/`
+- [x] P4.4 Revise the manuscript and record the review log (#37)
+  - [x] Apply the accepted changes
+  - [x] Re-run the claim check after the revision
+  - [x] Record the review log in `notes/`
+- [x] P4.5 Replace the illustrative example with real instances (#39)
+  - [x] Script a sweep over instances that span the size range, and record fragments, area, standing volume, target and achieved harvest, scheduled blocks, horizon, and wall clock
+  - [x] Produce a results table across the instances
+  - [x] Produce two results figures, and reduce or remove the synthetic example
+- [x] P4.6 Show the optimiser on a real instance (#40)
+  - [x] Build target and weight files for at least one instance
+  - [x] Run `ws4 optimize` and record the objective, the constraints, the spatial accounts, and the schedule it produced
+  - [x] If a search cannot be run here, narrow the claim in the paper to what the evidence supports
+- [x] P4.7 Rebuild the reference list (#41)
+  - [x] Collect 25 to 30 references across estate modelling, spatial harvest scheduling, optimisation methods, comparable tools, dependencies, and data sources
+  - [x] Verify every reference through Crossref
+  - [x] Cite every reference in the text, and measure the self-citation share
+- [x] P4.8 Rewrite the prose to the benchmark standard (#42)
+  - [x] Lead with what the software does and achieves, and cut sentences that describe the paper
+  - [x] Put the number and its source in every claim
+  - [x] Add a comparison against the alternatives a reader would weigh, and make the impact section evidence-led
+- [x] P4.9 Re-run the checks after the rebuild (#43)
+  - [x] Re-run the template and guide check
+  - [x] Re-run the claim check against the records
+  - [x] Re-run the figure script and the compile with the publisher's class
 
 Acceptance criteria:
 
 - Every template requirement has evidence, and the unsatisfied items are listed with a reason.
 - The fresh-eyes test is recorded, and its findings are fixed or explicitly accepted.
 - Every co-author has signed off on the revised draft.
-- The revised draft still traces every claim to a record, and still fits the template limits.
+- The revised EMS draft traces every claim to a record and meets current venue requirements; all E0–E6 gates in the protocol are passed or limitations explicitly accepted.
 
 ## Phase 5: Submission and review
 
@@ -260,9 +284,9 @@ Goal: submit the paper, answer the review, and record the acceptance.
   - [ ] Answer each reviewer question within the journal's response window
   - [ ] Make the requested changes in this repository
   - [ ] Record the review thread
-- [ ] P5.4 Tag the release the paper describes
+- [ ] P5.4 Confirm and archive the release the paper describes
   - [ ] Tag the release in `UBC-FRESH/ws4`
-  - [ ] Record the permanent link the metadata table needs
+  - [ ] Record the permanent link in the code availability statement
   - [ ] Deposit an archive copy and record the DOI, if the maintainer approves it
 - [ ] P5.5 Record the acceptance and close the review
   - [ ] Record the acceptance and the paper DOI
@@ -273,7 +297,7 @@ Acceptance criteria:
 
 - The submission package matches the guide, and the submission is recorded.
 - Every reviewer question is answered, and every requested change is made or declined with a reason.
-- The tagged release and its permanent link match the metadata table.
+- The archived release and its permanent link match the code availability statement.
 - The acceptance and the paper DOI are recorded in `notes/`.
 
 ## Phase 6: Publication and maintenance
@@ -305,8 +329,8 @@ Acceptance criteria:
 
 ## Detailed Next Steps Notes
 
-1. Approve the close-out report for Phase 0, so that pull request #12 merges and Phase 1 can start.
-2. In P1.1, confirm the Web of Science entry, the impact factor, and the CiteScore from the primary sources; confirm whether the publisher requires a declaration of generative AI use; and confirm how the article processing charge is funded.
-3. In P1.2, write the section plan against the five mandatory SoftwareX sections.
-4. Choose the repository license. The repository is public and still has no license file, so P1.4 should not wait for the rest of the phase.
-5. Supply the lab's co-authorship guidelines for P1.3.
+1. P4.3 E9d: merged-stack archive handoff completed on TSA23 subset; execution pin published and training outcomes archived. **Blocking next step:** `notes/handoff-e9d-treatment-eligibility.md` (WS4 #1439/#1442). Resolve age-aware treatment selection, verify strict replay, and repeat affected TSA23 runs before TSA29 confirmation. E0 and E9 remain open. Materialize remaining TSR-grounded instances and complete TSR crosswalk; freeze confirmatory revision after verification.
+2. P4.3 E1/E9: address process burned-area, metadata, FBP/FWI and schedule-interface issues (#1481–#1484), confirm common outcome semantics and existing reference regressions; greedy-seeding issue #1480 remains open. Cohort-area fix #1485 merged, current corrected pilot results are pinned.
+3. P4.3 E2–E5: pilot, freeze confirmatory settings, run paired comparisons (TSA29 primary, TSA23 transfer), controlled scaling, E7 native fire, E9 central ecosystem/process decision evaluation and E8 deployment audit; archive failures and independent replays.
+4. P4.3 E6: build maps, trade-offs, results and discussion from archived data; re-read EMS guide, obtain fresh-eyes test and author approval.
+5. Close P4 only after evidence gates; do not merge or submit without approval.

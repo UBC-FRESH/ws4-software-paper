@@ -1,0 +1,81 @@
+# E9d corrected-semantics protocol (Stage B of the treatment-eligibility milestone)
+
+Status: frozen before any tape of this protocol was scored
+Date: 2026-12-17
+Task: P4.3 (#36), parent #5, branch `feature/p4-internal-review`
+Software: WS4 branch `issue-1439-age-aware-treatments`, draft pull request #1495; the exact commit
+the runs were made at is recorded in `experiments/instances.lock.yaml`
+
+## What this protocol changes, and what it keeps
+
+It keeps the scenario, the harvest levels, the spatial regimes, the optimizer seeds, the ranking
+objectives, the tie-break, and the selection rule of `experiments/configs/e9d_hybrid.yaml`. It
+changes three things:
+
+1. **Eligibility policy.** Every replay runs under the strict age-aware policy of pull request
+   #1495. The whole-block policy exists as a named option and is not used here, because the
+   maintainer's direction keeps inventory fragments and management blocks separate.
+2. **Candidate generation.** The portfolio is regenerated with the corrected optimizer, whose
+   per-block prediction is verified against an independent full replay
+   (`scripts/verify_chain_parity.py` in WS4).
+3. **Admissible set.** Only candidates that pass an independent strict replay of every mandatory
+   constraint and every decadal harvest target enter the ranking. A candidate that misses a target
+   is reported as unattainable, never silently retargeted.
+
+## Candidate generation
+
+| Item | Value |
+| --- | --- |
+| Levels | 0.6, 0.8, 1.0, 1.2 times the decadal reference of the no-action replay |
+| Spatial regimes | `open`, and a 40 ha maximum opening with a ten-year green-up |
+| Optimizer seeds | 42 and 7 |
+| Optimizer budget | 20,000 iterations, 00:05:00 wall clock, 4 threads |
+| Action set | clear-cut rows only, as in the original portfolio |
+| Band | every decade within plus or minus 5 percent of the level times the reference |
+| Distinctness | the clear-cut schedule must differ from every schedule already kept |
+
+## Admissibility, verified by an independent strict replay
+
+A candidate is admissible when an independent strict conventional replay over the 30-year schedule
+shows all of:
+
+- every decadal harvest inside its band;
+- for a constrained (spatial) candidate only, zero opening violations above 40 ha and zero
+  green-up violations inside ten years on the blocks the replay actually treated.
+
+The opening and green-up limits are the treatment being tested, so they are mandatory for the
+constrained regime and are reported, not enforced, for the unconstrained one. The two regimes are
+compared separately as well as together.
+
+Amendment 2026-12-17, before any tape of this protocol was scored: the first draft applied the
+spatial limits to every candidate, which would have made the unconstrained arm inadmissible by
+construction.
+
+## Ranking
+
+| Item | Value |
+| --- | --- |
+| H0 | first-decade harvested volume of the strict conventional replay |
+| H1 | mean harvested volume over the training tapes, lower-tail CVaR at alpha 0.2 as the tie-break |
+| Selection | the top of each ranking; when the two agree, the top two H1 schedules |
+| Comparison | paired by tape |
+
+## Tapes
+
+| Set | Seeds | Role |
+| --- | --- | --- |
+| Training, sensitivity | 301 to 320 | the original tapes; this is a paired correction exercise, not a new confirmatory test |
+| Evaluation, fresh | 501 to 530 | independent tapes, never inspected before this protocol was frozen |
+
+## Reporting rules
+
+- Constrained and unconstrained spatial regimes are reported separately as well as together.
+- A null result is reported as a null result.
+- No target, band, or regime is changed after a tape is scored.
+
+## Preconditions for any TSA29 confirmation
+
+- The optimizer's per-block prediction agrees with an independent strict full replay on the
+  instance.
+- The instance is qualified: public provenance, compiled dataset, accounts and geometry checked.
+- The disturbance scenario is justified and documented, or labelled a hypothetical stress test.

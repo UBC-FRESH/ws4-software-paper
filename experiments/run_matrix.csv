@@ -1,0 +1,61 @@
+run_id,lane,arm,seed,years,dataset,schedule,topology,output,extra
+c0-fire-seed301,fire,c0,301,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_fire_c0_301,
+c0-fire-seed302,fire,c0,302,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_fire_c0_302,
+c0-fire-seed303,fire,c0,303,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_fire_c0_303,
+c0-fire-seed304,fire,c0,304,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_fire_c0_304,
+c0-fire-seed305,fire,c0,305,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_fire_c0_305,
+s1-fire-seed301,fire,s1,301,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_fire_s1_301,
+s1-fire-seed302,fire,s1,302,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_fire_s1_302,
+s1-fire-seed303,fire,s1,303,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_fire_s1_303,
+s1-fire-seed304,fire,s1,304,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_fire_s1_304,
+s1-fire-seed305,fire,s1,305,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_fire_s1_305,
+s2-fire-seed301,fire,s2,301,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_fire_s2_301,
+s2-fire-seed302,fire,s2,302,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_fire_s2_302,
+s2-fire-seed303,fire,s2,303,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_fire_s2_303,
+s2-fire-seed304,fire,s2,304,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_fire_s2_304,
+s2-fire-seed305,fire,s2,305,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_fire_s2_305,
+s3-fire-seed301,fire,s3,301,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_fire_s3_301,
+s3-fire-seed302,fire,s3,302,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_fire_s3_302,
+s3-fire-seed303,fire,s3,303,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_fire_s3_303,
+s3-fire-seed304,fire,s3,304,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_fire_s3_304,
+s3-fire-seed305,fire,s3,305,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_fire_s3_305,
+c0-nofire-seed301,nofire,c0,301,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_nofire_c0_301,--ignition-rate 0
+c0-nofire-seed302,nofire,c0,302,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_nofire_c0_302,--ignition-rate 0
+c0-nofire-seed303,nofire,c0,303,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_nofire_c0_303,--ignition-rate 0
+c0-nofire-seed304,nofire,c0,304,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_nofire_c0_304,--ignition-rate 0
+c0-nofire-seed305,nofire,c0,305,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_nofire_c0_305,--ignition-rate 0
+s1-nofire-seed301,nofire,s1,301,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_nofire_s1_301,--ignition-rate 0
+s1-nofire-seed302,nofire,s1,302,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_nofire_s1_302,--ignition-rate 0
+s1-nofire-seed303,nofire,s1,303,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_nofire_s1_303,--ignition-rate 0
+s1-nofire-seed304,nofire,s1,304,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_nofire_s1_304,--ignition-rate 0
+s1-nofire-seed305,nofire,s1,305,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_nofire_s1_305,--ignition-rate 0
+s2-nofire-seed301,nofire,s2,301,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_nofire_s2_301,--ignition-rate 0
+s2-nofire-seed302,nofire,s2,302,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_nofire_s2_302,--ignition-rate 0
+s2-nofire-seed303,nofire,s2,303,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_nofire_s2_303,--ignition-rate 0
+s2-nofire-seed304,nofire,s2,304,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_nofire_s2_304,--ignition-rate 0
+s2-nofire-seed305,nofire,s2,305,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_nofire_s2_305,--ignition-rate 0
+s3-nofire-seed301,nofire,s3,301,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_nofire_s3_301,--ignition-rate 0
+s3-nofire-seed302,nofire,s3,302,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_nofire_s3_302,--ignition-rate 0
+s3-nofire-seed303,nofire,s3,303,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_nofire_s3_303,--ignition-rate 0
+s3-nofire-seed304,nofire,s3,304,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_nofire_s3_304,--ignition-rate 0
+s3-nofire-seed305,nofire,s3,305,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_nofire_s3_305,--ignition-rate 0
+c0-behaviour-seed301,behaviour,c0,301,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_behaviour_c0_301,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+c0-behaviour-seed302,behaviour,c0,302,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_behaviour_c0_302,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+c0-behaviour-seed303,behaviour,c0,303,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_behaviour_c0_303,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+c0-behaviour-seed304,behaviour,c0,304,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_behaviour_c0_304,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+c0-behaviour-seed305,behaviour,c0,305,10,subset_1000,sched_c0_empty.csv,subset_1000/topology.csv,pilot_behaviour_c0_305,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s1-behaviour-seed301,behaviour,s1,301,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_behaviour_s1_301,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s1-behaviour-seed302,behaviour,s1,302,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_behaviour_s1_302,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s1-behaviour-seed303,behaviour,s1,303,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_behaviour_s1_303,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s1-behaviour-seed304,behaviour,s1,304,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_behaviour_s1_304,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s1-behaviour-seed305,behaviour,s1,305,10,subset_1000,sched_s1_cc.csv,subset_1000/topology.csv,pilot_behaviour_s1_305,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s2-behaviour-seed301,behaviour,s2,301,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_behaviour_s2_301,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s2-behaviour-seed302,behaviour,s2,302,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_behaviour_s2_302,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s2-behaviour-seed303,behaviour,s2,303,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_behaviour_s2_303,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s2-behaviour-seed304,behaviour,s2,304,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_behaviour_s2_304,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s2-behaviour-seed305,behaviour,s2,305,10,subset_1000,sched_s2_cc.csv,subset_1000/topology.csv,pilot_behaviour_s2_305,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s3-behaviour-seed301,behaviour,s3,301,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_behaviour_s3_301,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s3-behaviour-seed302,behaviour,s3,302,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_behaviour_s3_302,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s3-behaviour-seed303,behaviour,s3,303,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_behaviour_s3_303,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s3-behaviour-seed304,behaviour,s3,304,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_behaviour_s3_304,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3
+s3-behaviour-seed305,behaviour,s3,305,10,subset_1000,sched_s3_cc.csv,subset_1000/topology.csv,pilot_behaviour_s3_305,--fwi-scenarios tsa23/runtime/fire/fwi_scenarios.csv --fwi-scenario p90 --fbp-fuel-type C3

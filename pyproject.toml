@@ -23,11 +23,11 @@ convention = "numpy"
 python_version = "3.11"
 strict = true
 warn_unreachable = true
-mypy_path = "scripts"
+mypy_path = ["scripts", "experiments/scripts"]
 files = ["scripts", "tests", "docs/conf.py"]
 
 [[tool.mypy.overrides]]
-module = ["numpydoc", "numpydoc.*"]
+module = ["numpydoc", "numpydoc.*", "matplotlib", "matplotlib.*", "pyarrow", "pyarrow.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

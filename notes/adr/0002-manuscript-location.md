@@ -45,3 +45,8 @@ this status line and the two bullets below.
 - **Keep a second copy of the manuscript inside `UBC-FRESH/ws4`.** This was the original proposal,
   and it was justified only by the JOSS hosting rule. With SoftwareX it adds a sync step and a drift
   risk for no benefit, so it is dropped unless the venue changes again.
+
+
+## EMS amendment (2026-12-14)
+
+ADR 0006 supersedes the SoftwareX venue rationale. The manuscript stays here; code and data availability statements link the pinned WS4 release, FEMIC instance revisions and research artifacts. No journal-specific fork or metadata-table requirement is assumed for EMS.
