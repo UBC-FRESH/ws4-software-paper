@@ -227,7 +227,7 @@ Goal: complete the EMS research article evaluation and independent review. Prior
   - [x] E6 Archive reproducible results and rebuild the EMS manuscript
     - [x] T3 Consolidate the corrected evidence in `notes/reference/e9d-corrected-evidence.md` (#46)
     - [x] T4 Manuscript update sheet from the verified evidence (#47)
-  - [ ] T5 Merge decision on ws4 pull request #1495 (#48)
+  - [x] T5 Merge decision on ws4 pull request #1495 (#48)
   - [ ] T6 Author sign-off and submission package (#49)
   - Deferred by the convergence plan, with the consequence recorded there: E2 alternative partitions, E3 paired spatial trade-offs, E4/E5 search-quality and scaling benchmarks, E7 raster fire growth, E8 portal audit, lanes L1 and L2, and the additional instances
   - [ ] Collect the comments in one place
