@@ -7,9 +7,11 @@ Gate evidence: `notes/reference/e9d-treatment-eligibility-gate.md`
 
 ## Status
 
-**The inputs are retrieved and verified, the instance is qualified, and the confirmation protocol
-is frozen. Candidate generation and the confirmation runs have not started.** No TSA29 schedule,
-ranking, or tape result is claimed.
+**The inputs are retrieved and verified, the instance is qualified, the confirmation protocol is
+frozen, and the protocol has been executed (T2, #45).** The results are in
+`notes/reference/tsa29-confirmation-evidence.md`: 15 of 16 candidates admissible, the two
+rankings select the same schedule, and the confirmation does not demonstrate a harvested-volume
+difference between the top two. No further TSA29 work is planned.
 
 ## Retrieval, through the local FEMIC DataLad hierarchy
 
@@ -23,7 +25,9 @@ reports a clean working tree; the annex holds 217 local keys and 9.56 GB.
 | `models/tsa29_patchworks_model/blocks/blocks.shp` | 583,443,688 bytes | MD5 `bba4a63735148f736d64c5ea53118c53`, equal to its annex key |
 
 The fragments are real geometry in the working tree, not pointers; the pointers seen on GitHub are
-the thin-repo representation of the same annex content.
+the thin-repo representation of the same annex content. `datalad get
+output/patchworks_tsa29_validated/fragments` was run and returned 0 with the content already
+present and `datalad status` clean; there was no retrieval error to investigate.
 
 ## The compiled dataset is reused, not rebuilt
 
@@ -83,13 +87,21 @@ instance inventory records, which needs the instance maintainer's definition.
 and subset, the candidate-generation settings, the admissibility rule, the ranking objectives, and
 the tapes: training 601 to 620 and confirmation 701 to 730, distinct from every TSA23 set.
 
+## What was run (T2)
+
+| Step | Result | Artefact |
+| --- | --- | --- |
+| Candidate generation on the nested subset | 16 candidates, 15 admissible; `L120-open-s7` misses its band and is reported as inadmissible | `experiments/portfolio_tsa29/portfolio.csv`, `paper/results/tsa29_admissibility.csv` |
+| Training ensemble, tapes 601 to 620 | 300 runs; H0 and H1 both select `L120-spatial-s7` | `paper/results/tsa29_ranking.csv` |
+| Confirmation, tapes 701 to 730 | harvested-volume difference 1,285.7 m3 (standard error 692.7), favouring the first on 12 of 30, so not demonstrated; biomass +1,256.2 t; attainment 60 percent against 23 percent for the second | `paper/results/tsa29_confirmation.csv` |
+
+The disturbance scenario stays the engine's default fire regime, labelled a hypothetical stress
+test; a calibrated TSA29 scenario is not claimed.
+
 ## What remains
 
-1. Candidate generation on the nested subset, and the admissibility replay of every candidate.
-2. The training ensemble and the ranking over the admissible set.
-3. The confirmation on the fresh tapes.
-4. The disturbance scenario stays the engine's default fire regime, labelled a hypothetical stress
-   test; a calibrated TSA29 scenario is not claimed.
+Nothing on TSA29. The only open item of the programme is T6 (#49), the author's sign-off on the
+revised manuscript.
 
 ## Immediate action (2026-12-17)
 
