@@ -5,7 +5,7 @@ Task: P4.3 (#36), author review #49, branch `feature/p4-scientific-rebuild`
 Handoff: `notes/handoff-block-eligibility.md`
 Software issue: [UBC-FRESH/ws4#1498](https://github.com/UBC-FRESH/ws4/issues/1498)
 Software pull request: [UBC-FRESH/ws4#1499](https://github.com/UBC-FRESH/ws4/pull/1499)
-Software revision: `4f7128044e4191d2db3edf273d6297758a8b9c9c`, tree `bcdfed1508414829ac33f4dee97b56b6c9b84bb0`
+Software revision: `4f7128044e4191d2db3edf273d6297758a8b9c9c`, tree `bcdfed1508414829ac33f4dee97b56b6c9b84bb0` (head `8a361218` differs only in the refreshed example notebooks); CI run 50664701586 is green on all five jobs
 Protocol: `experiments/configs/block_eligibility_protocol.yaml`
 
 ## Outcome

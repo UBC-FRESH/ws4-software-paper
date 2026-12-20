@@ -138,7 +138,7 @@ Author-directed correction of the model semantics (WS4 #1498; `notes/handoff-blo
 | Item | Value |
 | --- | --- |
 | WS4 pull request | `UBC-FRESH/ws4#1499` |
-| WS4 revision | `4f7128044e4191d2db3edf273d6297758a8b9c9c`, tree `bcdfed1508414829ac33f4dee97b56b6c9b84bb0` |
+| WS4 revision | `4f7128044e4191d2db3edf273d6297758a8b9c9c`, tree `bcdfed1508414829ac33f4dee97b56b6c9b84bb0`; head `8a361218` adds the refreshed notebooks; CI run 50664701586 green on all five jobs |
 | TSA23 subset | pinned `subset_1000`, manifest.json SHA-256 `671ad7faf71677e17a8aa9030402b64bcdf6196ed825a24624dfdf558ab448ff` |
 | TSA29 subset | pinned `tsa29_subset_1000`, manifest.json SHA-256 `d61382371dc0fa67fafce2298798cbb4a4f478069299b0d84303b2ea41b75053` |
 | Protocol and outcome | `experiments/configs/block_eligibility_protocol.yaml` |
