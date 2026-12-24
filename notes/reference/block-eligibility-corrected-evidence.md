@@ -43,8 +43,19 @@ revision `0f870cc3`.
   imply stochastic first-decade attainment. TSA23 screening mean harvest is far below the
   deterministic replay because whole blocks become inoperable under fire-affected ages and are
   refused (mean refused fraction of managed area 66.3% and 83.9% for the two selected
-  schedules; 0% with fire off at seed 1). TSA29 shortfalls are much smaller (5.5% and 6.0%),
-  with refusal fractions of 5.9% and 6.1%.
+  schedules). Fire-off seed-1 refusals are much smaller but not zero for every schedule: TSA23
+  `L120-spatial-s42` refuses 14.574 ha (3.2% of managed area) and `L120-open-s7` 0 ha; TSA29
+  `L120-spatial-s7` refuses 0.513 ha (0.26%) and `L120-spatial-s42` 0 ha; across all admissible
+  schedules, 8/16 TSA23 and 7/15 TSA29 have nonzero fire-off refusal (0–32.925 ha and 0–10.175
+  ha). TSA29 shortfalls are much smaller (5.5% and 6.0%), with screening refusal fractions of
+  5.9% and 6.1%.
+- Holding the level-1.2 harvest target and `open` spatial policy fixed, the requested additional
+  frozen-holdout comparison of TSA23 `L120-open-s42` (optimizer seed 42) against `L120-open-s7`
+  (seed 7) gives a harvested-volume difference of **+9,968.4 m3** (95% CI 8,023.2 to
+  11,913.7; 29/30 tapes favour `L120-open-s42`) and treated-area difference +46.6 ha (95% CI
+  36.8 to 56.4); final-biomass and burned-footprint confidence intervals include zero. Both
+  deterministic first-decade volumes are inside the ±5% band: 106,425.5 m3 (`L120-open-s42`)
+  and 109,250.6 m3 (`L120-open-s7`).
 - On the holdout, TSA23 `L120-spatial-s42` (H1 top) versus `L120-open-s7` (H0 top) differs by
   **+17,090.7 m3** harvested volume (95% CI 15,364.5 to 18,816.9; 30/30 tapes favour
   spatial-s42). For TSA29, H0 and H1 select the same top schedule `L120-spatial-s7`; the
@@ -235,13 +246,19 @@ compiled window on the blocks being scheduled) is 249.1 and 354.1 ha for TSA23 a
 managed part of a vetoed block, so refused managed area can exceed the ineligible managed
 fragment area itself.
 
-The same schedules under fire-off (seed 1) have zero refused managed area and reproduce the
-conventional replay exactly, while the screening fire runs have substantial refusal. Thus at
-minimum the observed shortfall combines direct fire mortality and salvage (see mortality and
-salvage volumes above) with whole-block harvest refusal associated with changed eligibility
-under the fire/succession/regeneration process. This is a descriptive accounting of the
-mechanism; the experiment does not estimate a causal share for each component or calibrate the
-fire regime. The no-action control mean biomass and burned footprint are in
+Under fire-off (seed 1), the same selected schedules have much smaller but not all-zero
+refusals: TSA23 `L120-spatial-s42` refuses 14.574 ha (3.2% of managed) and `L120-open-s7` 0 ha;
+TSA29 `L120-spatial-s7` refuses 0.513 ha (0.26%) and `L120-spatial-s42` 0 ha. Across all
+admissible schedules, 8 of 16 TSA23 schedules and 7 of 15 TSA29 schedules have nonzero fire-off
+refusal (range 0–32.925 ha and 0–10.175 ha; summary in `fire_off_refusal_summary.csv`). Fire-off
+process and conventional harvest, treated area, scheduled area and refused area match exactly,
+so the much larger screening refusals (66.3%/83.9% TSA23; 5.9%/6.1% TSA29 of managed area) are
+additional fire-regime refusals layered on schedule/age-window refusals that already exist
+without fire. Thus at minimum the observed shortfall combines direct fire mortality and salvage
+(see mortality and salvage volumes above) with whole-block harvest refusal associated with
+changed eligibility under the fire/succession/regeneration process. This is a descriptive
+accounting of the mechanism; the experiment does not estimate a causal share for each component
+or calibrate the fire regime. The no-action control mean biomass and burned footprint are in
 `no_action_control_summary.csv`; the optional unchanged three-arm pilot was not rerun because
 the replacement portfolios cover the frozen levels and spatial regimes and archived pilot
 outputs are historical, not replacement evidence.
@@ -261,12 +278,39 @@ favouring-tape counts, and attainment counts with denominator 30.
 
 For TSA23 the H1-selected `L120-spatial-s42` delivers substantially more screening-ranked and
 held-out harvest than H0's `L120-open-s7` on every paired tape (and more treated area), while
-final live biomass is lower and burned footprint is not distinguishable. For TSA29 the top two
-H1 schedules do not differ detectably in harvested volume or burned footprint on the holdout;
-`L120-spatial-s42` has slightly more treated area and final biomass, while `L120-spatial-s7`
-attained the ±5% realized band on 3 of 30 tapes versus 0 of 30 (confidence interval for the
-difference includes zero). These are paired comparisons within the fixed spatial/level
-selection settings, not a benefit of changing the ranking rule.
+final live biomass is lower and burned footprint is not distinguishable. This comparison
+changes the spatial management policy (spatial vs open) at the same level 1.2 target; it is not
+a same-policy comparison. For TSA29 the top two H1 schedules do not differ detectably in
+harvested volume or burned footprint on the holdout; `L120-spatial-s42` has slightly more
+treated area and final biomass, while `L120-spatial-s7` attained the ±5% realized band on 3 of
+30 tapes versus 0 of 30 (confidence interval for the difference includes zero). These are
+paired comparisons within the fixed spatial/level selection settings, not a benefit of changing
+the ranking rule.
+
+### Additional open-policy holdout comparison (same target and spatial policy)
+
+The requested evaluation of TSA23 `L120-open-s42` used the existing frozen holdout seeds
+801–830 (30 paired tapes; all 30 runs `ok`) with the identical 10-year process configuration
+(`fire`, default `block` policy, dataset `subset_1000`, schedule SHA-256
+`b2d6f66f6284ac1c248cb66747605a77412863eb7ad683d9073058f1755f32d1`, topology
+`subset_1000/topology.csv`, no extra flags) and was paired tape-by-tape with the existing
+`L120-open-s7` holdout runs. Both schedules hold the harvest target and spatial management
+policy constant: both are level 1.2 × 89,457 = 107,348.4 m3 with a ±5% band
+(101,981.0–112,715.8 m3) and both use the unconstrained `open` policy; only the optimizer
+seed/schedule differs (42 vs 7). Both deterministic first-decade volumes lie inside the band:
+106,425.5 m3 (exact fire-off/conventional 106,425.458 m3) for `L120-open-s42` and 109,250.6 m3
+(exact 109,250.615 m3) for `L120-open-s7`. Their screening means were 28,768.2 and 19,063.6 m3
+(shortfalls 77,657.3 m3 / 73.0% and 90,187.0 m3 / 82.6%).
+
+| Comparison (first − second) | Harvested volume (m3) | Treated area (ha) | Final live biomass (t) | Unique burned footprint (ha) | Target attainment (first vs second; denominator) |
+| --- | --- | --- | --- | --- | --- |
+| TSA23 `L120-open-s42` − `L120-open-s7` | +9,968.408 [8,023.157, 11,913.660]; 29/1 tapes | +46.626 [36.841, 56.411]; 29/1 | -1,556.098 [-3,987.357, 875.162]; 11/19 | -17.395 [-55.180, 20.389]; 12/18 | 0/30 vs 0/30; difference 0.0 [0.0, 0.0]; 30 paired tapes |
+
+Holding target and spatial policy fixed, `L120-open-s42` yields more harvested volume and treated
+area than `L120-open-s7` on 29 of 30 paired holdout tapes. The paired final-biomass and burned
+footprint intervals include zero, and neither schedule attained the realized ±5% band on any
+holdout tape. This is a same-policy schedule comparison (optimizer seed 42 vs 7), separate from
+the selected H0/H1 comparison above that changes spatial policy.
 
 ## Fire-off parity, chain prediction and no-action control
 
@@ -274,8 +318,25 @@ selection settings, not a benefit of changing the ranking rule.
   run for 10 years at seed 1 with `--ignition-rate 0` and compared with independent 10-year
   conventional replays under the default block policy. All 31 runs match in harvested product
   volume and treated area (differences reported as 0.0 at 9 decimal places; `matches=1`), with
-  fire count 0 and matching scheduled/refused areas. Files: `fire_off_parity_tsa23.csv`,
-  `fire_off_parity_tsa29.csv`.
+  fire count 0, `scheduled_area_matches=1` and `refused_area_matches=1`; process and
+  conventional scheduled/refused areas agree. Treatment refusal with fire off is not all zero:
+  TSA23 `L120-spatial-s42` refuses 14.574 ha of 458.189 managed ha (3.2%) and `L120-open-s7`
+  0 ha; TSA29 `L120-spatial-s7` refuses 0.513 ha of 194.870 managed ha (0.26%) and
+  `L120-spatial-s42` 0 ha; 8/16 TSA23 and 7/15 TSA29 admissible schedules have nonzero fire-off
+  refusal (maximum 32.925 ha for TSA23 `L080-spatial-s42` and 10.175 ha for TSA29
+  `L080-open-s42`). Files: `fire_off_parity_tsa23.csv`, `fire_off_parity_tsa29.csv`,
+  `fire_off_deterministic_audit.csv`, `fire_off_refusal_summary.csv`.
+- **Deterministic harvest volume reporting:** the portfolio manifest stores first-decade
+  harvest rounded to 0.1 m3 from the 30-year conventional replay; the fire-off parity tables
+  store the exact 10-year process/conventional values to 3 decimals and the difference between
+  those two media is 0.0 at 9 decimals. For the selected and additional TSA23 schedules:
+  H0-top `L120-open-s7` = 109,250.6 m3 (exact 109,250.615), H1-top `L120-spatial-s42` =
+  102,435.5 m3 (exact 102,435.501), and `L120-open-s42` = 106,425.5 m3 (exact 106,425.458);
+  TSA29 `L120-spatial-s7` = 31,451.1 m3 (exact 31,451.092) and `L120-spatial-s42` = 31,077.1
+  m3 (exact 31,077.116). The earlier GitHub summary wording that attached 102,435.5 m3 to H0
+  top is corrected: 102,435.5 is the deterministic volume of H1-top `L120-spatial-s42`; H0-top
+  `L120-open-s7` is 109,250.6 m3. `fire_off_deterministic_audit.csv` records both values and
+  the rounding difference (absolute value at most 0.049 m3) for every admissible schedule.
 - **Chain prediction versus full replay (default block policy):**
 
 | Dataset and schedule | Product cells / max abs difference | Feature cells / max abs difference | Treatment-area cells / max abs difference | Final-state cells / max abs difference |
@@ -300,9 +361,10 @@ selection settings, not a benefit of changing the ranking rule.
    nonetheless first-decade realized attainment under the prescribed fire stress test is 0% for
    the selected TSA23 schedules and at most 10% (3 of 30 holdout tapes) for TSA29
    `L120-spatial-s7`.
-3. TSA23's large shortfall is associated with whole-block refusal after fire-affected age
-   changes, not only with direct fire mortality: fire-off replays have zero refused area and
-   match the deterministic harvest exactly, whereas fire screening runs refuse most managed
+3. TSA23's large shortfall is associated with whole-block refusal under the fire regime, not
+   only with direct fire mortality. Fire-off runs match the conventional deterministic replay
+   exactly, including nonzero schedule/age-window refusals for some candidates (8/16 TSA23 and
+   7/15 TSA29; selected values above), whereas fire screening runs refuse most TSA23 managed
    area and also show large mortality and salvage volumes. TSA29's managed scheduled area is
    much smaller relative to unmanaged area and its refusal fraction is correspondingly low.
 4. The hypothetical graph fire regime is uncalibrated and was not validated against observed
@@ -328,8 +390,11 @@ All replacement tables, trajectories, data dictionary and seven vector PDF figur
 `screening_outcomes_*.csv`, `ranking_*.csv`, `ranking_groups_*.csv` /
 `summary_by_instance_regime.csv`, `selection_*.csv`, `holdout_outcomes_*.csv`,
 `holdout_pairs_*.csv`, `holdout_summary_*.csv` / `holdout_summary_all.csv`,
-`refusal_events_*.csv`, `fire_off_parity_*.csv`, `no_action_control_*.csv` /
-`no_action_control_summary.csv`, `selected_screening_accounting.csv`, `trajectories_*.csv`,
+`holdout_outcomes_tsa23_open.csv`, `holdout_pairs_tsa23_open.csv`,
+`holdout_summary_tsa23_open.csv`, `refusal_events_*.csv`, `fire_off_parity_*.csv`,
+`fire_off_deterministic_audit.csv`, `fire_off_refusal_summary.csv`,
+`no_action_control_*.csv` / `no_action_control_summary.csv`,
+`selected_screening_accounting.csv`, `trajectories_*.csv`,
 `trajectory_summary_*.csv`, `audit_*/`, chain-parity CSVs, `DATA_DICTIONARY.md`, and figures
 `fig_study_area_subsets.pdf`, `fig_harvest_vs_targets.pdf`, `fig_rank_comparison.pdf`,
 `fig_paired_differences.pdf`, `fig_state_trajectories.pdf`, `fig_area_accounting.pdf`,
@@ -380,16 +445,21 @@ python experiments/scripts/verify_portfolio_admissibility.py \
 # Plans are committed as experiments/run_matrix_replacement_*.csv; drive each with:
 python experiments/scripts/run_plan_parallel.py --matrix $PLAN --record $RECORD --ws4 $WS4 \
     --runtime $RUNTIME --workers $WORKERS
+# The open-policy holdout plan uses existing frozen seeds 801-830:
+# experiments/run_matrix_replacement_holdout_tsa23_open.csv
 # Summaries, trajectories, combined tables, figures:
 python experiments/scripts/summarize_replacement.py --runtime $RUNTIME --dataset $DATASET \
     --prefix $PREFIX --portfolio $PORTFOLIO --admissibility $ADMISSIBILITY \
     --screening-record $SCREEN_RECORD --noaction-record $NOACTION_RECORD \
     --fireoff-record $FIREOFF_RECORD --holdout-record $HOLDOUT_RECORD \
     --holdout-selected $SELECTED_FIRST,$SELECTED_SECOND \
+    [--additional-holdout-record experiments/run_matrix_replacement_holdout_tsa23_open_recorded.csv \
+     --additional-holdout-label open --additional-holdout-selected L120-open-s42,L120-open-s7] \
     --revision 0f870cc3ae5dc1c2fb69caa0d592878611ce6ad9 \
     --out-dir paper/results/block_eligibility_replacement
 python experiments/scripts/trajectories_replacement.py --prefix $PREFIX --runtime $RUNTIME \
     --record screen=$SCREEN_RECORD --record holdout=$HOLDOUT_RECORD \
+    [--record holdout=experiments/run_matrix_replacement_holdout_tsa23_open_recorded.csv] \
     --record noaction=$NOACTION_RECORD --record fireoff=$FIREOFF_RECORD \
     --out-dir paper/results/block_eligibility_replacement
 python experiments/scripts/assemble_replacement_tables.py \

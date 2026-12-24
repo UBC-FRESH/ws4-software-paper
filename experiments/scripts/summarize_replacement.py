@@ -694,6 +694,68 @@ def paired_summary(
     return summary
 
 
+def write_holdout_comparison(
+    holdout_rows: list[dict[str, object]],
+    selected_pair: list[str],
+    out_dir: Path,
+    prefix: str,
+    suffix: str = "",
+) -> None:
+    """Write paired holdout rows and their confidence-interval summary.
+
+    Parameters
+    ----------
+    holdout_rows : list of dict of str to object
+        Holdout outcome rows to pair by tape.
+    selected_pair : list of str
+        Two candidate names, first minus second.
+    out_dir : Path
+        Output directory.
+    prefix : str
+        Instance prefix.
+    suffix : str
+        Optional filename suffix such as ``_open``.
+
+    Returns
+    -------
+    None
+        Pair and summary CSVs are written.
+    """
+    if len(selected_pair) != 2:
+        return
+    first, second = selected_pair
+    by_seed: dict[int, dict[str, dict[str, object]]] = defaultdict(dict)
+    for row in holdout_rows:
+        by_seed[int(row["tape"])][str(row["candidate"])] = row
+    pairs: list[dict[str, object]] = []
+    for seed in sorted(by_seed):
+        group = by_seed[seed]
+        if first not in group or second not in group:
+            continue
+        pair: dict[str, object] = {"seed": seed}
+        for name in (first, second):
+            for field in GRADE_FIELDS:
+                pair[f"{name}_{field}"] = group[name][field]
+        for field in GRADE_FIELDS:
+            pair[f"difference_{field}"] = round(
+                float(group[first][field]) - float(group[second][field]), 3
+            )
+        pairs.append(pair)
+    if not pairs:
+        return
+    write_rows(
+        out_dir / f"holdout_pairs_{prefix}{suffix}.csv",
+        list(pairs[0]),
+        pairs,
+    )
+    summary = paired_summary(pairs, first, second)
+    write_rows(
+        out_dir / f"holdout_summary_{prefix}{suffix}.csv",
+        list(summary[0]),
+        summary,
+    )
+
+
 def main() -> None:
     """Write the replacement result tables for one instance.
 
@@ -716,6 +778,22 @@ def main() -> None:
         "--holdout-selected",
         default="",
         help="comma-separated first,second for the holdout comparison; empty uses selection",
+    )
+    parser.add_argument(
+        "--additional-holdout-record",
+        type=Path,
+        default=None,
+        help="optional extra holdout record evaluated on the same frozen tapes",
+    )
+    parser.add_argument(
+        "--additional-holdout-label",
+        default="open",
+        help="filename suffix for the additional holdout comparison",
+    )
+    parser.add_argument(
+        "--additional-holdout-selected",
+        default="",
+        help="comma-separated first,second for the additional holdout comparison",
     )
     parser.add_argument("--revision", required=True, help="WS4 revision")
     parser.add_argument("--out-dir", required=True, type=Path, help="results directory")
@@ -827,6 +905,10 @@ def main() -> None:
             process_areas = harvest_areas(events)
             process_harvest = float(accounts.get(HARVEST_LABEL, 0.0))
             process_treated = float(accounts.get("product.Treated.managed.CC", 0.0))
+            process_scheduled = float(process_areas.get("scheduled_area_ha", 0.0))
+            process_refused = float(process_areas.get("block_refused_area_ha", 0.0))
+            process_managed = float(process_areas.get("managed_area_ha", 0.0))
+            process_unmanaged = float(process_areas.get("unmanaged_area_ha", 0.0))
             conventional = runtime / f"replacement_admissibility_{candidate}"
             conventional_rows = [
                 row
@@ -851,32 +933,55 @@ def main() -> None:
                 for key, value in row.items():
                     if key.endswith("_area_ha") and value:
                         conv_areas[key] += float(value)
+            conventional_scheduled = float(conv_areas.get("scheduled_area_ha", 0.0))
+            conventional_refused = float(conv_areas.get("block_refused_area_ha", 0.0))
+            conventional_managed = float(conv_areas.get("managed_area_ha", 0.0))
+            conventional_unmanaged = float(conv_areas.get("unmanaged_area_ha", 0.0))
+            portfolio_deterministic = float(
+                portfolio.get(candidate, {}).get("decade1_m3", 0.0) or 0.0
+            )
             parity_rows.append(
                 {
                     "candidate": candidate,
                     "tape": int(record["seed"]),
+                    "portfolio_deterministic_decade1_m3": round(portfolio_deterministic, 3),
                     "process_harvest_m3": round(process_harvest, 3),
                     "conventional_harvest_m3": round(conventional_harvest, 3),
                     "difference_harvest_m3": round(process_harvest - conventional_harvest, 9),
+                    "process_minus_portfolio_decade1_m3": round(
+                        process_harvest - portfolio_deterministic, 3
+                    ),
                     "process_harvest_area_ha": round(process_treated, 6),
                     "conventional_harvest_area_ha": round(conventional_treated, 6),
                     "difference_harvest_area_ha": round(process_treated - conventional_treated, 9),
-                    "process_scheduled_area_ha": round(
-                        float(process_areas.get("scheduled_area_ha", 0.0)), 3
+                    "process_scheduled_area_ha": round(process_scheduled, 3),
+                    "conventional_scheduled_area_ha": round(conventional_scheduled, 3),
+                    "process_managed_area_ha": round(process_managed, 3),
+                    "conventional_managed_area_ha": round(conventional_managed, 3),
+                    "process_unmanaged_area_ha": round(process_unmanaged, 3),
+                    "conventional_unmanaged_area_ha": round(conventional_unmanaged, 3),
+                    "process_refused_area_ha": round(process_refused, 3),
+                    "conventional_refused_area_ha": round(conventional_refused, 3),
+                    "process_refused_fraction_of_managed": (
+                        round(process_refused / process_managed, 6)
+                        if process_managed > 0.0
+                        else 0.0
                     ),
-                    "conventional_scheduled_area_ha": round(
-                        float(conv_areas.get("scheduled_area_ha", 0.0)), 3
-                    ),
-                    "process_refused_area_ha": round(
-                        float(process_areas.get("block_refused_area_ha", 0.0)), 3
-                    ),
-                    "conventional_refused_area_ha": round(
-                        float(conv_areas.get("block_refused_area_ha", 0.0)), 3
+                    "conventional_refused_fraction_of_managed": (
+                        round(conventional_refused / conventional_managed, 6)
+                        if conventional_managed > 0.0
+                        else 0.0
                     ),
                     "process_fire_count": int(accounts.get("fire.count_total", 0.0)),
                     "matches": int(
                         abs(process_harvest - conventional_harvest) <= 1e-6
                         and abs(process_treated - conventional_treated) <= 1e-6
+                    ),
+                    "scheduled_area_matches": int(
+                        abs(process_scheduled - conventional_scheduled) <= 1e-3
+                    ),
+                    "refused_area_matches": int(
+                        abs(process_refused - conventional_refused) <= 1e-3
                     ),
                 }
             )
@@ -902,37 +1007,33 @@ def main() -> None:
         ]
         if len(selected_pair) != 2:
             selected_pair = selected[:2]
-        if len(selected_pair) == 2:
-            first, second = selected_pair
-            by_seed: dict[int, dict[str, dict[str, object]]] = defaultdict(dict)
-            for row in holdout:
-                by_seed[int(row["tape"])][str(row["candidate"])] = row
-            pairs: list[dict[str, object]] = []
-            for seed in sorted(by_seed):
-                group = by_seed[seed]
-                if first not in group or second not in group:
-                    continue
-                pair: dict[str, object] = {"seed": seed}
-                for name in (first, second):
-                    for field in GRADE_FIELDS:
-                        pair[f"{name}_{field}"] = group[name][field]
-                for field in GRADE_FIELDS:
-                    pair[f"difference_{field}"] = round(
-                        float(group[first][field]) - float(group[second][field]), 3
-                    )
-                pairs.append(pair)
-            if pairs:
-                write_rows(
-                    args.out_dir / f"holdout_pairs_{args.prefix}.csv",
-                    list(pairs[0]),
-                    pairs,
-                )
-                summary = paired_summary(pairs, first, second)
-                write_rows(
-                    args.out_dir / f"holdout_summary_{args.prefix}.csv",
-                    list(summary[0]),
-                    summary,
-                )
+        write_holdout_comparison(holdout, selected_pair, args.out_dir, args.prefix)
+        if args.additional_holdout_record is not None:
+            additional = [
+                run_metrics(runtime, row, areas, portfolio, args.revision)
+                for row in read_rows(args.additional_holdout_record)
+                if row.get("status") == "ok"
+            ]
+            label = args.additional_holdout_label.strip() or "additional"
+            write_rows(
+                args.out_dir / f"holdout_outcomes_{args.prefix}_{label}.csv",
+                list(additional[0]),
+                additional,
+            )
+            additional_pair = [
+                value.strip()
+                for value in args.additional_holdout_selected.split(",")
+                if value.strip()
+            ]
+            if len(additional_pair) != 2:
+                additional_pair = selected_pair
+            write_holdout_comparison(
+                holdout + additional,
+                additional_pair,
+                args.out_dir,
+                args.prefix,
+                suffix=f"_{label}",
+            )
 
     print(
         f"{args.prefix}: screening runs {len(screening)}, ranking rows {len(ranking)}, "

@@ -1,0 +1,3 @@
+instance,admissible_schedules,fireoff_checked_schedules,nonzero_refusal_schedules,refused_area_min_ha,refused_area_max_ha,refused_area_total_ha,max_refused_fraction_of_managed,max_refused_fraction_candidate,all_harvest_matches,all_scheduled_area_matches,all_refused_area_matches
+tsa23,16,16,8,0.0,32.925,127.529,0.105372,L080-spatial-s42,1,1,1
+tsa29,15,15,7,0.0,10.175,19.038,0.069414,L080-open-s42,1,1,1

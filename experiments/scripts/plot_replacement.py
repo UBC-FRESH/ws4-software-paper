@@ -518,12 +518,29 @@ def plot_paired_differences(results: Path, out: Path) -> None:
     None
         The figure is written.
     """
-    fig, axes = plt.subplots(2, len(PAIR_METRICS), figsize=(14.0, 5.8), constrained_layout=True)
-    for row_index, (prefix, title) in enumerate((("tsa23", "TSA23"), ("tsa29", "TSA29"))):
-        pairs = read_rows(results / f"holdout_pairs_{prefix}.csv")
-        summary = {
-            row["metric"]: row for row in read_rows(results / f"holdout_summary_{prefix}.csv")
-        }
+    comparisons = (
+        (
+            "TSA23 selected: spatial-s42 - open-s7",
+            "holdout_pairs_tsa23.csv",
+            "holdout_summary_tsa23.csv",
+        ),
+        (
+            "TSA23 open policy (both 1.2x): open-s42 - open-s7",
+            "holdout_pairs_tsa23_open.csv",
+            "holdout_summary_tsa23_open.csv",
+        ),
+        (
+            "TSA29 selected: spatial-s7 - spatial-s42",
+            "holdout_pairs_tsa29.csv",
+            "holdout_summary_tsa29.csv",
+        ),
+    )
+    fig, axes = plt.subplots(
+        len(comparisons), len(PAIR_METRICS), figsize=(15.0, 8.2), constrained_layout=True
+    )
+    for row_index, (title, pairs_name, summary_name) in enumerate(comparisons):
+        pairs = read_rows(results / pairs_name)
+        summary = {row["metric"]: row for row in read_rows(results / summary_name)}
         for column, (metric, metric_label) in enumerate(PAIR_METRICS):
             ax = axes[row_index, column]
             differences = [float(row[f"difference_{metric}"]) for row in pairs]
@@ -546,9 +563,8 @@ def plot_paired_differences(results: Path, out: Path) -> None:
                 zorder=3,
             )
             ax.set_title(
-                f"{title}: {metric_label}\ndiff {mean_value:,.2f}, "
-                f"95% CI [{low:,.2f}, {high:,.2f}]",
-                fontsize=7.5,
+                f"{title}\n{metric_label}: {mean_value:,.2f}, 95% CI [{low:,.2f}, {high:,.2f}]",
+                fontsize=6.8,
             )
             ax.tick_params(labelsize=6.5)
             ax.set_xlim(-0.3, 0.6)
