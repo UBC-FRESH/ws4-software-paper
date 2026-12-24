@@ -2,6 +2,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{placeins}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 \setlength{\emergencystretch}{2em}
@@ -16,11 +17,11 @@
                   addressline={2424 Main Mall}, city={Vancouver}, country={Canada}}
 
 \begin{abstract}
-Long-term forest management plans depend on assumptions about future forest conditions that may be invalidated by ecological disturbances. WS4 is an open-source forest estate modelling framework that combines spatial harvest scheduling with stochastic landscape simulation. Both models use a common representation of inventory fragments, management blocks and forest model definitions. Treatments are prescribed at the block level but applied only to the managed area, and then only if every managed constituent is eligible and operable. We describe the conventional and ecological models and a method for evaluating candidate management schedules under wildfire. In two 1,000-block study landscapes in British Columbia, 507 and 251 blocks, respectively, were operable for clearcutting at the initial inventory state. Independent conventional simulations of 16 existing schedules per landscape found that 3 and 15 schedules, respectively, achieved their timber volume targets in all three decades of a 30-year horizon. These volume checks do not establish spatial feasibility or performance under wildfire. The shared modelling representation provides a basis for comparing management alternatives under ecological uncertainty while retaining the spatial and temporal structure of forest estate planning.
+Wildfire can alter both timber availability and the operability of planned forest treatments. WS4 is an open-source framework that integrates spatial forest estate optimization and stochastic landscape simulation through a common inventory, management block partition and forest model. It represents management, wildfire, succession and regeneration as interacting processes, with graph and raster fire-growth models incorporating Canadian Forest Fire Behaviour Prediction System formulations. For two 1,000-block subsets of British Columbia timber supply areas, 31 of 32 candidate schedules met their specified deterministic harvest and spatial requirements. With fire disabled, conventional and ecological simulations agreed on harvested volume and treated area for all 31 schedules. Under an uncalibrated wildfire scenario, selecting a schedule by ensemble mean harvest at a fixed harvest target and spatial policy increased mean first-decade harvest from 19,200 to 29,200 m$^3$ on independent realizations in one landscape (paired difference 9,970 m$^3$; 95\% confidence interval 8,020--11,900 m$^3$), although neither schedule attained its target. Both criteria selected the same schedule in the second landscape. Harvest shortfalls were associated with disrupted treatment eligibility as well as mortality. The integration reveals disturbance-related limitations of deterministic forest plans.
 \end{abstract}
 
 \begin{keyword}
-Forest management planning \sep Harvest scheduling \sep Landscape dynamics \sep Wildfire \sep Stochastic simulation
+Forest estate modelling \sep Harvest scheduling \sep Wildfire \sep Stochastic simulation
 \end{keyword}
 \end{frontmatter}
 
@@ -30,11 +31,11 @@ Forest management planning involves choosing the location, timing and type of in
 
 Spatial forest estate models were developed in part because allocating an aggregate harvest schedule to specific management units after optimization can conceal important conflicts between timber production and spatial objectives. Area-based adjacency constraints, for example, limit the total area of connected harvest openings rather than simply prohibiting the harvest of adjacent stands \citep{mcdill2002,hoganson2000}. Heuristic search methods allow planning models to address spatial relationships and other nonlinear objectives for which exact mathematical programming formulations can be difficult to solve \citep{lockwood1993,crowe2003}. The Forest Simulation Optimization System (FSOS) and Patchworks are examples of target-oriented spatial forest planning systems \citep{liunelson2000,patchworks}. The open-source Wood Supply Simulation System (WS3) supports aggregate Model I optimization and spatial allocation \citep{paradis2026}. WS4 addresses the complementary problem of making spatial arrangement part of the scheduling decision itself. The reviews of \citet{baskent2024} and \citet{jaffray2026} discuss the need for flexible, transparent planning models that accommodate multiple objectives and site-specific conditions.
 
-Landscape succession and disturbance models address a related but distinct question: how does a forest change in response to interacting ecological and management processes? LANDIS-II, for instance, simulates the development of species age cohorts and disturbances on spatially explicit landscapes \citep{scheller2007}; its biomass succession approach represents competition among cohorts \citep{scheller2004}. The value of combining fire simulation and spatial planning is already established. \citet{kim2009} examined the effects of alternative spatial patterns of fuel management on simulated wildfire behaviour. \citet{lauer2020} incorporated spatial fire externalities into a dynamic optimization model of harvest and fuel treatment decisions. \citet{belavenutti2023} optimized the location and timing of fuel treatments within a landscape-scale fuel-break network. These studies demonstrate why management and wildfire cannot always be evaluated independently.
+Landscape succession and disturbance models address a related but distinct question: how does a forest change in response to interacting ecological and management processes? LANDIS-II, for instance, simulates the development of species age cohorts and disturbances on spatially explicit landscapes \citep{scheller2007}; its biomass succession approach represents competition among cohorts \citep{scheller2004}. Previous studies have demonstrated the value of combining fire simulation and spatial planning. \citet{kim2009} examined the effects of alternative spatial patterns of fuel management on simulated wildfire behaviour. \citet{lauer2020} incorporated spatial fire externalities into a dynamic optimization model of harvest and fuel treatment decisions. \citet{belavenutti2023} optimized the location and timing of fuel treatments within a landscape-scale fuel-break network. These studies demonstrate why management and wildfire cannot always be evaluated independently.
 
 A practical modelling challenge is that a forest estate model and an ecological simulator often describe the same landscape at different resolutions, use different definitions of forest state and represent management interventions differently. When a schedule is passed from one model to another, differences in treatment eligibility, growth assumptions or resource accounting can be mistaken for the effects of disturbance. A useful integration must therefore establish precisely which information is shared and which ecological assumptions differ. It should also permit inexpensive exploration of management alternatives before more computationally demanding stochastic evaluation.
 
-We introduce WS4, a spatial forest estate model with an integrated stochastic landscape simulator. Its distinctive design separates the spatial units on which forest attributes are defined from the management units on which decisions are made, and uses the same inventory and treatment definitions to initialize conventional and ecological simulations. The intended contribution is a general modelling framework for comparing spatial management alternatives under ecological uncertainty, rather than a new harvest scheduling heuristic or a calibrated fire-regime model. We describe the two representations of forest dynamics, their relationship to the management decision, and a method for selecting schedules using stochastic simulations. Two small landscapes in British Columbia illustrate the decision problem and the importance of verifying management constraints before drawing ecological conclusions.
+We introduce WS4, an open-source spatial forest estate model with an integrated stochastic landscape simulator. WS4 shares inventory, spatial management units, forest model definitions and prescribed treatments across the conventional and ecological models. Its fire modelling capabilities allow forest management and disturbance to interact within the same landscape simulation. The contribution is the integration of these modelling approaches rather than a new spatial scheduling algorithm or a calibrated fire regime. We first describe the modelling framework, then investigate three questions: (i) can the same spatial harvest schedules be evaluated consistently by the two models when disturbance is disabled; (ii) how do scheduled treatments and timber production respond to wildfire under a specified stochastic process; and (iii) does evaluating candidate schedules across an ensemble of fire realizations change the preferred decision? Two British Columbia study landscapes illustrate these questions.
 
 \section{Model formulation}
 \label{sec:model}
@@ -128,7 +129,7 @@ The cohort representation allows disturbance to affect only part of a fragment w
 
 Annual biomass development uses equations from the biomass succession approach of \citet{scheller2004}, including competition for growing space, above-ground net primary production, developmental mortality and age-related mortality. Calculations account for the area represented by each cohort. Regeneration can establish cohorts on disturbed areas. This is a simplified implementation of biomass succession; it does not include all mechanisms for seed dispersal, serotiny, resprouting and light competition in a complete LANDIS-II landscape model. Track-based growth and cohort-based biomass development represent different assumptions about succession; using the same initial inventory does not imply that the two models will produce identical forest trajectories.
 
-Annual simulation proceeds through disturbance, management, growth and regeneration, followed by resource accounting. Fire affects forest condition before management interventions in the same year. Thus a treatment can be refused, or its realized products can differ from those predicted at the start of the planning horizon. Conversely, a management intervention changes the forest condition encountered by subsequent fires. For a treatment of a block in the stochastic model, Eq.~\eqref{eq:eligibility} is evaluated over the positive-area managed cohorts within its fragments, using their current tracks and ages. Unmanaged cohorts remain untreated. Consequently, following a fire, a young cohort in a managed track can prevent harvest of an otherwise mature block.
+In the configuration evaluated here, annual simulation proceeds through fire, succession, scheduled management, salvage and regeneration, with resource accounting associated with these processes. Fire affects forest condition before management interventions in the same year. Thus a treatment can be refused, or its realized products can differ from those predicted at the start of the planning horizon. Conversely, a management intervention changes the forest condition encountered by subsequent fires. For a treatment of a block in the stochastic model, Eq.~\eqref{eq:eligibility} is evaluated over the positive-area managed cohorts within its fragments, using their current tracks and ages. Unmanaged cohorts remain untreated. Consequently, following a fire, a young cohort in a managed track can prevent harvest of an otherwise mature block.
 
 \subsubsection{Stochastic wildfire model}
 
@@ -142,137 +143,230 @@ Here $p_0$ is the baseline crossing probability, $z_{\mathrm{ref}}$ is a referen
 
 For a reached fragment, severity $r_{f,t}$ is drawn from a uniform distribution within specified bounds and mortality is $m_{f,t}=\min(1,k_m r_{f,t})$. The annual mortality fraction from multiple fires is calculated as one minus the product of their surviving fractions. Each cohort is divided into surviving and killed areas; the killed area becomes an age-zero cohort with zero live biomass, and a specified share of killed biomass is transferred to the standing dead pool. The parent fragment's area is conserved. Salvage is recorded separately from scheduled harvest. A fire footprint is the sum of the areas of distinct fragments reached by fire in a specified interval, not necessarily the area killed or the sum of annual burned areas. Repeated burning is possible.
 
-The second level uses Canadian Forest Fire Behaviour Prediction (FBP) System equations \citep{fbp1992} to calculate rates of spread and fire intensity as functions of fuel type, weather and terrain. In the graph implementation, the rate of spread in the edge direction is obtained from the effective wind and elliptical fire shape. An edge-crossing probability depends on directional spread rate, crossing distance and time increment; it is further modified by the fuel available in the target fragment. This permits management-induced changes in fuel to influence subsequent spread. The available raster fire-growth implementation represents fire on a site grid and maps affected areas to the inventory fragments. A raster representation requires spatial information relating grid cells to fragments. These fire models are included to distinguish estimation of fire behaviour from simulation of a fire regime (the frequency, sizes and spatial distribution of fires). Fire behaviour parameterization alone does not establish a calibrated fire regime. The specified portfolio comparison uses Eq.~\eqref{eq:spread}, not a calibrated or stand-specific FBP simulation.
+The second level uses Canadian Forest Fire Behaviour Prediction (FBP) System equations \citep{fbp1992} to calculate rates of spread and fire intensity as functions of fuel type, weather and terrain. In the graph implementation, the rate of spread in the edge direction is obtained from the effective wind and elliptical fire shape. An edge-crossing probability depends on directional spread rate, crossing distance and time increment; it is further modified by the fuel available in the target fragment. This permits management-induced changes in fuel to influence subsequent spread. The available raster fire-growth implementation represents fire on a site grid and maps affected areas to the inventory fragments. A raster representation requires spatial information relating grid cells to fragments. These fire models are included to distinguish estimation of fire behaviour from simulation of a fire regime (the frequency, sizes and spatial distribution of fires). Fire behaviour parameterization alone does not establish a calibrated fire regime. The portfolio comparison below uses Eq.~\eqref{eq:spread}, not the FBP or raster fire-growth models.
 
 \subsection{Selection of schedules under disturbance}
 
-A conventional optimization can generate schedules quickly relative to stochastic landscape simulation. Rather than simulating a large ensemble for every candidate move, we consider a two-stage decision problem. Let $\mathcal C$ be a finite set of conventionally generated schedules that meet specified deterministic management requirements. The conventional first-period timber harvest is denoted by $V^D(x)$, and the realized scheduled harvest under stochastic realization $\omega$ by $V^S(x,\omega)$. Two selection criteria are
+Conventional optimization avoids repeated ecological simulations during the search for candidate management schedules. Rather than simulating a large ensemble for every candidate move, we consider a two-stage decision problem. Let $\mathcal C$ be a finite set of conventionally generated schedules that meet specified deterministic management requirements. The conventional first-period timber harvest is denoted by $V^D(x)$, and the realized scheduled harvest under stochastic realization $\omega$ by $V^S(x,\omega)$. Two selection criteria are
 \begin{align}
   x_D &= \arg\max_{x\in\mathcal C} V^D(x),\\
   x_S &= \arg\max_{x\in\mathcal C}
   \frac{1}{N}\sum_{i=1}^{N}V^S(x,\omega_i).
   \label{eq:selection}
 \end{align}
-The second criterion maximizes estimated mean timber production over $N$ simulated realizations; it is not a risk-averse objective. A distinct criterion would maximize the probability of meeting a timber target or optimize lower-tail outcomes. When the two criteria choose different plans, their realized outcomes can be compared on an independent set of paired stochastic realizations. When they choose the same plan, there is no difference attributable to the selection method. Neither method proves global stochastic optimality; both select from the same finite candidate set.
+The second criterion maximizes estimated mean scheduled timber production over $N$ simulated realizations; it is not a risk-averse objective. A distinct criterion would maximize the probability of meeting a timber target or optimize lower-tail outcomes. When the two criteria choose different plans, their realized outcomes can be compared on an independent set of paired stochastic realizations. When they choose the same plan, there is no difference attributable to the selection method. Neither method proves global stochastic optimality; both select from the same finite candidate set.
+
+\subsection{Software implementation}
+
+WS4 is implemented in Python and provides command-line and programmatic interfaces for preparing forest estate models, generating schedules and evaluating them. Input forest model definitions and spatial inventory tables are converted into a common set of fragment, block, track, treatment, curve and adjacency tables. This separates the data preparation problem from repeated simulations while preserving the associations between inventory units and management actions. The conventional evaluator can calculate changes in time-dependent resource accounts when a schedule is modified; full simulation can independently recalculate the resulting landscape state and account trajectories. The ecological evaluator initializes the species cohorts from the same input tables and executes the prescribed interventions alongside ecological processes. Each process records its events and the associated changes in state or resource accounts. Spatial data can be stored separately in the instance dataset; the graph representation does not require the original polygon geometries to be loaded for every simulation.
+
+The stochastic simulator supports reproducible realizations through random draws indexed by the process, spatial unit, simulation year and draw number. A process can emit an event conditional on the current landscape state, so the same stochastic realization identifier does not enforce the same fire history for different schedules. Common random numbers permit paired comparisons while retaining feedback between management and disturbance. The conventional optimization, process evaluation and finite-portfolio ranking described here are distinct calculations: the full conventional goal-programming objective is not optimized directly over a stochastic ensemble.
 
 \section{Experimental design}
 \label{sec:design}
 
 \subsection{Study landscapes}
 
-The study uses two small subsets of timber supply areas (TSAs) in British Columbia, Canada (Table~\ref{tab:landscapes}). The underlying estate instances were prepared from provincial forest inventory and land-base information with the Forest Estate Modelling Integration Core (FEMIC; \citealp{femic}). Forest model definitions and inventory data are maintained in versioned instance repositories; large data files are managed with DataLad \citep{halchenko2021}. The TSA23 experiment uses the October 2026 instance data release and the TSA29 experiment uses a validated instance retrieved from its DataLad repository. Simulation years are offsets from the starting inventory state, not calendar-year predictions; no common calendar base year is imposed on the two inventories.
+The two study landscapes were 1,000-block subsets of timber supply areas (TSAs) in central and south-central British Columbia, Canada (Fig.~\ref{fig:study}; Table~\ref{tab:landscapes}). The underlying estate models were prepared from provincial forest inventory and land-base information with the Forest Estate Modelling Integration Core (FEMIC; \citealp{femic}). Forest model definitions and inventory data are maintained in versioned instance repositories, with large data files managed using DataLad \citep{halchenko2021}.
 
-For TSA23, 1,000 blocks were selected by traversing the adjacency graph from a specified starting block and retaining the induced adjacency graph. TSA29 was similarly sampled within the part of the instance for which topology was available (9,720 out of 421,945 blocks). These selections provide connected computational study landscapes but are not random or representative samples of the full TSAs. In Table~\ref{tab:landscapes}, managed area denotes area assigned to tracks offering a treatment, as defined in Eq.~\eqref{eq:managed}. This is not necessarily currently operable area. The experiments do not estimate provincial or TSA-level allowable harvests.
+The 100 Mile House instance (TSA 23) uses the 2025 provincial Vegetation Resources Inventory, with ages projected to 31 December 2025 (effective start of 2026). The Nicola instance (TSA 29) uses the validated forest model with base year 2026. Simulation years are offsets from these inventory states. The subsets were selected by traversing the block adjacency graphs and retaining the corresponding fragments and edges. In TSA 29 the selection was confined to the portion of the instance with available topology (9,720 of 421,945 blocks). Neither subset is a probability sample of its TSA. The subsets are used for a computational comparison, not for estimating timber supply at the TSA scale.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_study_landscapes.pdf}
+  \caption{Study landscapes in British Columbia. Regional outlines are shown for context; dark green polygons in panels (b) and (c) denote the subset fragments for which public geometry was available (1,091 of 1,797 in TSA 23 and 1,546 of 1,554 in TSA 29). All fragments in the compiled subsets were included in the simulations. The provincial outline is from Natural Earth (1:50 million; \url{https://www.naturalearthdata.com}); TSA boundaries and fragment geometries are from the FEMIC instance datasets.}
+  \label{fig:study}
+\end{figure}
 
 \begin{table}[htbp]
 \centering
-\caption{Characteristics of the two study landscapes. The harvest reference is the change in standing managed timber volume between years 0 and 9 under conventional simulation without treatment. It is an experimental target, not a statutory allowable cut.}
+\caption{Study landscape characteristics and initial clearcutting operability. Managed area comprises fragments with at least one treatment defined in the forest model; it does not equal the currently operable area. The decadal harvest reference is the increase in standing managed timber volume between offsets 0 and 9 in the conventional no-treatment simulation, not an allowable annual cut.}
 \label{tab:landscapes}
 \begin{tabular}{lrr}
 \toprule
- & TSA23 & TSA29 \\
+ & TSA 23 & TSA 29 \\
 \midrule
 Management blocks & 1,000 & 1,000 \\
 Inventory fragments & 1,797 & 1,554 \\
-Total area (ha) & 12,850.1 & 10,945.6 \\
-Managed area (ha) & 8,633.9 & 4,355.6 \\
+Total area (ha) & 12,850 & 10,946 \\
+Managed area (ha) & 8,634 & 4,356 \\
 Block adjacency edges & 3,496 & 2,862 \\
+Initially operable blocks & 507 & 251 \\
+Initially inoperable managed blocks & 291 & 303 \\
+Unmanaged-only blocks & 202 & 446 \\
+Initially operable managed area (ha) & 3,830 & 1,578 \\
 Decadal harvest reference (m$^3$) & 89,457 & 27,191 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Candidate schedules and deterministic checks}
+\subsection{Candidate schedules and deterministic verification}
 
-Candidate schedules span 30 years (three ten-year periods) and permit clearcutting only. The design considers four harvest target levels (60, 80, 100 and 120\% of the reference in Table~\ref{tab:landscapes}), with a tolerance of $\pm5\%$ of the target in each period, and two spatial policies: no opening-size or green-up limit, and a maximum opening of 40 ha with ten-year green-up. For each combination the search budget is 20,000 simulated annealing iterations or five minutes, using four threads; two searches use different random seeds (7 and 42). This gives 16 candidate slots per landscape.
+Candidate schedules spanned 30 years (three ten-year periods). Four harvest target levels (60, 80, 100 and 120\% of the reference in Table~\ref{tab:landscapes}) were combined with two spatial policies: no opening-size or green-up limit, and a maximum opening of 40 ha with ten-year green-up. Each decade had a harvest band of $\pm5\%$ of its target. Two simulated annealing searches (random seeds 7 and 42), each limited to 20,000 iterations or five minutes using four threads, were conducted for every combination. The search action set included clearcutting and, where defined, fuel treatment; only clearcut prescriptions were retained for the portfolio comparison. This gave 16 candidate slots per landscape.
 
-We first determined block operability for clearcutting at the initial inventory state by applying Eq.~\eqref{eq:eligibility}. To assess the importance of evaluating eligibility at the time of intervention, we then simulated each of 16 previously generated schedules per landscape for 30 years, allowing an intervention only when all managed constituents were eligible. The existing schedules were generated before the common managed-part rule was enforced. These simulations quantify the treatment area and products realized from prescribed actions rather than asserting that those schedules are feasible. Harvest target attainment was assessed separately for each decade.
+We assessed initial clearcutting operability using Eq.~\eqref{eq:eligibility}. We then independently simulated each candidate schedule for 30 years, applying the current eligibility rule at each prescribed treatment. An admissible candidate had to meet its harvest band in each decade; candidates generated under the spatially constrained policy additionally had to have no realized opening-size or green-up violations. Spatial constraints were checked using the adjacency graph and the set of blocks actually treated by the independent simulation. Inadmissible or duplicate schedules were not replaced. Admissibility refers to meeting these harvest and spatial criteria, not to acceptance of every prescribed intervention.
 
-In the full decision comparison, the schedules will be regenerated under the common treatment rule and assessed by independent conventional simulation. Admission to the comparison requires meeting the decadal timber bands and, for the restricted policy, both spatial limits. Alternatives generated under different spatial policies represent distinct decision problems; the primary comparison of selection methods must hold spatial requirements fixed.
+For three additional verification schedules (two in TSA 23 and one in TSA 29), we compared account values and final fragment states predicted from individual block treatment sequences with those calculated by full conventional simulation. As a separate test of compatibility between the conventional and ecological models, we evaluated every admissible schedule for ten years with the fire ignition rate set to zero, using one realization per schedule, and compared harvested volume, harvested area and refused area with the ten-year conventional replay. This test concerns management accounts, not equivalence of ecological and conventional biomass trajectories.
 
-\subsection{Stochastic simulation design}
+\subsection{Stochastic evaluation}
 
-The stochastic comparison is specified for the first ten years of each 30-year schedule. The fire regime is hypothetical: the input datasets do not provide the historical fire-size sample needed for its calibration. The graph model uses $\lambda=0.01$ ignitions per positive-fuel fragment per year, $p_0=0.45$, $z_{\mathrm{ref}}=20$ t ha$^{-1}$, $d_0=250$ m, no directional wind effect, uniform severity between 0.2 and 1, $k_m=0.8$, and a snag fraction of 0.1. Initial fuel is zero; annual regeneration probability is 0.25. The ignition rate is per fragment, so changing inventory fragmentation could change the implied ignition density. These parameters are not estimated from the two study landscapes. This is a stress test rather than a prediction of actual future fire occurrence or timber losses.
+We evaluated the first ten years of the 30-year schedules using the stochastic graph fire model (Eq.~\eqref{eq:spread}). The fire scenario was intentionally hypothetical, as the study datasets do not contain the observations required to calibrate a fire regime. The model used an ignition rate of 0.01 per positive-fuel fragment-year, baseline edge-crossing probability 0.45, reference fuel density 20 t ha$^{-1}$, distance decay scale 250 m, no directional wind effect and uniform severity in $[0.2,1]$. The mortality factor was 0.8, the fraction transferred to standing dead biomass was 0.1, and propagation was limited to 10,000 steps per fire. Salvage was modelled with a one-year delay and a volume conversion of 1 m$^3$ t$^{-1}$. The regeneration configuration used an establishment probability of 0.25, maximum regeneration age five years, establishment biomass 20 t ha$^{-1}$, establishment fuel 3 t ha$^{-1}$ and a juvenile biomass ceiling of 25 t ha$^{-1}$. These parameters were not fitted to the study landscapes.
 
-The design evaluates each admissible candidate on 20 common stochastic realizations per landscape and ranks it by conventional first-decade harvest and by mean realized first-decade timber harvest, using the mean of the lowest four simulated harvest volumes only as a tie-breaker for the second criterion. The selected schedules are then to be evaluated on 30 additional, independent realizations. Where two criteria select the same schedule there is no difference in the selected decision; comparison of the two highest-ranked ensemble alternatives is a separate analysis.
+We evaluated each admissible candidate on 20 common stochastic realizations per landscape (seeds 301--320 for TSA 23, 601--620 for TSA 29), and also simulated a schedule with no prescribed harvest on the same realization set. The conventional criterion ranked candidates by deterministic first-decade harvest. The ensemble criterion ranked them by mean realized scheduled harvest over the 20 realizations; the mean of the lowest four harvested volumes was used only to break ties. The selection criteria were applied both across the full portfolio and within each spatial policy and harvest level. Comparing schedules generated under different policies addresses selection across configurations, whereas comparisons under a common policy and target isolate the choice of schedule within that decision problem.
 
-Common random numbers index random draws to processes, spatial locations, years and draw numbers. They reduce avoidable variability between evaluations without requiring identical fires: changes to fuel can alter ignition and spread. For each paired comparison, the analysis uses one difference per realization, its mean and an approximate 95\% paired $t$ interval, and records the fraction of realizations meeting the first-decade target band. Such intervals describe sampling uncertainty conditional on the hypothetical disturbance process rather than uncertainty in fire parameters or generalization to other forests.
+For the overall selection, we compared the top candidates on 30 independent stochastic realizations (seeds 801--830 for TSA 23, 901--930 for TSA 29). To distinguish schedule selection from changes in spatial policy, as a supplemental comparison we evaluated the ensemble choice within the unrestricted TSA 23 policy on the same 30 frozen holdout seeds and paired its outcomes with those of the existing conventional choice. Both schedules had the 120\% harvest target; their selection was determined by the original screening rankings, not by holdout outcomes. The holdout seeds were specified before screening and were not used to rank schedules. When both criteria selected the same candidate, we instead compared the top two ensemble-ranked candidates and treated this as a separate schedule comparison. The response variables were first-decade scheduled harvest volume, target attainment (harvest within the prescribed band), treated and refused managed area, final live biomass, and the area of distinct fragments reached by fire. Timber recovered by salvage was accounted for separately from scheduled harvest. The estimated burned footprint was calculated independently from the distinct fragment IDs in fire event records; this is a footprint of reached fragments, not an estimate of the fraction of each fragment killed.
 
-\section{Preliminary results}
+For each holdout comparison we calculated the mean difference and approximate 95\% paired $t$ confidence interval using one difference per realization. Target attainment was summarized as counts out of 30. These comparisons describe variation under the specified hypothetical disturbance process; the intervals do not incorporate uncertainty in ecological parameters, fire regime calibration or inference to the full TSAs.
+
+\section{Results}
 \label{sec:results}
 
-\subsection{Managed area and block operability}
+\subsection{Treatment eligibility and conventional performance}
 
-Clearcutting was operable initially in 507 of the 1,000 TSA23 blocks and 251 of the 1,000 TSA29 blocks (Table~\ref{tab:operability}). The qualifying managed areas were 3,829.8 and 1,578.2 ha, respectively, representing 44.4\% and 36.2\% of those landscapes' managed areas. Blocks containing no managed fragments accounted for 202 and 446 blocks, respectively. All other blocks were initially inoperable because of harvest age restrictions. In TSA23, two blocks containing a total of 20.6 managed ha were initially operable for fuel treatment.
+Initially, 507 blocks in TSA 23 and 251 in TSA 29 were operable for clearcutting, comprising 44.4\% and 36.2\% of the managed area, respectively (Table~\ref{tab:landscapes}). A further 291 and 303 blocks, respectively, contained managed area but were inoperable because of age restrictions. The remaining blocks contained no managed fragments. The distinction matters even within individual blocks. For example, one TSA 23 block contained a 2.80-ha managed fragment aged 132 years (minimum harvest age 80 years) and a 0.42-ha retained fragment. Clearcutting was permissible on its 2.80 ha of managed area. Another block contained 10.75 managed ha aged 76 years (minimum harvest age 90 years) and 3.72 unmanaged ha; the block was not operable.
+
+All 16 TSA 23 candidate schedules and 15 of 16 TSA 29 schedules met the independent conventional admissibility criteria (Table~\ref{tab:feasibility}). The excluded TSA 29 schedule was generated under the unrestricted policy at the highest harvest level: it harvested 52,500 m$^3$ in the first decade, above the upper band limit of 34,300 m$^3$. All 16 schedules generated with spatial constraints had zero realized opening-size and green-up violations. Schedules generated without spatial limits did not necessarily satisfy those limits when assessed retrospectively.
 
 \begin{table}[htbp]
 \centering
-\caption{Clearcutting operability at the initial inventory state. Areas are measured in hectares; blocks without managed area do not enter the operability test. An inoperable managed block has at least one managed constituent outside its eligible age interval.}
-\label{tab:operability}
-\begin{tabular}{lrr}
+\caption{Conventional admissibility by landscape and spatial policy. Opening-size and green-up violations were counted independently on realized treatments over 30 years. The unrestricted policy does not impose these limits; its violation counts are reported for comparison, including the excluded TSA 29 candidate.}
+\label{tab:feasibility}
+\begin{tabular}{llrrr}
 \toprule
- & TSA23 & TSA29 \\
+Landscape & Policy & Admitted & Opening & Green-up \\
+ & & (of 8) & violations & violations \\
 \midrule
-Operable blocks & 507 & 251 \\
-Inoperable managed blocks & 291 & 303 \\
-Unmanaged-only blocks & 202 & 446 \\
-Managed area (ha) & 8,633.9 & 4,355.6 \\
-Operable managed area (ha) & 3,829.8 & 1,578.2 \\
-Inoperable managed area (ha) & 4,804.1 & 2,777.4 \\
-Unmanaged area (ha) & 4,216.2 & 6,590.0 \\
+TSA 23 & Unrestricted & 8 & 3--11 & 16--59 \\
+       & Constrained  & 8 & 0 & 0 \\
+TSA 29 & Unrestricted & 7 & 5--11 & 7--42 \\
+       & Constrained  & 8 & 0 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Management status and eligibility have different implications even within the same block. For example, one TSA23 block comprises a 2.804-ha managed fragment aged 132 years with a minimum clearcutting age of 80 years and a 0.419-ha unmanaged fragment. The block is eligible for clearcutting but only the 2.804-ha managed fragment is treated. A second block comprises a 10.752-ha managed fragment aged 76 years with a minimum clearcutting age of 90 years and 3.718 ha of unmanaged area. The managed fragment fails its age condition and the block is inoperable.
+For the three verification schedules, the compared conventional feature and product accounts and final fragment states agreed between independent calculations; the largest absolute treated-area discrepancy was $9.92\times10^{-6}$ ha. The ten-year ecological simulations without fire reproduced the conventional harvested volume, harvested area and refused area to the reported precision for every admitted schedule. Nonzero refused area occurred in eight TSA 23 and seven TSA 29 schedules in both models, illustrating why admission to the portfolio is distinct from acceptance of every prescription. These checks verify the consistency of management accounting on the schedules evaluated, although they do not imply equivalence of the two representations of forest succession.
 
-\subsection{Treatment area and harvest target attainment}
+\subsection{Harvest shortfall under wildfire}
 
-Conventional evaluation of the 16 prescribed schedules in each landscape produced the ranges in Table~\ref{tab:replay}. In TSA23, harvest was prevented on 11.4--420.4 ha of scheduled managed area, depending on schedule, and only three schedules met their harvest bands in every decade. In TSA29, 15 of the 16 schedules met all three harvest bands, with 0--81.0 ha of scheduled managed area refused. Unmanaged area was excluded from treated and refused managed area. These are realized products from the existing schedules, not results of a new search over feasible schedules. Meeting the timber bands does not establish conformance with the spatial requirements, which must be independently evaluated.
+The magnitude of the harvest shortfall differed between the two landscapes (Fig.~\ref{fig:screen}). In TSA 23, mean harvest over the 20 screening realizations was 63--83\% below the conventional harvest, depending on the schedule; none of the 320 schedule-realization evaluations attained its target band. In TSA 29, the corresponding mean shortfalls were 3.6--10.8\%, and 123 of 300 schedule-realization evaluations attained their bands. The no-scheduled-harvest simulations had mean ten-year distinct-fragment fire footprints of approximately 9,890 ha in TSA 23 (77\% of the subset area) and 2,800 ha in TSA 29 (26\%). These are outcomes of the assumed fire process and not estimates of historical wildfire probability.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_screening_harvest.pdf}
+  \caption{Conventional first-decade harvested volume versus realized scheduled harvest with wildfire for each admissible schedule. Symbols represent means of 20 stochastic realizations; vertical lines show the minimum and maximum realized harvest. Circles denote the spatially constrained policy and squares the unrestricted policy. The dashed line denotes equal harvest in the two models. Axis scales differ between landscapes.}
+  \label{fig:screen}
+\end{figure}
+
+The fire simulations also reveal a mechanism for harvest loss that is not captured by reductions in standing volume alone. Some blocks became inoperable because their managed constituents no longer satisfied the treatment age conditions. For the two TSA 23 schedules selected across the full portfolio, approximately two-thirds to five-sixths of the scheduled managed area was refused in the screening runs (Table~\ref{tab:screening}). Their corresponding fire-off refusals were 14.6 ha (ensemble choice) and zero (conventional choice). For the two leading TSA 29 schedules, refusals averaged approximately 6\% of scheduled managed area, with fire-off refusals of 0.5 and zero ha. In every run, the scheduled area was partitioned into managed and unmanaged area, and the scheduled managed area into harvested and refused managed area; refusals included managed constituents that were individually operable but belonged to an inoperable block. These observations associate harvest shortfalls with mortality and disrupted treatment eligibility, without attributing a particular fraction of the volume loss to either mechanism.
 
 \begin{table}[htbp]
 \centering
 \small
-\caption{Realized treatment area and harvest over 30 years for 16 prescribed schedules per landscape. Values are ranges across schedules, not confidence intervals; target attainment is the number of schedules achieving all three decadal volume bands. Area totals sum treatment events and are not necessarily unique spatial area.}
-\label{tab:replay}
-\begin{tabular}{lrr}
+\caption{Screening results for the overall conventional and ensemble choices in TSA 23 and the common choice and ensemble runner-up in TSA 29. Each schedule has a target of 120\% of the decadal reference; all except the TSA 23 conventional choice use the constrained spatial policy. Harvest and area values for fire simulations are means across 20 realizations. The refusal percentage is relative to scheduled managed area; fire-off refusal is from a single ten-year simulation.}
+\label{tab:screening}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}
 \toprule
- & TSA23 & TSA29 \\
+ & \multicolumn{2}{c}{TSA 23} & \multicolumn{2}{c}{TSA 29} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Conv. & Ensemble & Common & Runner-up \\
 \midrule
-Scheduled area (ha) & 949--2,207 & 681--1,605 \\
-Treated managed area (ha) & 619--1,343 & 322--681 \\
-Refused managed area (ha) & 11--420 & 0--81 \\
-Harvested volume (m$^3$) & 153,309--304,604 & 47,497--120,325 \\
-All three bands met (of 16) & 3 & 15 \\
+
+Conv. harvest (10$^3$ m$^3$) & 109.3 & 102.4 & 31.45 & 31.08 \\
+Mean harvest (10$^3$ m$^3$) & 19.1 & 36.8 & 29.72 & 29.22 \\
+Managed scheduled (ha) & 485 & 458 & 195 & 200 \\
+Managed refused (ha) & 407 & 304 & 11.5 & 12.2 \\
+Managed refused (\%) & 83.9 & 66.3 & 5.9 & 6.1 \\
+Fire-off refusal (ha) & 0 & 14.6 & 0.5 & 0 \\
+Bands attained (of 20) & 0 & 0 & 2 & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The optimizer's candidate-generation procedure identified clearcutting sequences for 561 TSA23 and 348 TSA29 blocks over the 30-year horizon. Initial operability therefore differs from the set of blocks available over the full planning period. The comparison of predicted and independently simulated conventional accounts for three selected schedules confirmed agreement to the reported precision for all compared product and feature account values and final fragment states; the largest treated-area discrepancy was $9.92\times10^{-6}$ ha. These checks establish numerical consistency for the tested schedules and do not establish the feasibility of the full portfolio.
+\subsection{Selection of management schedules}
 
-\subsection{Stochastic comparison}
+For TSA 23 the highest conventional first-decade harvest was obtained by an unrestricted schedule, whereas the constrained schedule with the third-highest conventional harvest had the highest ensemble mean (Table~\ref{tab:screening}). Both schedules had the same nominal target. Within the unrestricted policy, conventional and ensemble ranking also chose different schedules: the ensemble-selected unrestricted schedule had a mean screening harvest of 28,800 m$^3$ compared with 19,100 m$^3$ for the conventional choice. The two criteria chose the same constrained schedule. In TSA 29, both criteria identified the same preferred schedule across the portfolio and within each spatial policy. Thus ensemble evaluation changed the highest-ranked candidate in TSA 23 but not TSA 29.
 
-The regenerated portfolios and corresponding wildfire simulations have not yet been evaluated under the managed-part treatment rule. No stochastic ranking, selection benefit, or probability of harvest target attainment is reported.
+The within-policy comparison in TSA 23 provides a direct assessment of schedule selection at a fixed harvest target and spatial policy. On the 30 holdout realizations, the unrestricted ensemble choice yielded greater harvested volume on 29 realizations. Mean harvest was 29,200 m$^3$, compared with 19,200 m$^3$ for the conventional choice (52\% increase; paired mean difference 9,970 m$^3$, 95\% CI 8,020--11,900 m$^3$; Fig.~\ref{fig:heldout}a; Table~\ref{tab:heldout}). The ensemble choice also treated 46.6 ha more managed area on average, but neither schedule attained the harvest band in any realization. The differences in final live biomass and burned footprint had confidence intervals spanning zero. Thus a substantial harvest difference occurred even with the target and spatial policy held fixed.
 
+When selection was allowed across spatial policies, the TSA 23 schedule selected by the ensemble criterion had higher realized harvest on all 30 paired realizations than the schedule selected by the conventional criterion (Fig.~\ref{fig:heldout}; Table~\ref{tab:heldout}). Mean harvest increased by 17,100 m$^3$ (95\% CI 15,400--18,800 m$^3$), or 89\% relative to the conventional choice. Neither schedule achieved its target band on any holdout realization. The ensemble-selected schedule treated more area and had lower final live biomass; the confidence interval for the difference in burned footprint included zero. Because the selections differed in spatial policy as well as schedule, the overall contrast does not isolate the effect of stochastic ranking under fixed spatial constraints.
+
+For TSA 29, the overall choices were identical. The separate comparison of the two leading ensemble-ranked schedules showed no clear difference in realized harvest (mean difference $-171$ m$^3$, 95\% CI $-854$ to 511 m$^3$). The common choice attained the target band in three of 30 realizations compared with zero for the runner-up. This comparison estimates the difference between two candidate schedules, not an improvement attributable to the selection criterion.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{fig_holdout_harvest.pdf}
+  \caption{Paired first-decade scheduled harvest on 30 independent realizations per comparison. (a) TSA 23: ensemble versus conventional choice within the unrestricted spatial policy at the 120\% reference target. (b) TSA 23: ensemble versus conventional choice across spatial policies. (c) TSA 29: the common choice of both criteria versus the ensemble runner-up. Each point is a paired realization; the white diamond represents the sample means. The dashed diagonal indicates equal harvest. Axis scales are identical for the two TSA 23 contrasts and differ for TSA 29.}
+  \label{fig:heldout}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Independent holdout comparisons of management schedules. Differences are ensemble minus conventional choice in TSA 23 and common choice minus ensemble runner-up in TSA 29. Each comparison uses 30 paired realizations; the TSA 23 contrasts share the conventional schedule realizations. Target attainment is reported as counts (first versus second). Burned footprint is distinct fragment area reached by fire.}
+\label{tab:heldout}
+\begin{tabular}{lrr}
+\toprule
+Outcome & Mean difference & 95\% CI \\
+\midrule
+\multicolumn{3}{l}{\textit{TSA 23: fixed unrestricted spatial policy}} \\
+Harvest (m$^3$) & 9,970 & [8,020, 11,900] \\
+Harvested area (ha) & 46.6 & [36.8, 56.4] \\
+Final live biomass (t) & $-1,560$ & [$-3,990$, 875] \\
+Burned footprint (ha) & $-17.4$ & [$-55.2$, 20.4] \\
+Target attained & 0/30 vs 0/30 & --- \\
+\addlinespace
+\multicolumn{3}{l}{\textit{TSA 23: across spatial policies}} \\
+Harvest (m$^3$) & 17,100 & [15,400, 18,800] \\
+Harvested area (ha) & 72.6 & [64.6, 80.6] \\
+Final live biomass (t) & $-3,140$ & [$-5,410$, $-861$] \\
+Burned footprint (ha) & $-0.3$ & [$-40.4$, 39.8] \\
+Target attained & 0/30 vs 0/30 & --- \\
+\addlinespace
+\multicolumn{3}{l}{\textit{TSA 29: common choice versus ensemble runner-up}} \\
+Harvest (m$^3$) & $-171$ & [$-854$, 511] \\
+Harvested area (ha) & $-6.5$ & [$-10.1$, $-2.8$] \\
+Final live biomass (t) & $-745$ & [$-1,320$, $-170$] \\
+Burned footprint (ha) & 16.3 & [$-10.4$, 43.1] \\
+Target attained & 3/30 vs 0/30 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
 \section{Discussion}
 
-Spatial forest estate optimization and landscape simulation answer complementary questions. The former seeks a schedule meeting planning objectives under assumed forest development; the latter estimates distributions of outcomes when a schedule is exposed to ecological processes. Combining them allows a planner to examine management alternatives without redefining the units of management and forest development for a second model.
+\subsection{Integration of forest planning and landscape processes}
 
-The distinction between managed area and currently operable area is fundamental to linking these models. A block may contain both harvestable forest and forest designated for retention. An otherwise operable block need not be excluded because of its retained area, nor should the retained area enter calculations of harvested volume. Conversely, an immature managed constituent cannot be disregarded simply because the remainder is eligible for harvest. The two study landscapes differ substantially in the fraction of their managed area initially operable. The completed conventional simulations also show that schedules can fall short of their intended harvest targets because actions prescribed at the block level encounter managed fragments that fail the operability test. These results motivate evaluation of treatment eligibility throughout the planning horizon rather than a single initial screening of blocks.
+The principal advantage of the shared representation in WS4 is that the interventions generated by a forest estate optimization have an explicit interpretation in a landscape simulator. Management decisions remain associated with blocks, while forest development, eligibility and resource accounting are resolved at the constituent fragment or cohort level. In the absence of wildfire, scheduled harvest and area accounts agreed between the conventional and stochastic models for the 31 tested schedules. This provides evidence that changes in harvest in the fire simulations are not simply artifacts of incompatible management accounting. It does not validate all treatment types, ecological state variables or growth trajectories.
 
-The stochastic comparison raises an additional decision question. Fire can change the age distribution and resource attributes of managed fragments between the date a treatment is prescribed and the date it is scheduled. That may change the admissibility and realized products of the intervention, even when standing timber remains in the block. Management also changes the fuels encountered by later fires. A fixed schedule evaluated on multiple realization histories can therefore quantify consequences such as harvest shortfall, the probability of reaching production targets and changes in biomass or fire footprint. Maximizing expected harvest is not equivalent to maximizing target attainment, and a larger expected volume is not by itself evidence of reduced risk. These alternatives require empirical evaluation under a fixed management formulation and comparable spatial constraints.
+Treatment operability is evaluated against current forest state rather than fixed at the time a schedule is generated. This property is particularly consequential in spatial models, where an intervention is a decision for a management unit and not for each constituent in isolation. In TSA 23, fragmentation of managed forest into cohorts of different post-disturbance ages can prevent the planned treatment of a block even when part of it remains individually operable. The treatment rule amplifies the implications of local mortality for the feasibility of a spatial schedule. The rule is also relevant without disturbance: ignoring retained forest in a block is different from ignoring immature managed forest. Treating these cases identically can alter both the feasible scheduling problem and realized harvest. The appropriate block definition, retained area and treatment rules therefore need to reflect the management assumptions of the application.
 
-It is also important to distinguish fire behaviour from long-term fire regimes. The graph model represents how spatial connectivity and available fuel affect spread, but does not simulate a calibrated fire climate, suppression or empirically established ignition density. Its results can depend on the spatial resolution of inventory fragments. The FBP and raster fire-growth representations provide a means to characterize individual fires in greater physical detail. Regional application would require empirical estimates of ignition, fire weather, fuel properties, fire-size distributions and treatment effects. Cohort biomass and conventional forest yield are not interchangeable; using realized post-disturbance conditions to formulate a new planning problem may require additional biological information. The specified experiments evaluate fixed schedules and do not implement adaptive reoptimization.
+These interactions distinguish the integrated simulator from an approach in which fire losses are applied only as adjustments to expected yield. A spatial disturbance can affect future treatment availability, while management can affect the forest conditions on which subsequent disturbances act. The experiment evaluated one direction of this interaction in particular detail---the consequences of fire for scheduled harvest---because it did not compare explicit fuel-treatment plans or estimate the causal effect of harvesting on wildfire. The integrated FBP and raster fire-growth representations are relevant to analyses involving location-specific fire weather, fuels and treatment effects, including those considered by \citet{kim2009,lauer2020,belavenutti2023}. The present results do not validate those fire models.
 
-WS4's common representation permits conventional search followed by ecological evaluation of a selected set of alternatives. This complements more specialized spatial fire optimization formulations such as those of \citet{kim2009,lauer2020,belavenutti2023}. The two small computational landscapes are not representative samples of their TSAs; the current conventional checks provide no evidence of full-estate performance, optimality or calibrated ecological predictions. Objectives involving habitat, carbon, fuel and transport can be formulated in this representation, but their trade-offs are not evaluated here.
+\subsection{Implications for selecting spatial schedules}
+
+The two test landscapes illustrate why evaluating a schedule under multiple stochastic realizations can add information to a deterministic harvest comparison. In TSA 23, the conventional and ensemble rankings were materially different, whereas in TSA 29 they identified the same preferred schedule. In the former, a large relative improvement in ten-year harvest did not translate into attainment of the nominal target. Moreover, the improvement across spatial policies was accompanied by a decrease in standing live biomass and no clear change in burned footprint. These results caution against interpreting greater harvested volume as evidence of greater ecological resilience or lower fire exposure.
+
+A planner should first specify the acceptable spatial and resource constraints, and then compare feasible alternatives under those constraints. Ranking across spatial policies answers a different question because the management requirements change. The 52\% increase in held-out mean harvest within the unrestricted TSA 23 policy demonstrates that schedules generated against the same harvest target and spatial requirements can differ materially under fire. The larger difference across spatial policies cannot be attributed to stochastic screening alone. Ensemble screening, followed by evaluation on independent realizations, provides a way to study such differences without running a stochastic landscape simulation for every move of the conventional search. The method selects from a finite portfolio and does not establish global stochastic optimality. Choosing a schedule by expected harvest also does not minimize the probability or magnitude of harvest shortfalls. Probability of target attainment, lower-tail harvest, biomass and other resource outcomes may be more pertinent for a particular planning decision.
+
+The simulations evaluated fixed schedules without introducing replacement harvests when prescriptions became inoperable. Operational plans are revised as new inventory and disturbance information becomes available. Evaluating fixed schedules measures their exposure to disturbance under the specified rules; it does not estimate sustained timber supply under adaptive management. The common representation permits an assessment of revised plans using updated forest conditions, but adaptive reoptimization was not tested here.
+
+\subsection{Scope and limitations}
+
+The fire model used in this experiment is a hypothetical stress test. Ignition rates, weather, fuel and severity parameters are not calibrated against observed fire histories. In particular, per-fragment ignition rates can induce different ignition densities as inventory fragmentation changes, and the fraction of an estate reached by fire is sensitive to the graph topology. The marked difference in fire footprints between the subsets should not be interpreted as evidence of actual differences in regional fire risk. Calibrating regional fire regimes would require independent fire histories, ignition and weather data, fuel classification and appropriate evaluation of fire-size and spatial patterns. The FBP and raster fire-growth models require additional spatial and fuel information; their inclusion in WS4 does not establish their calibration for these study areas.
+
+Similarly, species-specific biomass growth and mortality, regeneration and treatment responses require parameterization appropriate to the forest types and resolution of each application. The default biomass conversion and species traits used here are provisional. Scheduled harvest is based on treatment products; biomass, standing timber, fire mortality, salvage and unique fire footprint are separate accounts and should not be interpreted as interchangeable quantities. Timber availability and ecological structure may diverge even when conventional and ecological harvest accounts agree.
+
+The two 1,000-block subsets and the finite schedule portfolios demonstrate the modelling approach but do not establish its performance on complete forest estates, the superiority of a particular optimization algorithm, or expected outcomes under observed fire regimes. In particular, the experiment did not evaluate the scalability of stochastic optimization, economic costs, fuel-treatment efficacy or habitat trade-offs. All stochastic statements concern variation conditional on the specified model. A practical application should use locally appropriate data, parameters, spatial constraints and objectives, and assess sensitivity to the assumptions that govern the relevant decisions.
 
 \section{Conclusions}
 
-WS4 brings spatial forest estate planning and stochastic landscape simulation into a common representation of forest state, treatment definitions and management decisions. Block prescriptions respect the intersection of operability conditions across managed constituents while leaving unmanaged portions unchanged. The initial operability and conventional harvest checks on two British Columbia landscapes illustrate the importance of distinguishing those areas and evaluating operability at the time of intervention. The assessment of stochastic decision criteria under wildfire remains to be completed; no operational forestry conclusion is drawn from uncalibrated disturbance scenarios.
+WS4 integrates spatial forest estate optimization and stochastic landscape simulation through a common set of forest model definitions, inventory fragments, management blocks and treatments. The integration enables explicit evaluation of interactions between prescribed management and forest disturbance while retaining the spatial constraints and resource accounts used in conventional planning. In two British Columbia study landscapes, independent fire-off simulations reproduced the management accounts of all 31 conventionally admitted schedules. Under a hypothetical wildfire regime, mean realized scheduled harvest and treatment operability differed markedly from deterministic predictions in one landscape and stochastic evaluation changed the preferred candidate; in the other landscape both criteria selected the same schedule. The TSA 23 holdout comparison showed a 52\% increase in harvested volume with ensemble selection under a common target and spatial policy, without any improvement in target attainment. The results demonstrate the value of evaluating spatial forest management alternatives under disturbance, not the calibration of a particular fire regime or the optimality of the selected schedules.
 
 \section*{Software and data availability}
 
-WS4 is available at \url{https://github.com/UBC-FRESH/ws4}. The experimental forest models and provenance are maintained with FEMIC (\url{https://github.com/UBC-FRESH/femic}). The TSA23 instance is archived at \url{https://github.com/UBC-FRESH/femic-tsa23-instance/releases/tag/data-2026-10-21}; the TSA29 DataLad instance is at \url{https://github.com/UBC-FRESH/femic-tsa29-instance}. Exact software revisions, data versions, schedules, forest simulations, account definitions and reproduction instructions for the preliminary experiments are recorded in \url{https://github.com/UBC-FRESH/ws4-software-paper}. The reported conventional operability audit and replay use WS4 revision \texttt{b68d274d}. Exact revisions and definitions for subsequent simulations will be archived with their results. Earlier experiments under different treatment semantics are archived separately and are not used to draw conclusions here. The proprietary Patchworks C5 demonstration dataset is not redistributed.
+WS4 is available at \url{https://github.com/UBC-FRESH/ws4}; the experiments reported here use revision \texttt{0f870cc3} (full identifier in the experimental archive). The FEMIC forest model preparation software is available at \url{https://github.com/UBC-FRESH/femic}. The TSA 23 data release is available at \url{https://github.com/UBC-FRESH/femic-tsa23-instance/releases/tag/data-2026-10-21} and the TSA 29 DataLad instance at \url{https://github.com/UBC-FRESH/femic-tsa29-instance}. The experimental protocol, dataset and software identifiers, management schedules, simulation outputs, analysis and reproduction instructions are available at \url{https://github.com/UBC-FRESH/ws4-software-paper}. The modelled subsets, rather than the full TSA datasets, define the scope of the experiments.
 
 \section*{Author contributions}
 Gregory Paradis: Conceptualization, methodology, software, project administration, supervision, validation, writing -- original draft, writing -- review and editing.
@@ -285,7 +379,7 @@ The author declares no competing interests.
 Funding information to be confirmed.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the writing process}
-Generative AI tools (OpenCode with MiniMax M4 and ChatGPT) assisted with software development, computational experiments, literature searches, drafting and editing. The author will review and take responsibility for the final manuscript.
+Generative AI tools (OpenCode with MiniMax M4 and ChatGPT) assisted with software development, computational experiments, literature searches, drafting and editing. The author will review and take responsibility for the final manuscript before submission.
 
 \setlength{\bibsep}{0pt}
 \bibliographystyle{elsarticle-harv}
