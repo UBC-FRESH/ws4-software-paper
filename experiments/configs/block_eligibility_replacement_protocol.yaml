@@ -1,0 +1,109 @@
+# Managed-part block eligibility: replacement experiment protocol
+
+Status: frozen before any replacement portfolio candidate, screening run, or held-out tape was scored
+Date: 2026-12-24
+Task: P4.3 (#36), parent #5, branch `feature/p4-scientific-rebuild`
+Handoff: `notes/handoff-block-eligibility.md` (2026-12-24 managed-part update)
+Evidence: `notes/reference/block-eligibility-corrected-evidence.md`
+Software issue / pull request: UBC-FRESH/ws4#1498 / UBC-FRESH/ws4#1499
+
+This protocol supersedes the interim empty-set execution recorded at `4f712804`/`8a361218`
+(paper commit `67809e3`). It preserves the original scientific question, datasets, block
+partitions, harvest levels, spatial regimes, optimizer seeds and budgets. It does not change the
+manuscript prose or input XML. Prior outputs remain archived policy/software history.
+
+## Software
+
+| Item | Value |
+| --- | --- |
+| WS4 pull request | `UBC-FRESH/ws4#1499` (open; merge approval with the maintainer) |
+| WS4 revision | `0f870cc3ae5dc1c2fb69caa0d592878611ce6ad9`, tree `5d46c16494e5a367e0ee4344d7c76417c15fd665` |
+| Default eligibility | `block`: whole-block intersection over the managed part (fragments whose track offers at least one compiled treatment); unmanaged fragments on tracks with no treatments are outside the test and unchanged; a managed fragment missing the requested treatment or outside every window vetoes the whole block |
+| Nonstandard modes | `strict` (partial-block) and `legacy` (last-row) exist only for historical audit and are not used for any replacement result |
+| Checks required before scoring | full suite, lint, format, strict mypy, docs/documentation, notebook outputs and repository dashboard green; report exact head and CI run in #1498 and #36 |
+
+## Inputs, unchanged
+
+| Item | TSA23 | TSA29 |
+| --- | --- | --- |
+| Instance / release | `UBC-FRESH/femic-tsa23-instance`, `data-2026-10-21` bundle `tsa23-runtime-bundle-2026-10-21.tar.gz`, SHA-256 `d7d6a2ae3ac4b17bdb27c2d25f55ed7e36d1893b20b131e1e3496965c642b775` | `femic-tsa29-instance` validated compiled output; model XML SHA-256 `d70d69124864b2abf35c492d05c821e46b6b75ddf3a7c7dc76af869993d76d5a` |
+| Inventory source / base year | 2025 provincial VRI (`VEG_COMP_LYR_R1_POLY_2025`) recorded in FEMIC instance provenance; projected age field `PROJECTED_DATE=2025-12-31` in the TSR checkpoint; the programmatic compiled dataset carries no explicit `ForestModelXML` year attribute | validated `ForestModelXML` root `year="2026"`; published snapshot source date 2026-04-03 |
+| Compiled subset | `runtime/ws4/compiled_ft_econ` filtered to pinned `subset_1000`; manifest SHA-256 `671ad7faf71677e17a8aa9030402b64bcdf6196ed825a24624dfdf558ab448ff`; fragments `a09943c96a4eb611c8287ed55e20a69745a0646cf8b3f63fe6a9baf2d7a387c6`; blocks `a6460ad7ab0ac5554775c98bf4961fc920def42994cf25c2cba6afb6ad658db5` | pinned `tsa29_subset_1000` nested subset; manifest SHA-256 `d61382371dc0fa67fafce2298798cbb4a4f478069299b0d84303b2ea41b75053`; fragments `a9dd094be71c0250282cf0f10418fd3d3fd5d7dba2e08cd54f12b2b6a342a06c`; blocks `a4010eddf5873910de36137bf3b8d6ff32efc2d5ba118a9a1ce237f6f201bb9d` |
+| Topology | `subset_1000/topology.csv`, SHA-256 `fef700246cab564b6a22158b60a42d6ec60fb7bdfbbb93455f5fd854a8b80baa`, 3,496 edges | `tsa29_subset_1000/topology.csv`, SHA-256 `1baa9002e9441b91f378f898ecae12f963527123da08da6c04853b1b384c8a7c`, 2,862 edges |
+| Blocks / fragments / area | 1,000 blocks, 1,797 fragment rows, 12,850.059 ha (managed 8,633.853 ha, unmanaged 4,216.206 ha) | 1,000 blocks, 1,554 fragment rows, 10,945.602 ha (managed 4,355.599 ha, unmanaged 6,590.003 ha) |
+| No-action replay | `ems/base_empty/account_values.csv`, SHA-256 `d4b90b66763ef69b55130dc3fe9e90c982056566e8369b448237212d269f7ae9` | `tsa29_runtime/replay_c0_filtered/account_values.csv`, SHA-256 `694b70fe99bf36421540d720e5a172a4cb7f1d27cbf964242b81ae18ad45cb72` |
+| Derived decadal reference | increase in `feature.Yield.managed.Total` from offset 0 to offset 9 of the no-action replay: **89,457 m3** per decade | same rule: **27,191 m3** per decade |
+
+The reference is the original subset-derived pilot value (not an estate AAC); no target is
+retargeted. Block partitions, fragment membership, treatments, curves, geometry, targets and
+reference calculation are unchanged.
+
+## Candidate generation
+
+| Item | Value |
+| --- | --- |
+| Portfolio slots | 16 per subset: 4 harvest levels x 2 spatial regimes x 2 optimizer seeds |
+| Levels | 0.6, 0.8, 1.0, 1.2 times the decadal reference, each with a ±5% band on every decade |
+| Spatial regimes | `open` (unrestricted); `spatial` (40 ha maximum opening, ten-year green-up, repair strategy) |
+| Optimizer seeds | 42 and 7 |
+| Optimizer budget | 20,000 iterations, 5-minute wall-clock limit, 4 threads, clear-cut/fuel-treatment action set filtered to clear-cut rows only |
+| Candidate rule | keep every slot in the manifest with its schedule, hash, decade harvests and feasibility/distinctness flags; never substitute or retarget a slot |
+
+New non-overwriting portfolio directories:
+`experiments/portfolio_replacement_tsa23/` and `experiments/portfolio_replacement_tsa29/`.
+The optimizer outputs and conventional replays carry the suffix `_repl` so archived runtime
+outputs are not overwritten.
+
+## Independent admissibility verification
+
+Every one of the 16 slots per subset is replayed independently under the default `block` policy
+for 30 years using the pinned topology and the compiled dataset:
+
+- a candidate is admissible when every one of its three decades lies inside its ±5% band;
+- for a `spatial` candidate, realized opening violations above 40 ha and green-up violations under
+  ten years on the blocks the replay actually treated must both be zero, checked with the pinned
+  topology;
+- `open` candidates are unconstrained by definition; their realized spatial counts are still
+  reported, not hidden;
+- inadmissible and duplicate slots remain in the tables with reasons; no slot is replaced or
+  retargeted.
+
+All four inputs to the check are recorded: schedule, replay treatment report, final state and
+topology. Spatial checks are reported as unavailable if not performed, never as zero.
+
+## Stochastic screening and ranking
+
+| Item | Value |
+| --- | --- |
+| Fire configuration | engine default graph fire: Poisson ignition rate 0.01 per eligible fragment-year, base edge-crossing probability 0.45, fuel reference 20 t/ha, distance decay scale 250 m, no wind, severity uniform in [0.2, 1.0], mortality factor 0.8, snag fraction 0.1, salvage delay 1 year, salvage volume 1.0 m3/t, max spread steps 10,000; batch fire, batch regeneration and batch succession enabled |
+| Regeneration / succession | establishment probability 0.25, max regeneration age 5, initial establishment biomass 20 t/ha, initial fuel 3 t/ha, juvenile biomass ceiling 25 t/ha; LANDIS batch succession on the pinned dataset |
+| Annual process order | annual executor sources execute fire, succession, management (scheduled harvests), salvage, regeneration |
+| Horizon | 10 years, the first decade of each 30-year schedule |
+| Screening tapes | TSA23 seeds 301-320; TSA29 seeds 601-620 (20 common tapes per subset) |
+| No-action control | empty schedule on the same 20 screening tapes |
+| Fire-off consistency | every admissible candidate run with `--ignition-rate 0` for 10 years (seed 1), compared with the independent conventional 10-year replay for harvested product volume and treated area |
+| H0, deterministic | first-decade harvested volume of the 30-year conventional replay |
+| H1, process ensemble | mean harvested volume over the 20 screening tapes, descending; lower-tail CVaR at alpha 0.2 as tie-break |
+| Ranking groups | within each fixed spatial regime (`open`, `spatial`) and harvest level where comparable, then overall |
+| Selection | top schedule of H0 and top schedule of H1; if both select the same schedule, the top two H1 schedules are compared explicitly as a separate comparison, not a benefit of changing ranking |
+| Frozen holdout tapes | TSA23 seeds 801-830; TSA29 seeds 901-930 (disjoint from all previously inspected sets 301-320, 401-430, 501-530, 601-620, 701-730; frozen before ranking and never used to rank) |
+| Holdout comparison | 30 paired seeds per comparison; paired differences for harvested volume, final live biomass, burned footprint (unique fragment area from event log), target attainment against the deterministic band; mean, standard error, 95% confidence interval (mean +/- t_{0.975,29} * SE), and the count/share of tapes favouring each schedule; attainment denominators reported |
+
+Metrics per run: deterministic decade harvest; realized first-decade harvested volume; lower
+20% mean; target attainment share (realized harvest inside the ±5% band); final live biomass;
+burned footprint (unique fragment area); scheduled, managed, unmanaged, refused and treated
+areas; product values by treatment; refusal reason areas (`absent`, `outside`, `conflict`,
+`unmanaged`). Deterministic feasibility is reported separately from stochastic first-decade
+attainment. The fire regime is an uncalibrated hypothetical stress test; no calibration or
+full-estate inference is claimed.
+
+## Deliverables (non-overwriting)
+
+All replacement CSVs, figures and data dictionary go under
+`paper/results/block_eligibility_replacement/`; exact software revision, input hashes and seed
+sets are recorded in `experiments/instances.lock.yaml` in a new section appended after the
+preserved prior sections. Prior `paper/results/block_eligibility/` remains preserved as the
+December 24 audit/interim record; the replacement directory is the verified experiment. The
+evidence note `notes/reference/block-eligibility-corrected-evidence.md` is updated with methods,
+exact numbers, uncertainty, limits, data dictionary and reproduction commands. Results are
+reported in manuscript issue #36 and software issue #1498. No manuscript prose is edited.

@@ -128,6 +128,17 @@ def main() -> None:
     parser.add_argument("--dataset", required=True, help="compiled dataset directory name")
     parser.add_argument("--ws4", required=True, type=Path, help="ws4 executable")
     parser.add_argument("--years", type=int, default=30, help="replay horizon")
+    parser.add_argument(
+        "--eligibility",
+        default="strict",
+        choices=("strict", "legacy", "block"),
+        help="treatment eligibility policy for the independent replay",
+    )
+    parser.add_argument(
+        "--replay-prefix",
+        default="admissibility_",
+        help="runtime directory prefix for the independent replays",
+    )
     parser.add_argument("--out", required=True, type=Path, help="admissibility CSV to write")
     args = parser.parse_args()
 
@@ -140,7 +151,7 @@ def main() -> None:
         candidate = entry["candidate"]
         schedule = args.portfolio.parent / entry["schedule"]
         band = as_float(entry["band_m3"], "band_m3")
-        out = args.runtime / f"admissibility_{candidate}"
+        out = args.runtime / f"{args.replay_prefix}{candidate}"
         if out.exists():
             shutil.rmtree(out)
         out.mkdir(parents=True)
@@ -157,7 +168,7 @@ def main() -> None:
                 "--out",
                 str(out),
                 "--treatment-eligibility",
-                "strict",
+                args.eligibility,
                 "--treatment-report",
                 str(out / "treatment_report.csv"),
                 "--final-state",

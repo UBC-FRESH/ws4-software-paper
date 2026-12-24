@@ -54,6 +54,13 @@ FIELD_NAMES: tuple[str, ...] = (
     "harvest_events",
     "scheduled_area_ha",
     "harvested_area_ha",
+    "managed_area_ha",
+    "ineligible_managed_area_ha",
+    "unmanaged_area_ha",
+    "block_refused_area_ha",
+    "status_absent_area_ha",
+    "status_outside_area_ha",
+    "status_conflict_area_ha",
     "skipped_area_ha",
     "outside_window_area_ha",
     "standing_volume_m3",
@@ -104,9 +111,16 @@ def harvest_areas(events: list[dict[str, object]]) -> dict[str, float]:
     dict of str to float
         The scheduled, harvested, skipped, and outside-window areas, in hectares.
     """
-    totals = {
+    totals: dict[str, float] = {
         "scheduled_area_ha": 0.0,
         "harvested_area_ha": 0.0,
+        "managed_area_ha": 0.0,
+        "ineligible_managed_area_ha": 0.0,
+        "unmanaged_area_ha": 0.0,
+        "block_refused_area_ha": 0.0,
+        "status_absent_area_ha": 0.0,
+        "status_outside_area_ha": 0.0,
+        "status_conflict_area_ha": 0.0,
         "skipped_area_ha": 0.0,
         "outside_window_area_ha": 0.0,
     }
@@ -117,8 +131,12 @@ def harvest_areas(events: list[dict[str, object]]) -> dict[str, float]:
         if not isinstance(attributes, dict):
             continue
         for key, value in attributes.items():
-            if key in totals and isinstance(value, (int, float)) and not isinstance(value, bool):
-                totals[key] += float(value)
+            if (
+                key.endswith("_area_ha")
+                and isinstance(value, (int, float))
+                and not isinstance(value, bool)
+            ):
+                totals[key] = totals.get(key, 0.0) + float(value)
     return totals
 
 
@@ -165,6 +183,13 @@ def outcome_row(
         "harvest_events": int(accounts.get("harvest.count_total", 0.0)),
         "scheduled_area_ha": round(areas["scheduled_area_ha"], 3),
         "harvested_area_ha": round(areas["harvested_area_ha"], 3),
+        "managed_area_ha": round(areas["managed_area_ha"], 3),
+        "ineligible_managed_area_ha": round(areas["ineligible_managed_area_ha"], 3),
+        "unmanaged_area_ha": round(areas["unmanaged_area_ha"], 3),
+        "block_refused_area_ha": round(areas["block_refused_area_ha"], 3),
+        "status_absent_area_ha": round(areas["status_absent_area_ha"], 3),
+        "status_outside_area_ha": round(areas["status_outside_area_ha"], 3),
+        "status_conflict_area_ha": round(areas["status_conflict_area_ha"], 3),
         "skipped_area_ha": round(areas["skipped_area_ha"], 3),
         "outside_window_area_ha": round(areas["outside_window_area_ha"], 3),
         "standing_volume_m3": round(accounts.get("bridge.volume_m3", 0.0), 3),

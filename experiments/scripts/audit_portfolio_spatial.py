@@ -270,6 +270,11 @@ def main() -> None:
     parser.add_argument("--portfolio", required=True, type=Path, help="portfolio manifest CSV")
     parser.add_argument("--runtime", required=True, type=Path, help="runtime directory")
     parser.add_argument("--dataset", required=True, type=str, help="dataset directory name")
+    parser.add_argument(
+        "--optimizer-tag",
+        default="",
+        help="suffix of the optimizer output directory (for example _repl)",
+    )
     parser.add_argument("--out", required=True, type=Path, help="audit CSV to write")
     args = parser.parse_args()
 
@@ -281,7 +286,7 @@ def main() -> None:
     for entry in read_rows(args.portfolio):
         candidate = entry["candidate"]
         filtered = args.portfolio.parent / entry["schedule"]
-        optimizer = args.runtime / f"portfolio_opt_{candidate}" / "schedule.csv"
+        optimizer = args.runtime / f"portfolio_opt_{candidate}{args.optimizer_tag}" / "schedule.csv"
         row: dict[str, object] = {
             "candidate": candidate,
             "spatial_regime": entry["spatial"],
