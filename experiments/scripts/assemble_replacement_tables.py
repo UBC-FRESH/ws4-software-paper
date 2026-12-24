@@ -123,7 +123,19 @@ def main() -> None:
     combine(results, "ranking", "ranking_all.csv")
     combine(results, "ranking_groups", "summary_by_instance_regime.csv")
     combine(results, "candidate_status", "candidate_status_all.csv")
-    combine(results, "holdout_summary", "holdout_summary_all.csv")
+
+    combined_holdout: list[dict[str, object]] = []
+    holdout_fields: list[str] = []
+    for prefix, label in PREFIXES:
+        for row in read_rows(results / f"holdout_summary_{prefix}.csv"):
+            if not holdout_fields:
+                holdout_fields = ["instance", "comparison", *list(row)]
+            combined_holdout.append({"instance": label, "comparison": "selected", **row})
+        extra_summary = results / f"holdout_summary_{prefix}_open.csv"
+        if extra_summary.is_file():
+            for row in read_rows(extra_summary):
+                combined_holdout.append({"instance": label, "comparison": "open_policy", **row})
+    write_rows(results / "holdout_summary_all.csv", holdout_fields, combined_holdout)
 
     no_action: list[dict[str, object]] = []
     loss_rows: list[dict[str, object]] = []
@@ -233,6 +245,123 @@ def main() -> None:
         results / "selected_screening_accounting.csv",
         list(loss_rows[0]),
         loss_rows,
+    )
+
+    audit_rows: list[dict[str, object]] = []
+    refusal_summary: list[dict[str, object]] = []
+    for prefix, label in PREFIXES:
+        portfolio: dict[str, dict[str, str]] = {}
+        portfolio_path = (
+            Path(__file__).resolve().parents[2]
+            / "experiments"
+            / f"portfolio_replacement_{prefix}"
+            / "portfolio.csv"
+        )
+        for row in read_rows(portfolio_path):
+            portfolio[row["candidate"]] = row
+        admissibility = {
+            row["candidate"]: row for row in read_rows(results / f"admissibility_{prefix}.csv")
+        }
+        selection = read_rows(results / f"selection_{prefix}.csv")[0]
+        roles: dict[str, str] = {
+            selection["selected_first"]: "selected_first",
+            selection["selected_second"]: "selected_second",
+        }
+        open_summary = results / f"holdout_summary_{prefix}_open.csv"
+        if open_summary.is_file():
+            open_selection = read_rows(open_summary)[0]
+            for role_key, field in (
+                ("open_comparison_first", "selected_first"),
+                ("open_comparison_second", "selected_second"),
+            ):
+                candidate = open_selection[field]
+                if candidate not in roles:
+                    roles[candidate] = role_key
+                else:
+                    roles[candidate] = f"{roles[candidate]};{role_key}"
+        fireoff = {
+            row["candidate"]: row for row in read_rows(results / f"fire_off_parity_{prefix}.csv")
+        }
+        refused_values = [
+            float(row["process_refused_area_ha"])
+            for row in fireoff.values()
+            if row.get("process_refused_area_ha", "") != ""
+        ]
+        max_fraction_row = max(
+            fireoff.values(),
+            key=lambda row: float(row.get("process_refused_fraction_of_managed", 0.0) or 0.0),
+        )
+        refusal_summary.append(
+            {
+                "instance": label,
+                "admissible_schedules": sum(
+                    1 for row in admissibility.values() if row["admissible"] == "True"
+                ),
+                "fireoff_checked_schedules": len(fireoff),
+                "nonzero_refusal_schedules": sum(1 for value in refused_values if value > 0.0),
+                "refused_area_min_ha": round(min(refused_values), 3) if refused_values else 0.0,
+                "refused_area_max_ha": round(max(refused_values), 3) if refused_values else 0.0,
+                "refused_area_total_ha": round(sum(refused_values), 3),
+                "max_refused_fraction_of_managed": round(
+                    float(max_fraction_row.get("process_refused_fraction_of_managed", 0.0)), 6
+                ),
+                "max_refused_fraction_candidate": max_fraction_row["candidate"],
+                "all_harvest_matches": int(all(row["matches"] == "1" for row in fireoff.values())),
+                "all_scheduled_area_matches": int(
+                    all(row.get("scheduled_area_matches", "1") == "1" for row in fireoff.values())
+                ),
+                "all_refused_area_matches": int(
+                    all(row.get("refused_area_matches", "1") == "1" for row in fireoff.values())
+                ),
+            }
+        )
+        for candidate, fire_row in fireoff.items():
+            entry = portfolio.get(candidate, {})
+            check = admissibility.get(candidate, {})
+            audit_rows.append(
+                {
+                    "instance": label,
+                    "candidate": candidate,
+                    "level": entry.get("level", ""),
+                    "spatial": entry.get("spatial", ""),
+                    "seed": entry.get("seed", ""),
+                    "selection_role": roles.get(candidate, ""),
+                    "portfolio_decade1_m3": entry.get("decade1_m3", ""),
+                    "band_m3": entry.get("band_m3", ""),
+                    "feasible": entry.get("feasible", ""),
+                    "admissible": check.get("admissible", ""),
+                    "fire_off_tape": fire_row["tape"],
+                    "fire_off_process_harvest_m3": fire_row["process_harvest_m3"],
+                    "fire_off_conventional_harvest_m3": fire_row["conventional_harvest_m3"],
+                    "difference_harvest_m3": fire_row["difference_harvest_m3"],
+                    "process_minus_portfolio_decade1_m3": fire_row.get(
+                        "process_minus_portfolio_decade1_m3", ""
+                    ),
+                    "process_harvest_area_ha": fire_row["process_harvest_area_ha"],
+                    "conventional_harvest_area_ha": fire_row["conventional_harvest_area_ha"],
+                    "difference_harvest_area_ha": fire_row["difference_harvest_area_ha"],
+                    "process_scheduled_area_ha": fire_row["process_scheduled_area_ha"],
+                    "process_managed_area_ha": fire_row.get("process_managed_area_ha", ""),
+                    "process_unmanaged_area_ha": fire_row.get("process_unmanaged_area_ha", ""),
+                    "process_refused_area_ha": fire_row["process_refused_area_ha"],
+                    "process_refused_fraction_of_managed": fire_row.get(
+                        "process_refused_fraction_of_managed", ""
+                    ),
+                    "process_fire_count": fire_row["process_fire_count"],
+                    "matches": fire_row["matches"],
+                    "scheduled_area_matches": fire_row.get("scheduled_area_matches", ""),
+                    "refused_area_matches": fire_row.get("refused_area_matches", ""),
+                }
+            )
+    write_rows(
+        results / "fire_off_deterministic_audit.csv",
+        list(audit_rows[0]),
+        audit_rows,
+    )
+    write_rows(
+        results / "fire_off_refusal_summary.csv",
+        list(refusal_summary[0]),
+        refusal_summary,
     )
     print(f"wrote combined tables -> {results}")
 

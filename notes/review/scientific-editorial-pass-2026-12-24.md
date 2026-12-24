@@ -1,23 +1,23 @@
 # Scientific editorial revision — 2026-12-24
 
-Manuscript task P4.3 (#36); author review #49; based on `6ec5325e035e6eb29c14f325dc4546fd2cc40453`. This editorial branch is separate from the remote computational agent's branch so no results or experiment scripts are overwritten. This is not phase closure or submission approval.
+Manuscript task P4.3 (#36); author review #49; based on computational commits `6ec5325e035e6eb29c14f325dc4546fd2cc40453` and `b8fee7f67e2e67edd0a96bdf03de11bbbdf70209`. This editorial branch is separate from the remote computational agent's branch so no results or experiment scripts are overwritten. This is not phase closure or submission approval.
 
 ## Evidence
 - Treatment logic and execution revision: `notes/reference/block-eligibility-corrected-evidence.md`, `experiments/configs/block_eligibility_replacement_protocol.yaml`, `experiments/instances.lock.yaml`, and WS4 #1498/#1499.
 - Model architecture: `notes/reference/unified-architecture-evidence.md`, scientific formulation retained and clarified. The graph fire scenario is distinguished from FBP/raster capabilities.
 - Results: `paper/results/block_eligibility_replacement/` (rankings, admissibility, screening, holdout, fire-off, no-action and accounting tables). The preliminary archived schedule evaluation is no longer a main result. Recomputed selected means, paired interval endpoints, attainment counts, screening shortfalls and no-action footprint from the committed tables. Fire-off refused area is not universally zero: 14.574 ha on TSA23 L120-spatial-s42; 0.513 ha on TSA29 L120-spatial-s7. Corrected the manuscript accordingly.
-- The overall TSA23 contrast varies spatial policy as well as schedule. The fixed-policy screening contrast is descriptive until its 30 existing holdout seeds are evaluated for L120-open-s42. The commented insertion point is in the selection results; once verified, add this paired comparison to the text/table/figure, abstract and discussion as warranted. In TSA29 both criteria selected the same plan; the top-two comparison is not a selection-method effect.
+- The overall TSA23 contrast varies spatial policy as well as schedule. The supplemental fixed-policy holdout comparison was completed at b8fee7f6. Independently paired the 30 rows in holdout_outcomes_tsa23_open.csv with existing L120-open-s7 rows on seeds 801–830; all new runs were ok and used the same software revision. Mean harvest 29,205.682 vs 19,237.274 m3, difference 9,968.408 m3 (95% paired t CI 8,023.157–11,913.660, 29/30 favour ensemble choice); treated area difference +46.626 ha [36.841, 56.411]; biomass difference -1,556.098 t [-3,987.357, 875.162]; distinct-fragment footprint difference -17.395 ha [-55.180, 20.389]; target 0/30 for both. The fixed-policy contrast now anchors the abstract, results and discussion; the across-policy contrast remains distinct. In TSA29 both criteria selected the same plan; the top-two comparison is not a selection-method effect.
 - Study area context: provincial outline from Natural Earth 1:50m admin-1 (`nvkelso/natural-earth-vector/geojson/ne_50m_admin_1_states_provinces.geojson`, blob `1a362ae0bfbe1f2768071e58a2905a5561039703`); selected British Columbia feature projected to BC Albers with GDAL as `paper/bc_albers.geojson`. The TSA and visible subset paths were reproduced from the existing vector figure using its labelled axis tick coordinates; no missing fragment geometries have been fabricated. Coverage stated in caption. The figure is for geographic context, not spatial measurement.
 - The figure recipe below reads the committed results and vector map; it performs no simulations. The two new harvest plots show observed screening ranges and paired holdout outcomes rather than implying independent groups.
 
 ## Editorial and verification
-ChatGPT assisted with the scientific rewrite, analysis of recorded outputs, figure creation, and editorial review. No simulation engine was independently executed here; the software and data provenance come from the remote agent's committed work. The PDF was compiled locally with pdfLaTeX and BibTeX using the existing Elsevier template; the compiled manuscript and figures were visually inspected. No repository dashboard run is claimed here: the workspace contains the manuscript and evidence files but not a complete source checkout. GitHub CI is the remaining repository-wide check. No changes to the software repository, frozen protocol, or raw simulation outputs.
+ChatGPT assisted with the scientific rewrite, analysis of recorded outputs, figure creation, and editorial review. No simulation engine was independently executed here; the software and data provenance come from the remote agent's committed work. The complete revised 25-page PDF was compiled locally with pdfLaTeX and BibTeX using the existing Elsevier template; the compiled manuscript and figures were visually inspected. No repository dashboard run is claimed here: the workspace contains the manuscript and evidence files but not a complete source checkout. GitHub CI is the remaining repository-wide check. No changes to the software repository, frozen protocol, or raw simulation outputs.
 
-Before submission: integrate verified new holdout comparison; confirm software merge and immutable source/version reference; verify actual final PDF in Overleaf; confirm funding and competing-interest/AI declarations with author; complete outstanding independent installation test and journal package. No author approval or journal submission is implied.
+Before submission: confirm software merge and immutable source/version reference; verify actual final PDF in Overleaf; confirm funding and competing-interest/AI declarations with author; complete outstanding independent installation test and journal package. No author approval or journal submission is implied.
 
 ## Figure reproduction recipe
 
-Save the following Python code as `paper/make_editorial_figures.py` and run it with Python, Matplotlib, NumPy, pandas and PyMuPDF available. The three generated PDFs are committed alongside the manuscript; there is no build dependency on this optional recipe. The two holdout comparisons in this recipe are the overall comparisons already completed, not the pending within-policy comparison.
+Save the following Python code as `paper/make_editorial_figures.py` and run it with Python, Matplotlib, NumPy, pandas and PyMuPDF available. The three generated PDFs are committed alongside the manuscript; there is no build dependency on this optional recipe. The three holdout comparisons include the supplemental fixed-policy analysis.
 
 ```python
 """Make the manuscript's study-area and harvest comparison figures.
@@ -165,23 +165,36 @@ def screen_figure():
     fig.savefig(ROOT/"fig_screening_harvest.pdf");plt.close(fig)
 
 def holdout_figure():
-    fig,axs=plt.subplots(1,2,figsize=(7,3.3),layout="constrained")
-    items=[("tsa23","L120-open-s7","L120-spatial-s42","(a) TSA 23",
-            "Conventional choice","Ensemble choice"),
-           ("tsa29","L120-spatial-s42","L120-spatial-s7","(b) TSA 29",
-            "Ensemble runner-up","Common choice")]
-    for ax,(t,a,b,title,xl,yl) in zip(axs,items):
-        h=pd.read_csv(DATA/f"holdout_outcomes_{t}.csv")
-        p=h.pivot(index="tape",columns="candidate",values="harvested_volume_m3")
-        x,y=p[a]/1000,p[b]/1000
-        lo=min(x.min(),y.min());hi=max(x.max(),y.max());pad=(hi-lo)*.10
-        ax.plot([lo-pad,hi+pad],[lo-pad,hi+pad],ls="--",color="#89979d",lw=1,zorder=1)
-        ax.scatter(x,y,s=23,alpha=.8,color=GREEN,edgecolor="white",linewidth=.35,zorder=2)
-        ax.scatter(x.mean(),y.mean(),s=66,marker="D",facecolor="white",edgecolor=INK,lw=1.2,zorder=3)
-        ax.set(xlim=(lo-pad,hi+pad),ylim=(lo-pad,hi+pad),title=title,
-               xlabel=f"{xl} (1,000 m³)",ylabel=f"{yl} (1,000 m³)")
-        ax.set_aspect("equal",adjustable="box");ax.xaxis.set_major_locator(MaxNLocator(5));ax.yaxis.set_major_locator(MaxNLocator(5))
-    fig.savefig(ROOT/"fig_holdout_harvest.pdf");plt.close(fig)
+    fig, axs = plt.subplots(1, 3, figsize=(7.0, 3.1), layout="constrained")
+    tsa23 = pd.concat([pd.read_csv(DATA / "holdout_outcomes_tsa23.csv"),
+                      pd.read_csv(DATA / "holdout_outcomes_tsa23_open.csv")])
+    tsa29 = pd.read_csv(DATA / "holdout_outcomes_tsa29.csv")
+    items = [
+        (tsa23, "L120-open-s7", "L120-open-s42", "(a) TSA 23\nFixed policy"),
+        (tsa23, "L120-open-s7", "L120-spatial-s42", "(b) TSA 23\nAcross policies"),
+        (tsa29, "L120-spatial-s42", "L120-spatial-s7", "(c) TSA 29\nTop two"),
+    ]
+    for i, (ax, (h, a, b, title)) in enumerate(zip(axs, items)):
+        p = h.pivot(index="tape", columns="candidate", values="harvested_volume_m3")
+        x, y = p[a] / 1000, p[b] / 1000
+        if i < 2:
+            lo = tsa23.harvested_volume_m3.min() / 1000
+            hi = tsa23.harvested_volume_m3.max() / 1000
+        else:
+            lo, hi = min(x.min(), y.min()), max(x.max(), y.max())
+        pad = (hi - lo) * .10
+        ax.plot([lo-pad, hi+pad], [lo-pad, hi+pad], ls="--", color="#89979d", lw=1)
+        ax.scatter(x, y, s=20, alpha=.82, color=GREEN, edgecolor="white", linewidth=.35)
+        ax.scatter(x.mean(), y.mean(), s=60, marker="D", facecolor="white",
+                   edgecolor=INK, lw=1.2, zorder=3)
+        ax.set(xlim=(lo-pad, hi+pad), ylim=(lo-pad, hi+pad), title=title)
+        ax.set_aspect("equal", adjustable="box")
+        ax.xaxis.set_major_locator(MaxNLocator(4))
+        ax.yaxis.set_major_locator(MaxNLocator(4))
+    fig.supxlabel("Comparator harvest (1,000 m³)", fontsize=10)
+    fig.supylabel("Selected schedule harvest (1,000 m³)", fontsize=10)
+    fig.savefig(ROOT / "fig_holdout_harvest.pdf")
+    plt.close(fig)
 
 if __name__=="__main__":
     map_figure()
