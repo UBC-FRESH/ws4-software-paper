@@ -56,7 +56,7 @@ ax.text(
     ha="center",
     va="center",
 )
-ax.text(1.65, 0.35, "A schedule treats whole blocks", ha="center", fontsize=8.5)
+ax.text(1.65, 0.35, "Decisions are made by block", ha="center", fontsize=8.5)
 # Use plain boxes and arrows to represent actual model relations.
 for left, bottom, width, height, title, body, fill in [
     (

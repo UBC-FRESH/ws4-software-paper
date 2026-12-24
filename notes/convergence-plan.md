@@ -108,3 +108,5 @@ in `notes/reference/block-eligibility-corrected-evidence.md` show nonempty feasi
 TSA23 and 251 TSA29 blocks operable for clear-cut at the base year); the interim empty-set
 report is preserved in Git history as superseded. Replacement portfolio regeneration and
 stochastic comparisons remain unexecuted.
+
+The maintainer directly reaffirmed the managed-part semantics on 2026-12-24. Do not restore the all-fragment interpretation. The three open PR #1499 review findings must be addressed before regenerated portfolios and the prespecified stochastic evaluation proceed. They concern batch transition alignment, independent spatial checks and partial-period harvest totals. The empty-set audit and old partial-block stochastic comparisons are historical only. No deferred scope is reopened.
