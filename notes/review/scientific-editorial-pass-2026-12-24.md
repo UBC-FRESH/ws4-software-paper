@@ -28,12 +28,14 @@ figure (FEMIC fragment and TSA geometries); BC outline from Natural Earth
 extracted for British Columbia and projected to EPSG:3005 using GDAL.
 The locator reproduces the plotted TSA polygons, not missing fragment data.
 """
+
 from pathlib import Path
 import json
 import fitz
 import numpy as np
 import pandas as pd
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.collections import PatchCollection
@@ -44,13 +46,22 @@ from matplotlib.ticker import MaxNLocator
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "results/block_eligibility_replacement"
-plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9,
-                     "axes.labelsize": 9, "axes.titlesize": 10,
-                     "axes.spines.top": False, "axes.spines.right": False,
-                     "pdf.fonttype": 42, "savefig.dpi": 300})
+plt.rcParams.update(
+    {
+        "font.family": "DejaVu Sans",
+        "font.size": 9,
+        "axes.labelsize": 9,
+        "axes.titlesize": 10,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "pdf.fonttype": 42,
+        "savefig.dpi": 300,
+    }
+)
 GREEN = "#24736c"
 ORANGE = "#a9541e"
 INK = "#24333c"
+
 
 def vector_path(drawing, transform):
     """Recover original plotted polygon segments in map coordinates."""
@@ -68,6 +79,7 @@ def vector_path(drawing, transform):
         previous = end
     return MPath(vertices, codes)
 
+
 def map_coordinates(i):
     # Fit the coordinate transform to the two explicitly labelled easting
     # ticks in each original PDF panel. The original plot uses equal aspect.
@@ -78,96 +90,185 @@ def map_coordinates(i):
         x0, y0, k, e0, n0 = 378.44653320, 259.79095459, 41.58740234 / 50, 1000, 650
     return lambda p: ((e0 + (p.x - x0) / k), (n0 - (p.y - y0) / k))
 
+
 def scale(ax, km):
-    x0,x1=ax.get_xlim(); y0,y1=ax.get_ylim()
-    x = x0 + (x1-x0)*.06; y = y0 + (y1-y0)*.06
-    ax.plot([x,x+km],[y,y], color=INK, lw=2, solid_capstyle="butt", zorder=5)
-    ax.plot([x,x],[y-(y1-y0)*.012,y+(y1-y0)*.012],color=INK,lw=.8,zorder=5)
-    ax.plot([x+km,x+km],[y-(y1-y0)*.012,y+(y1-y0)*.012], color=INK,lw=.8,zorder=5)
-    ax.text(x+km/2, y+(y1-y0)*.023,f"{km:g} km",ha="center",va="bottom",fontsize=8)
-    ax.annotate("GN", xy=(.96,.96), xytext=(.96,.83), xycoords="axes fraction",
-                ha="center", va="center", fontsize=8,
-                arrowprops={"arrowstyle":"-|>","color":INK,"lw":1.1})
+    x0, x1 = ax.get_xlim()
+    y0, y1 = ax.get_ylim()
+    x = x0 + (x1 - x0) * 0.06
+    y = y0 + (y1 - y0) * 0.06
+    ax.plot([x, x + km], [y, y], color=INK, lw=2, solid_capstyle="butt", zorder=5)
+    ax.plot([x, x], [y - (y1 - y0) * 0.012, y + (y1 - y0) * 0.012], color=INK, lw=0.8, zorder=5)
+    ax.plot(
+        [x + km, x + km],
+        [y - (y1 - y0) * 0.012, y + (y1 - y0) * 0.012],
+        color=INK,
+        lw=0.8,
+        zorder=5,
+    )
+    ax.text(x + km / 2, y + (y1 - y0) * 0.023, f"{km:g} km", ha="center", va="bottom", fontsize=8)
+    ax.annotate(
+        "GN",
+        xy=(0.96, 0.96),
+        xytext=(0.96, 0.83),
+        xycoords="axes fraction",
+        ha="center",
+        va="center",
+        fontsize=8,
+        arrowprops={"arrowstyle": "-|>", "color": INK, "lw": 1.1},
+    )
+
 
 def map_figure():
     src = fitz.open(DATA / "fig_study_area_subsets.pdf")
     shapes = src[0].get_drawings()
-    boundaries = [d for d in shapes if d["fill"] and .94 < d["fill"][0] < .95]
-    assert len(boundaries)==2
+    boundaries = [d for d in shapes if d["fill"] and 0.94 < d["fill"][0] < 0.95]
+    assert len(boundaries) == 2
     # Upper-panel geometries use the plotted dark-green subset colour.
     outlines, fragments = [], []
     for i, boundary in enumerate(boundaries):
         tf = map_coordinates(i)
         outlines.append(vector_path(boundary, tf))
         b = boundary["rect"]
-        plotted=[d for d in shapes if d["fill"] and .18 < d["fill"][0] < .19
-                 and d["rect"].y1 < 295 and b.intersects(d["rect"])]
+        plotted = [
+            d
+            for d in shapes
+            if d["fill"]
+            and 0.18 < d["fill"][0] < 0.19
+            and d["rect"].y1 < 295
+            and b.intersects(d["rect"])
+        ]
         fragments.append([vector_path(d, tf) for d in plotted])
-    fig = plt.figure(figsize=(7.0,4.6))
-    gs=fig.add_gridspec(2,2,width_ratios=(1.0,1.47),height_ratios=(1,1),
-                        left=.025,right=.985,bottom=.12,top=.93,wspace=.17,hspace=.25)
-    ax=fig.add_subplot(gs[:,0])
-    prov=json.loads((ROOT/"bc_albers.geojson").read_text())["features"][0]["geometry"]
-    coords=prov["coordinates"]
-    if prov["type"]=="Polygon": coords=[coords]
+    fig = plt.figure(figsize=(7.0, 4.6))
+    gs = fig.add_gridspec(
+        2,
+        2,
+        width_ratios=(1.0, 1.47),
+        height_ratios=(1, 1),
+        left=0.025,
+        right=0.985,
+        bottom=0.12,
+        top=0.93,
+        wspace=0.17,
+        hspace=0.25,
+    )
+    ax = fig.add_subplot(gs[:, 0])
+    prov = json.loads((ROOT / "bc_albers.geojson").read_text())["features"][0]["geometry"]
+    coords = prov["coordinates"]
+    if prov["type"] == "Polygon":
+        coords = [coords]
     for poly in coords:
-        ring=np.asarray(poly[0])/1000
-        ax.fill(ring[:,0],ring[:,1],facecolor="#e6ebe7",edgecolor="#899a9b",lw=.55)
+        ring = np.asarray(poly[0]) / 1000
+        ax.fill(ring[:, 0], ring[:, 1], facecolor="#e6ebe7", edgecolor="#899a9b", lw=0.55)
     for i, path in enumerate(outlines):
-        ax.add_patch(PathPatch(path,facecolor=[GREEN,ORANGE][i],edgecolor=INK,lw=.7,zorder=3))
-    ax.set_aspect("equal");ax.autoscale_view();ax.margins(.05)
-    ax.set_title("(a) British Columbia",loc="left",weight="bold")
-    for i,path in enumerate(outlines):
-        xx,yy=path.vertices.mean(axis=0)
-        ax.annotate(f"TSA {23 if i==0 else 29}",(xx,yy),
-                    xytext=(18, 13 if i==0 else -18),textcoords="offset points",fontsize=8,color=[GREEN,ORANGE][i],weight="bold",
-                    arrowprops={"arrowstyle":"-","color":INK,"lw":.6})
-    scale(ax,200);ax.axis("off")
+        ax.add_patch(PathPatch(path, facecolor=[GREEN, ORANGE][i], edgecolor=INK, lw=0.7, zorder=3))
+    ax.set_aspect("equal")
+    ax.autoscale_view()
+    ax.margins(0.05)
+    ax.set_title("(a) British Columbia", loc="left", weight="bold")
+    for i, path in enumerate(outlines):
+        xx, yy = path.vertices.mean(axis=0)
+        ax.annotate(
+            f"TSA {23 if i == 0 else 29}",
+            (xx, yy),
+            xytext=(18, 13 if i == 0 else -18),
+            textcoords="offset points",
+            fontsize=8,
+            color=[GREEN, ORANGE][i],
+            weight="bold",
+            arrowprops={"arrowstyle": "-", "color": INK, "lw": 0.6},
+        )
+    scale(ax, 200)
+    ax.axis("off")
     for i in range(2):
-        p=outlines[i]; ax=fig.add_subplot(gs[i,1])
-        ax.add_patch(PathPatch(p,facecolor="#e6ebe7",edgecolor=INK,lw=.8))
-        patches=[PathPatch(p) for p in fragments[i]]
-        ax.add_collection(PatchCollection(patches,facecolor=GREEN,edgecolor=GREEN,lw=.14))
-        ax.set_aspect("equal");ax.autoscale_view();ax.margins(.20)
-        ax.set_title(["(b) 100 Mile House (TSA 23)","(c) Nicola (TSA 29)"][i],loc="left",weight="bold")
-        scale(ax,[25,50][i]); ax.axis("off")
-    fig.legend(handles=[Patch(facecolor="#e6ebe7",edgecolor=INK,label="Timber supply area"),
-                        Patch(facecolor=GREEN,edgecolor=GREEN,label="Available subset fragment geometry")],
-               loc="lower center",bbox_to_anchor=(.60,.063),ncol=2,frameon=False,fontsize=8)
-    fig.text(.5,.018,"Sources: FEMIC forest estate instances; Natural Earth (1:50m).  BC Albers; GN = grid north.",
-             fontsize=7.5,ha="center",color=INK)
-    fig.savefig(ROOT/"fig_study_landscapes.pdf");plt.close(fig)
+        p = outlines[i]
+        ax = fig.add_subplot(gs[i, 1])
+        ax.add_patch(PathPatch(p, facecolor="#e6ebe7", edgecolor=INK, lw=0.8))
+        patches = [PathPatch(p) for p in fragments[i]]
+        ax.add_collection(PatchCollection(patches, facecolor=GREEN, edgecolor=GREEN, lw=0.14))
+        ax.set_aspect("equal")
+        ax.autoscale_view()
+        ax.margins(0.20)
+        ax.set_title(
+            ["(b) 100 Mile House (TSA 23)", "(c) Nicola (TSA 29)"][i], loc="left", weight="bold"
+        )
+        scale(ax, [25, 50][i])
+        ax.axis("off")
+    fig.legend(
+        handles=[
+            Patch(facecolor="#e6ebe7", edgecolor=INK, label="Timber supply area"),
+            Patch(facecolor=GREEN, edgecolor=GREEN, label="Available subset fragment geometry"),
+        ],
+        loc="lower center",
+        bbox_to_anchor=(0.60, 0.063),
+        ncol=2,
+        frameon=False,
+        fontsize=8,
+    )
+    fig.text(
+        0.5,
+        0.018,
+        "Sources: FEMIC forest estate instances; Natural Earth (1:50m).  BC Albers; GN = grid north.",
+        fontsize=7.5,
+        ha="center",
+        color=INK,
+    )
+    fig.savefig(ROOT / "fig_study_landscapes.pdf")
+    plt.close(fig)
+
 
 def screen_figure():
-    fig,axs=plt.subplots(1,2,figsize=(7,3.4),layout="constrained")
-    for ax,t,title in zip(axs,["tsa23","tsa29"],["(a) TSA 23","(b) TSA 29"]):
-        r=pd.read_csv(DATA/f"ranking_{t}.csv")
-        s=pd.read_csv(DATA/f"screening_outcomes_{t}.csv")
-        top=0
-        for _,row in r.iterrows():
-            d=row.deterministic_decade1_m3/1000
-            ys=s.loc[s.candidate==row.candidate,"harvested_volume_m3"].to_numpy()/1000
-            col,mark=(GREEN,"o") if row.spatial=="spatial" else (ORANGE,"s")
-            ax.vlines(d,ys.min(),ys.max(),color=col,alpha=.47,lw=.85,zorder=1)
-            ax.scatter(d,ys.mean(),marker=mark,color=col,edgecolors="white",linewidths=.4,s=35,zorder=3)
-            top=max(top,d,ys.max())
-        limit=top*1.1
-        ax.plot([0,limit],[0,limit],color="#89979d",ls="--",lw=1)
-        ax.set(xlim=(0,limit),ylim=(0,limit),title=title,
-               xlabel="Conventional harvest (1,000 m³)")
-        ax.set_aspect("equal",adjustable="box")
-        ax.xaxis.set_major_locator(MaxNLocator(5));ax.yaxis.set_major_locator(MaxNLocator(5))
+    fig, axs = plt.subplots(1, 2, figsize=(7, 3.4), layout="constrained")
+    for ax, t, title in zip(axs, ["tsa23", "tsa29"], ["(a) TSA 23", "(b) TSA 29"]):
+        r = pd.read_csv(DATA / f"ranking_{t}.csv")
+        s = pd.read_csv(DATA / f"screening_outcomes_{t}.csv")
+        top = 0
+        for _, row in r.iterrows():
+            d = row.deterministic_decade1_m3 / 1000
+            ys = s.loc[s.candidate == row.candidate, "harvested_volume_m3"].to_numpy() / 1000
+            col, mark = (GREEN, "o") if row.spatial == "spatial" else (ORANGE, "s")
+            ax.vlines(d, ys.min(), ys.max(), color=col, alpha=0.47, lw=0.85, zorder=1)
+            ax.scatter(
+                d,
+                ys.mean(),
+                marker=mark,
+                color=col,
+                edgecolors="white",
+                linewidths=0.4,
+                s=35,
+                zorder=3,
+            )
+            top = max(top, d, ys.max())
+        limit = top * 1.1
+        ax.plot([0, limit], [0, limit], color="#89979d", ls="--", lw=1)
+        ax.set(
+            xlim=(0, limit), ylim=(0, limit), title=title, xlabel="Conventional harvest (1,000 m³)"
+        )
+        ax.set_aspect("equal", adjustable="box")
+        ax.xaxis.set_major_locator(MaxNLocator(5))
+        ax.yaxis.set_major_locator(MaxNLocator(5))
     axs[0].set_ylabel("Harvest with wildfire (1,000 m³)")
-    axs[1].legend(handles=[Line2D([],[],color=GREEN,marker="o",ls="",label="Spatial limits"),
-                            Line2D([],[],color=ORANGE,marker="s",ls="",label="No spatial limits"),
-                            Line2D([],[],color="#89979d",ls="--",label="Equal harvest")],
-                  loc="upper left",frameon=False,fontsize=8)
-    fig.savefig(ROOT/"fig_screening_harvest.pdf");plt.close(fig)
+    axs[1].legend(
+        handles=[
+            Line2D([], [], color=GREEN, marker="o", ls="", label="Spatial limits"),
+            Line2D([], [], color=ORANGE, marker="s", ls="", label="No spatial limits"),
+            Line2D([], [], color="#89979d", ls="--", label="Equal harvest"),
+        ],
+        loc="upper left",
+        frameon=False,
+        fontsize=8,
+    )
+    fig.savefig(ROOT / "fig_screening_harvest.pdf")
+    plt.close(fig)
+
 
 def holdout_figure():
     fig, axs = plt.subplots(1, 3, figsize=(7.0, 3.1), layout="constrained")
-    tsa23 = pd.concat([pd.read_csv(DATA / "holdout_outcomes_tsa23.csv"),
-                      pd.read_csv(DATA / "holdout_outcomes_tsa23_open.csv")])
+    tsa23 = pd.concat(
+        [
+            pd.read_csv(DATA / "holdout_outcomes_tsa23.csv"),
+            pd.read_csv(DATA / "holdout_outcomes_tsa23_open.csv"),
+        ]
+    )
     tsa29 = pd.read_csv(DATA / "holdout_outcomes_tsa29.csv")
     items = [
         (tsa23, "L120-open-s7", "L120-open-s42", "(a) TSA 23\nFixed policy"),
@@ -182,12 +283,13 @@ def holdout_figure():
             hi = tsa23.harvested_volume_m3.max() / 1000
         else:
             lo, hi = min(x.min(), y.min()), max(x.max(), y.max())
-        pad = (hi - lo) * .10
-        ax.plot([lo-pad, hi+pad], [lo-pad, hi+pad], ls="--", color="#89979d", lw=1)
-        ax.scatter(x, y, s=20, alpha=.82, color=GREEN, edgecolor="white", linewidth=.35)
-        ax.scatter(x.mean(), y.mean(), s=60, marker="D", facecolor="white",
-                   edgecolor=INK, lw=1.2, zorder=3)
-        ax.set(xlim=(lo-pad, hi+pad), ylim=(lo-pad, hi+pad), title=title)
+        pad = (hi - lo) * 0.10
+        ax.plot([lo - pad, hi + pad], [lo - pad, hi + pad], ls="--", color="#89979d", lw=1)
+        ax.scatter(x, y, s=20, alpha=0.82, color=GREEN, edgecolor="white", linewidth=0.35)
+        ax.scatter(
+            x.mean(), y.mean(), s=60, marker="D", facecolor="white", edgecolor=INK, lw=1.2, zorder=3
+        )
+        ax.set(xlim=(lo - pad, hi + pad), ylim=(lo - pad, hi + pad), title=title)
         ax.set_aspect("equal", adjustable="box")
         ax.xaxis.set_major_locator(MaxNLocator(4))
         ax.yaxis.set_major_locator(MaxNLocator(4))
@@ -196,9 +298,9 @@ def holdout_figure():
     fig.savefig(ROOT / "fig_holdout_harvest.pdf")
     plt.close(fig)
 
-if __name__=="__main__":
+
+if __name__ == "__main__":
     map_figure()
     screen_figure()
     holdout_figure()
-
 ```
