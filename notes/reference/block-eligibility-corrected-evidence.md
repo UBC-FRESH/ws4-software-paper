@@ -477,3 +477,7 @@ audit/interim history; `experiments/portfolio_block_tsa23/` and
 `experiments/portfolio_block_tsa29/` remain the superseded interim empty-set outputs; the prior
 protocol and lock entry are preserved. The earlier empty-set result (`67809e3`) and the
 unverified zero-spatial-violation statement are superseded by this evidence.
+
+## Software merge verification (2026-12-24)
+
+WS4 [PR #1499](https://github.com/UBC-FRESH/ws4/pull/1499) was squash-merged to `main` as `c6b10e1afac964c2fa824eb28a27d64cf2493699`. The executed revision remains `0f870cc3ae5dc1c2fb69caa0d592878611ce6ad9`. The pre-merge main revision was `3aa7c16b66e8267173611897a62f406a664d1e14`, which was an ancestor of the tested revision. The GitHub comparisons from that common base to each revision returned the same 30 changed paths; all 30 corresponding file blob SHAs matched. Thus the merged source matches the executed source; no experiments were rerun or relabelled.
