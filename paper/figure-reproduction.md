@@ -23,9 +23,11 @@ public plotted fragment polygons, not inferred geometry. All map axes are in km.
 Run from paper/ with Python, pandas and matplotlib installed. All plotted
 observations come directly from the corrected experiment CSV files.
 """
+
 from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -38,154 +40,303 @@ BLUE = "#1e6177"
 ORANGE = "#b26429"
 INK = "#22343b"
 PALE = "#e4e7e8"
-plt.rcParams.update({"font.family":"DejaVu Sans","font.size":10,
-                     "axes.labelsize":10,"axes.titlesize":11,
-                     "axes.spines.top":False,"axes.spines.right":False,
-                     "pdf.fonttype":42,"savefig.dpi":300})
+plt.rcParams.update(
+    {
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "axes.labelsize": 10,
+        "axes.titlesize": 11,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "pdf.fonttype": 42,
+        "savefig.dpi": 300,
+    }
+)
+
 
 def concept() -> None:
     """Draw the shared model and distinct evaluation paths."""
     fig, ax = plt.subplots(figsize=(7, 3.9))
-    ax.set_xlim(0, 7); ax.set_ylim(0, 3.9); ax.axis("off")
-    def box(x: float, y: float, w: float, h: float, title: str, body: str,
-            fill: str = "#f2f5f5") -> None:
-        ax.add_patch(FancyBboxPatch((x,y),w,h,boxstyle="round,pad=0.035",
-                                    ec=INK,fc=fill,lw=0.8))
-        ax.text(x+w/2,y+h-0.19,title,ha="center",va="top",weight="bold",fontsize=10)
-        ax.text(x+w/2,y+h-0.50,body,ha="center",va="top",fontsize=8.7,linespacing=1.45)
-    def arrow(a: tuple[float,float], b: tuple[float,float]) -> None:
-        ax.annotate("",xy=b,xytext=a,arrowprops={"arrowstyle":"-|>","lw":1.15,
-                    "color":INK,"shrinkA":1,"shrinkB":1})
-    box(.15,2.52,2.05,1.20,"Common forest model","Tracks, ages, yield curves,\ntreatment rules and products")
-    box(.15,.20,2.05,2.03,"Spatial inventory","Blocks contain fragments")
-    polys=[([(0.45,.58),(1.19,.58),(1.35,1.02),(.45,1.02)],"#bcdbd4","1"),
-           ([(.45,1.02),(1.35,1.02),(1.10,1.47),(.45,1.47)],"#d7eae5","2"),
-           ([(1.19,.58),(1.92,.58),(1.92,1.03),(1.35,1.02)],"#ead8bf","3"),
-           ([(1.35,1.02),(1.92,1.03),(1.92,1.47),(1.10,1.47)],"#f4e8d6","4")]
-    for pts,col,label in polys:
-        ax.add_patch(Polygon(pts,closed=True,fc=col,ec=INK,lw=.8))
-        ax.text(sum(p[0] for p in pts)/4,sum(p[1] for p in pts)/4,label,
-                ha="center",va="center",fontsize=9)
-    ax.plot([1.19,1.35,1.10],[.58,1.02,1.47],color=INK,lw=2)
-    ax.text(1.18,.36,"2 blocks, 4 fragments",ha="center",fontsize=8)
-    box(2.85,2.52,1.82,1.20,"Conventional model","Track development\nSpatial schedule search", "#e6f1f4")
-    box(2.85,.20,1.82,1.52,"Stochastic model","Cohort development,\nfire and regeneration;\nretest operability","#e6f1f4")
-    box(5.22,2.52,1.62,1.20,"Predictions","Harvest, spatial\nconstraints")
-    box(5.22,.20,1.62,1.52,"Realized outcomes","Harvest and area,\nbiomass, burned\nfootprint")
-    arrow((2.22,3.1),(2.83,3.1))
-    arrow((2.22,1.87),(2.83,2.70)); arrow((2.22,1.0),(2.83,1.0))
-    arrow((2.22,2.70),(2.83,1.58))
-    arrow((4.69,3.1),(5.20,3.1)); arrow((4.69,.95),(5.20,.95))
-    arrow((3.76,2.50),(3.76,1.74))
-    ax.text(3.88,2.10,"Fixed schedule",fontsize=8.5,va="center")
-    fig.subplots_adjust(left=.005,right=.995,bottom=.01,top=.99)
-    fig.savefig(ROOT/"fig_model_concept.pdf"); plt.close(fig)
+    ax.set_xlim(0, 7)
+    ax.set_ylim(0, 3.9)
+    ax.axis("off")
+
+    def box(
+        x: float, y: float, w: float, h: float, title: str, body: str, fill: str = "#f2f5f5"
+    ) -> None:
+        ax.add_patch(
+            FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.035", ec=INK, fc=fill, lw=0.8)
+        )
+        ax.text(x + w / 2, y + h - 0.19, title, ha="center", va="top", weight="bold", fontsize=10)
+        ax.text(
+            x + w / 2, y + h - 0.50, body, ha="center", va="top", fontsize=8.7, linespacing=1.45
+        )
+
+    def arrow(a: tuple[float, float], b: tuple[float, float]) -> None:
+        ax.annotate(
+            "",
+            xy=b,
+            xytext=a,
+            arrowprops={"arrowstyle": "-|>", "lw": 1.15, "color": INK, "shrinkA": 1, "shrinkB": 1},
+        )
+
+    box(
+        0.15,
+        2.52,
+        2.05,
+        1.20,
+        "Common forest model",
+        "Tracks, ages, yield curves,\ntreatment rules and products",
+    )
+    box(0.15, 0.20, 2.05, 2.03, "Spatial inventory", "Blocks contain fragments")
+    polys = [
+        ([(0.45, 0.58), (1.19, 0.58), (1.35, 1.02), (0.45, 1.02)], "#bcdbd4", "1"),
+        ([(0.45, 1.02), (1.35, 1.02), (1.10, 1.47), (0.45, 1.47)], "#d7eae5", "2"),
+        ([(1.19, 0.58), (1.92, 0.58), (1.92, 1.03), (1.35, 1.02)], "#ead8bf", "3"),
+        ([(1.35, 1.02), (1.92, 1.03), (1.92, 1.47), (1.10, 1.47)], "#f4e8d6", "4"),
+    ]
+    for pts, col, label in polys:
+        ax.add_patch(Polygon(pts, closed=True, fc=col, ec=INK, lw=0.8))
+        ax.text(
+            sum(p[0] for p in pts) / 4,
+            sum(p[1] for p in pts) / 4,
+            label,
+            ha="center",
+            va="center",
+            fontsize=9,
+        )
+    ax.plot([1.19, 1.35, 1.10], [0.58, 1.02, 1.47], color=INK, lw=2)
+    ax.text(1.18, 0.36, "2 blocks, 4 fragments", ha="center", fontsize=8)
+    box(
+        2.85,
+        2.52,
+        1.82,
+        1.20,
+        "Conventional model",
+        "Track development\nSpatial schedule search",
+        "#e6f1f4",
+    )
+    box(
+        2.85,
+        0.20,
+        1.82,
+        1.52,
+        "Stochastic model",
+        "Cohort development,\nfire and regeneration;\nretest operability",
+        "#e6f1f4",
+    )
+    box(5.22, 2.52, 1.62, 1.20, "Predictions", "Harvest, spatial\nconstraints")
+    box(
+        5.22, 0.20, 1.62, 1.52, "Realized outcomes", "Harvest and area,\nbiomass, burned\nfootprint"
+    )
+    arrow((2.22, 3.1), (2.83, 3.1))
+    arrow((2.22, 1.87), (2.83, 2.70))
+    arrow((2.22, 1.0), (2.83, 1.0))
+    arrow((2.22, 2.70), (2.83, 1.58))
+    arrow((4.69, 3.1), (5.20, 3.1))
+    arrow((4.69, 0.95), (5.20, 0.95))
+    arrow((3.76, 2.50), (3.76, 1.74))
+    ax.text(3.88, 2.10, "Fixed schedule", fontsize=8.5, va="center")
+    fig.subplots_adjust(left=0.005, right=0.995, bottom=0.01, top=0.99)
+    fig.savefig(ROOT / "fig_model_concept.pdf")
+    plt.close(fig)
+
 
 def screening() -> None:
     """Show all admitted schedules relative to their own target."""
-    fig, axs = plt.subplots(2,1,figsize=(6.7,5.7),sharex=True,sharey=True)
-    for i,(ax,tsa) in enumerate(zip(axs,("tsa23","tsa29"))):
-        ranks = pd.read_csv(DATA/f"ranking_{tsa}.csv")
-        runs = pd.read_csv(DATA/f"screening_outcomes_{tsa}.csv")
-        ax.axhspan(95,105,color=PALE,zorder=0)
-        ax.axhline(100,color="#6c767a",lw=.65,ls="--")
-        ax.axvline(3.5,color="#b8bfc1",lw=.7)
+    fig, axs = plt.subplots(2, 1, figsize=(6.7, 5.7), sharex=True, sharey=True)
+    for i, (ax, tsa) in enumerate(zip(axs, ("tsa23", "tsa29"))):
+        ranks = pd.read_csv(DATA / f"ranking_{tsa}.csv")
+        runs = pd.read_csv(DATA / f"screening_outcomes_{tsa}.csv")
+        ax.axhspan(95, 105, color=PALE, zorder=0)
+        ax.axhline(100, color="#6c767a", lw=0.65, ls="--")
+        ax.axvline(3.5, color="#b8bfc1", lw=0.7)
         for row in ranks.itertuples():
-            x = (0 if row.spatial=="open" else 4) + [0.6,0.8,1.0,1.2].index(row.level)
-            x += -0.13 if row.seed==7 else 0.13
-            y = runs.loc[runs.candidate==row.candidate,"harvested_volume_m3"] / row.band_m3*100
-            c=BLUE if row.spatial=="spatial" else ORANGE
-            ax.scatter(x,100*row.deterministic_decade1_m3/row.band_m3,marker="D",
-                       facecolor="white",edgecolor=c,linewidth=.9,s=26,zorder=3)
-            ax.vlines(x,y.min(),y.max(),color=c,alpha=.65,lw=1.05)
-            ax.scatter(x,y.mean(),c=c,marker="o",s=27,zorder=3,edgecolor="white",lw=.35)
-        ax.set_ylim(0,113)
-        ax.set_yticks([0,25,50,75,100])
-        ax.set_title(f"({'ab'[i]}) TSA {23 if i==0 else 29}",loc="left",weight="bold")
-        ax.grid(axis="y",alpha=.15)
-        if i==0:
-            ax.text(1.5,109,"Unrestricted",ha="center",fontsize=10)
-            ax.text(5.5,109,"Spatially constrained",ha="center",fontsize=10)
-        if i==1:
-            ax.text(3.0,5,"Excluded slot",ha="center",fontsize=8,color="#555555")
-        ax.set_xlim(-.55,7.55)
-    axs[1].set_xticks(range(8),["60","80","100","120"]*2)
+            x = (0 if row.spatial == "open" else 4) + [0.6, 0.8, 1.0, 1.2].index(row.level)
+            x += -0.13 if row.seed == 7 else 0.13
+            y = runs.loc[runs.candidate == row.candidate, "harvested_volume_m3"] / row.band_m3 * 100
+            c = BLUE if row.spatial == "spatial" else ORANGE
+            ax.scatter(
+                x,
+                100 * row.deterministic_decade1_m3 / row.band_m3,
+                marker="D",
+                facecolor="white",
+                edgecolor=c,
+                linewidth=0.9,
+                s=26,
+                zorder=3,
+            )
+            ax.vlines(x, y.min(), y.max(), color=c, alpha=0.65, lw=1.05)
+            ax.scatter(x, y.mean(), c=c, marker="o", s=27, zorder=3, edgecolor="white", lw=0.35)
+        ax.set_ylim(0, 113)
+        ax.set_yticks([0, 25, 50, 75, 100])
+        ax.set_title(f"({'ab'[i]}) TSA {23 if i == 0 else 29}", loc="left", weight="bold")
+        ax.grid(axis="y", alpha=0.15)
+        if i == 0:
+            ax.text(1.5, 109, "Unrestricted", ha="center", fontsize=10)
+            ax.text(5.5, 109, "Spatially constrained", ha="center", fontsize=10)
+        if i == 1:
+            ax.text(3.0, 5, "Excluded slot", ha="center", fontsize=8, color="#555555")
+        ax.set_xlim(-0.55, 7.55)
+    axs[1].set_xticks(range(8), ["60", "80", "100", "120"] * 2)
     axs[1].set_xlabel("Harvest target (% of subset reference)")
-    fig.supylabel("First-decade scheduled harvest (% of target)",x=.018)
-    handles=[Line2D([],[],marker="D",mfc="white",mec=INK,ls="",label="Conventional"),
-             Line2D([],[],marker="o",color=INK,ls="",label="Fire: mean (min–max)"),
-             Patch(fc=PALE,ec="none",label="Target band")]
-    fig.legend(handles=handles,loc="lower center",bbox_to_anchor=(.5,.005),
-               ncol=3,frameon=False,fontsize=9)
-    fig.subplots_adjust(left=.115,right=.985,bottom=.15,top=.94,hspace=.29)
-    fig.savefig(ROOT/"fig_screening_harvest.pdf"); plt.close(fig)
+    fig.supylabel("First-decade scheduled harvest (% of target)", x=0.018)
+    handles = [
+        Line2D([], [], marker="D", mfc="white", mec=INK, ls="", label="Conventional"),
+        Line2D([], [], marker="o", color=INK, ls="", label="Fire: mean (min–max)"),
+        Patch(fc=PALE, ec="none", label="Target band"),
+    ]
+    fig.legend(
+        handles=handles,
+        loc="lower center",
+        bbox_to_anchor=(0.5, 0.005),
+        ncol=3,
+        frameon=False,
+        fontsize=9,
+    )
+    fig.subplots_adjust(left=0.115, right=0.985, bottom=0.15, top=0.94, hspace=0.29)
+    fig.savefig(ROOT / "fig_screening_harvest.pdf")
+    plt.close(fig)
+
 
 def holdout() -> None:
     """Plot paired independent holdout outcomes as percentages of target."""
-    tsa23=pd.concat([pd.read_csv(DATA/"holdout_outcomes_tsa23.csv"),
-                     pd.read_csv(DATA/"holdout_outcomes_tsa23_open.csv")])
-    tsa29=pd.read_csv(DATA/"holdout_outcomes_tsa29.csv")
-    cases=[(tsa23,"L120-open-s7","L120-open-s42","(a) TSA 23\nFixed policy",("Conventional","Ensemble")),
-           (tsa23,"L120-open-s7","L120-spatial-s42","(b) TSA 23\nAcross policies",("Conventional","Ensemble")),
-           (tsa29,"L120-spatial-s42","L120-spatial-s7","(c) TSA 29\nTop two schedules",("Runner-up","Common"))]
-    fig,axs=plt.subplots(1,3,figsize=(6.7,3.9),sharey=True)
-    for ax,(data,a,b,title,labels) in zip(axs,cases):
-        p=data.pivot(index="tape",columns="candidate",values="harvested_volume_m3")
-        target=data.loc[data.candidate==a,"band_m3"].iloc[0]
-        x,y=p[a]/target*100,p[b]/target*100
-        ax.axhspan(95,105,color=PALE,zorder=0)
-        ax.axhline(100,color="#6c767a",ls="--",lw=.75)
-        for left,right in zip(x,y):
-            ax.plot([0,1],[left,right],color=BLUE if right>left else ORANGE,
-                    lw=.6,alpha=.30,zorder=1)
-        ax.scatter([0]*len(x),x,c=ORANGE,s=8,alpha=.50,zorder=2)
-        ax.scatter([1]*len(y),y,c=BLUE,s=8,alpha=.50,zorder=2)
-        ax.plot([0,1],[x.mean(),y.mean()],color=INK,lw=1.6,marker="D",mfc="white",ms=5,zorder=4)
-        ax.set_title(title,fontsize=10,weight="bold")
-        ax.set_xlim(-.27,1.27); ax.set_ylim(0,110); ax.set_xticks([0,1],labels,fontsize=8,rotation=18)
-        ax.set_yticks([0,25,50,75,100]); ax.grid(axis="y",alpha=.15)
+    tsa23 = pd.concat(
+        [
+            pd.read_csv(DATA / "holdout_outcomes_tsa23.csv"),
+            pd.read_csv(DATA / "holdout_outcomes_tsa23_open.csv"),
+        ]
+    )
+    tsa29 = pd.read_csv(DATA / "holdout_outcomes_tsa29.csv")
+    cases = [
+        (
+            tsa23,
+            "L120-open-s7",
+            "L120-open-s42",
+            "(a) TSA 23\nFixed policy",
+            ("Conventional", "Ensemble"),
+        ),
+        (
+            tsa23,
+            "L120-open-s7",
+            "L120-spatial-s42",
+            "(b) TSA 23\nAcross policies",
+            ("Conventional", "Ensemble"),
+        ),
+        (
+            tsa29,
+            "L120-spatial-s42",
+            "L120-spatial-s7",
+            "(c) TSA 29\nTop two schedules",
+            ("Runner-up", "Common"),
+        ),
+    ]
+    fig, axs = plt.subplots(1, 3, figsize=(6.7, 3.9), sharey=True)
+    for ax, (data, a, b, title, labels) in zip(axs, cases):
+        p = data.pivot(index="tape", columns="candidate", values="harvested_volume_m3")
+        target = data.loc[data.candidate == a, "band_m3"].iloc[0]
+        x, y = p[a] / target * 100, p[b] / target * 100
+        ax.axhspan(95, 105, color=PALE, zorder=0)
+        ax.axhline(100, color="#6c767a", ls="--", lw=0.75)
+        for left, right in zip(x, y):
+            ax.plot(
+                [0, 1],
+                [left, right],
+                color=BLUE if right > left else ORANGE,
+                lw=0.6,
+                alpha=0.30,
+                zorder=1,
+            )
+        ax.scatter([0] * len(x), x, c=ORANGE, s=8, alpha=0.50, zorder=2)
+        ax.scatter([1] * len(y), y, c=BLUE, s=8, alpha=0.50, zorder=2)
+        ax.plot(
+            [0, 1], [x.mean(), y.mean()], color=INK, lw=1.6, marker="D", mfc="white", ms=5, zorder=4
+        )
+        ax.set_title(title, fontsize=10, weight="bold")
+        ax.set_xlim(-0.27, 1.27)
+        ax.set_ylim(0, 110)
+        ax.set_xticks([0, 1], labels, fontsize=8, rotation=18)
+        ax.set_yticks([0, 25, 50, 75, 100])
+        ax.grid(axis="y", alpha=0.15)
     axs[0].set_ylabel("First-decade harvest (% of target)")
-    fig.legend(handles=[Patch(fc=PALE,ec="none",label="Target band"),
-                        Line2D([],[],color=INK,marker="D",mfc="white",label="Mean")],
-               loc="lower center",ncol=2,frameon=False,fontsize=9)
-    fig.subplots_adjust(left=.115,right=.99,bottom=.22,top=.82,wspace=.22)
-    fig.savefig(ROOT/"fig_holdout_harvest.pdf"); plt.close(fig)
+    fig.legend(
+        handles=[
+            Patch(fc=PALE, ec="none", label="Target band"),
+            Line2D([], [], color=INK, marker="D", mfc="white", label="Mean"),
+        ],
+        loc="lower center",
+        ncol=2,
+        frameon=False,
+        fontsize=9,
+    )
+    fig.subplots_adjust(left=0.115, right=0.99, bottom=0.22, top=0.82, wspace=0.22)
+    fig.savefig(ROOT / "fig_holdout_harvest.pdf")
+    plt.close(fig)
+
 
 def graphical_abstract() -> None:
     """Summarize the method and fixed-policy TSA 23 result at review size."""
-    data=pd.concat([pd.read_csv(DATA/"holdout_outcomes_tsa23.csv"),
-                    pd.read_csv(DATA/"holdout_outcomes_tsa23_open.csv")])
-    a="L120-open-s7"; b="L120-open-s42"
-    means=[data.loc[data.candidate==c,"harvested_volume_m3"].mean()/1000 for c in (a,b)]
-    target=data.loc[data.candidate==a,"band_m3"].iloc[0]/1000
-    fig=plt.figure(figsize=(9.5,3.8))
-    ax=fig.add_axes([.02,.05,.44,.90]); ax.axis("off"); ax.set_xlim(0,1); ax.set_ylim(0,1)
-    for y,title,body in [(0.72,"Shared spatial forest model","Fragment state · block treatments"),
-                         (0.43,"Conventional schedule search","Deterministic growth and yield"),
-                         (0.14,"Stochastic schedule evaluation","Fire · succession · revised operability")]:
-        ax.add_patch(FancyBboxPatch((.04,y),.92,.20,boxstyle="round,pad=.012",
-                                    ec=INK,fc="#e6f1f4",lw=.85))
-        ax.text(.5,y+.134,title,ha="center",weight="bold",fontsize=12)
-        ax.text(.5,y+.053,body,ha="center",fontsize=10)
-    for y in (.72,.43):
-        ax.annotate("",xy=(.5,y-.075),xytext=(.5,y-.005),
-                    arrowprops={"arrowstyle":"-|>","color":INK,"lw":1.35})
-    ax2=fig.add_axes([.56,.22,.40,.63])
-    ax2.axvspan(target*.95,target*1.05,color=PALE)
-    ax2.barh([1,0],means,color=[ORANGE,BLUE],height=.48)
-    for yy,m in zip([1,0],means):
-        ax2.text(m+2,yy,f"{m:.1f}",va="center",fontsize=12,weight="bold",color=INK)
-    ax2.set_yticks([1,0],["Conventional","Ensemble"],fontsize=10)
-    ax2.set_xlim(0,116); ax2.set_xlabel("Mean harvest (1,000 m³)",fontsize=11)
-    ax2.set_title("TSA 23 · fixed target and spatial policy",fontsize=11,weight="bold")
-    ax2.text(target,.53,"Target\nband",ha="center",va="center",fontsize=9,color=INK)
-    fig.text(.56,.04,"30 paired realizations; hypothetical fire scenario.\nNeither schedule met the target; both criteria agreed in TSA 29.",
-             fontsize=9,color=INK,ha="left")
-    fig.savefig(ROOT/"graphical_abstract.pdf"); plt.close(fig)
+    data = pd.concat(
+        [
+            pd.read_csv(DATA / "holdout_outcomes_tsa23.csv"),
+            pd.read_csv(DATA / "holdout_outcomes_tsa23_open.csv"),
+        ]
+    )
+    a = "L120-open-s7"
+    b = "L120-open-s42"
+    means = [data.loc[data.candidate == c, "harvested_volume_m3"].mean() / 1000 for c in (a, b)]
+    target = data.loc[data.candidate == a, "band_m3"].iloc[0] / 1000
+    fig = plt.figure(figsize=(9.5, 3.8))
+    ax = fig.add_axes([0.02, 0.05, 0.44, 0.90])
+    ax.axis("off")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    for y, title, body in [
+        (0.72, "Shared spatial forest model", "Fragment state · block treatments"),
+        (0.43, "Conventional schedule search", "Deterministic growth and yield"),
+        (0.14, "Stochastic schedule evaluation", "Fire · succession · revised operability"),
+    ]:
+        ax.add_patch(
+            FancyBboxPatch(
+                (0.04, y), 0.92, 0.20, boxstyle="round,pad=.012", ec=INK, fc="#e6f1f4", lw=0.85
+            )
+        )
+        ax.text(0.5, y + 0.134, title, ha="center", weight="bold", fontsize=12)
+        ax.text(0.5, y + 0.053, body, ha="center", fontsize=10)
+    for y in (0.72, 0.43):
+        ax.annotate(
+            "",
+            xy=(0.5, y - 0.075),
+            xytext=(0.5, y - 0.005),
+            arrowprops={"arrowstyle": "-|>", "color": INK, "lw": 1.35},
+        )
+    ax2 = fig.add_axes([0.56, 0.22, 0.40, 0.63])
+    ax2.axvspan(target * 0.95, target * 1.05, color=PALE)
+    ax2.barh([1, 0], means, color=[ORANGE, BLUE], height=0.48)
+    for yy, m in zip([1, 0], means):
+        ax2.text(m + 2, yy, f"{m:.1f}", va="center", fontsize=12, weight="bold", color=INK)
+    ax2.set_yticks([1, 0], ["Conventional", "Ensemble"], fontsize=10)
+    ax2.set_xlim(0, 116)
+    ax2.set_xlabel("Mean harvest (1,000 m³)", fontsize=11)
+    ax2.set_title("TSA 23 · fixed target and spatial policy", fontsize=11, weight="bold")
+    ax2.text(target, 0.53, "Target\nband", ha="center", va="center", fontsize=9, color=INK)
+    fig.text(
+        0.56,
+        0.04,
+        "30 paired realizations; hypothetical fire scenario.\nNeither schedule met the target; both criteria agreed in TSA 29.",
+        fontsize=9,
+        color=INK,
+        ha="left",
+    )
+    fig.savefig(ROOT / "graphical_abstract.pdf")
+    plt.close(fig)
 
-if __name__=="__main__":
-    concept(); screening(); holdout(); graphical_abstract()
 
+if __name__ == "__main__":
+    concept()
+    screening()
+    holdout()
+    graphical_abstract()
 ```
 
 ## Study area map
@@ -323,7 +474,9 @@ def map_figure():
         hspace=0.25,
     )
     ax = fig.add_subplot(gs[:, 0])
-    prov = json.loads((ROOT / "figure_inputs" / "bc_albers.geojson").read_text())["features"][0]["geometry"]
+    prov = json.loads((ROOT / "figure_inputs" / "bc_albers.geojson").read_text())["features"][0][
+        "geometry"
+    ]
     coords = prov["coordinates"]
     if prov["type"] == "Polygon":
         coords = [coords]
@@ -355,10 +508,19 @@ def map_figure():
         ax = fig.add_subplot(gs[i, 1])
         ax.add_patch(PathPatch(p, facecolor="#e6ebe7", edgecolor=INK, lw=0.8))
         # Centres of polygon bounding boxes provide visible location symbols.
-        centres = np.array([(p.vertices.min(axis=0)+p.vertices.max(axis=0))/2
-                            for p in fragments[i]])
-        ax.scatter(centres[:,0],centres[:,1],s=2.8,marker="o",c=GREEN,
-                   linewidth=0,alpha=.75,zorder=2)
+        centres = np.array(
+            [(p.vertices.min(axis=0) + p.vertices.max(axis=0)) / 2 for p in fragments[i]]
+        )
+        ax.scatter(
+            centres[:, 0],
+            centres[:, 1],
+            s=2.8,
+            marker="o",
+            c=GREEN,
+            linewidth=0,
+            alpha=0.75,
+            zorder=2,
+        )
         ax.set_aspect("equal")
         ax.autoscale_view()
         ax.margins(0.20)
@@ -370,7 +532,15 @@ def map_figure():
     fig.legend(
         handles=[
             Patch(facecolor="#e6ebe7", edgecolor=INK, label="Timber supply area"),
-            Line2D([], [], color=GREEN, marker="o", ls="", markersize=4, label="Available fragment locations"),
+            Line2D(
+                [],
+                [],
+                color=GREEN,
+                marker="o",
+                ls="",
+                markersize=4,
+                label="Available fragment locations",
+            ),
         ],
         loc="lower center",
         bbox_to_anchor=(0.60, 0.063),
@@ -390,8 +560,6 @@ def map_figure():
     plt.close(fig)
 
 
-
 if __name__ == "__main__":
     map_figure()
-
 ```
