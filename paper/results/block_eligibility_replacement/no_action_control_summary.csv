@@ -1,0 +1,3 @@
+instance,tapes,harvested_volume_m3_mean,biomass_t_mean,fuel_t_mean,snag_t_mean,burned_footprint_unique_ha_mean,burned_footprint_engine_ha_mean,fire_count_mean,mortality_volume_m3_mean,salvage_volume_m3_mean
+tsa23,20,0.0,317043.753,51251.107,2656.155,9891.801,9891.801,5357.65,979506.82,57810.303
+tsa29,20,0.0,228184.041,38599.912,997.552,2796.193,2796.193,342.45,79790.806,3285.783

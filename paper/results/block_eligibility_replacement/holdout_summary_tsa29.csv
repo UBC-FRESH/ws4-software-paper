@@ -1,0 +1,6 @@
+metric,selected_first,selected_second,n_pairs,first_mean,second_mean,mean_difference,standard_error,ci_low,ci_high,t_critical,tapes_favouring_first,tapes_favouring_second,ties,first_attainment_count,second_attainment_count,attainment_denominator
+harvested_volume_m3,L120-spatial-s7,L120-spatial-s42,30,29080.026,29251.479,-171.453,333.658,-853.86,510.953,2.0452,15,15,0,,,
+harvest_area_ha,L120-spatial-s7,L120-spatial-s42,30,181.329,187.785,-6.456,1.773,-10.083,-2.829,2.0452,8,22,0,,,
+biomass_t,L120-spatial-s7,L120-spatial-s42,30,232970.431,233715.887,-745.455,281.322,-1320.824,-170.087,2.0452,7,23,0,,,
+burned_footprint_unique_ha,L120-spatial-s7,L120-spatial-s42,30,2650.75,2634.402,16.348,13.094,-10.432,43.128,2.0452,13,15,2,,,
+attained,L120-spatial-s7,L120-spatial-s42,30,0.1,0.0,0.1,0.056,-0.014,0.214,2.0452,3,0,27,3,0,30
