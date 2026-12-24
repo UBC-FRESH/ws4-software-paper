@@ -5,7 +5,7 @@ Task: P4.3 (#36), author review #49, branch `feature/p4-scientific-rebuild`
 Handoff: `notes/handoff-block-eligibility.md`
 Software issue: [UBC-FRESH/ws4#1498](https://github.com/UBC-FRESH/ws4/issues/1498)
 Software pull request: [UBC-FRESH/ws4#1499](https://github.com/UBC-FRESH/ws4/pull/1499)
-Software revision: `6429f6dfd09a11357e106bdd21b93873402bba27`, tree `0984c0dc632bb18726ba05378e695476a9c32f52` (the functional change is `8295ebb9`; `6429f6df` aligns the chain-parity script's refusal reporting; the earlier interim revision `4f712804`/`8a361218` is superseded)
+Software revision: `b68d274daff5a6378bb55cb23e7c414b1bec55a5`, tree `2a588177577482996f5f2da016cc23dadd150393` (functional managed-part change `8295ebb9`; chain-parity refusal reporting `6429f6df`; refreshed example output `b68d274d`; the earlier interim revision `4f712804`/`8a361218` is superseded)
 Protocol: `experiments/configs/block_eligibility_protocol.yaml`
 
 ## Outcome
@@ -197,7 +197,7 @@ preserved in Git history.
 
 ## Reproduction commands
 
-Run from the paper branch with WS4 at revision `6429f6df` on `PYTHONPATH`:
+Run from the paper branch with WS4 at revision `b68d274d` on `PYTHONPATH`:
 
 ```
 python scripts/block_eligibility_audit.py --dataset <tsa23_subset_1000> \

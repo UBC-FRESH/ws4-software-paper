@@ -11,8 +11,8 @@ Evidence note: `notes/reference/block-eligibility-corrected-evidence.md`
 | Item | Value |
 | --- | --- |
 | WS4 pull request | UBC-FRESH/ws4#1499 (issue #1498) |
-| WS4 revision | `6429f6dfd09a11357e106bdd21b93873402bba27`, tree `0984c0dc632bb18726ba05378e695476a9c32f52` |
-| Functional code revision | `8295ebb9` (managed-part operability); supersedes interim `4f712804`/`8a361218` |
+| WS4 revision | `b68d274daff5a6378bb55cb23e7c414b1bec55a5`, tree `2a588177577482996f5f2da016cc23dadd150393` |
+| Functional code revision | `8295ebb9` (managed-part operability), with chain-parity reporting `6429f6df` and refreshed notebook output `b68d274d`; supersedes interim `4f712804`/`8a361218` |
 | Default semantics | whole-block intersection over the managed part of each block's fragments (tracks offering at least one compiled treatment); unmanaged fragments (tracks with no treatments) are outside the test and unchanged; nonstandard partial-block (`strict`) and last-row (`legacy`) modes are historical audit only |
 
 ## Inputs, unchanged
