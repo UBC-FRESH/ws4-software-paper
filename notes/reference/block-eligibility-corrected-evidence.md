@@ -1,185 +1,203 @@
-# Whole-block treatment eligibility: corrected evidence
+# Whole-block treatment eligibility on the managed part: corrected evidence
 
-Date: 2026-12-20
+Date: 2026-12-24
 Task: P4.3 (#36), author review #49, branch `feature/p4-scientific-rebuild`
 Handoff: `notes/handoff-block-eligibility.md`
 Software issue: [UBC-FRESH/ws4#1498](https://github.com/UBC-FRESH/ws4/issues/1498)
 Software pull request: [UBC-FRESH/ws4#1499](https://github.com/UBC-FRESH/ws4/pull/1499)
-Software revision: `4f7128044e4191d2db3edf273d6297758a8b9c9c`, tree `bcdfed1508414829ac33f4dee97b56b6c9b84bb0` (head `8a361218` differs only in the refreshed example notebooks); CI run 50664701586 is green on all five jobs
+Software revision: `6429f6dfd09a11357e106bdd21b93873402bba27`, tree `0984c0dc632bb18726ba05378e695476a9c32f52` (the functional change is `8295ebb9`; `6429f6df` aligns the chain-parity script's refusal reporting; the earlier interim revision `4f712804`/`8a361218` is superseded)
 Protocol: `experiments/configs/block_eligibility_protocol.yaml`
 
 ## Outcome
 
-**No admissible schedule was found on either pinned subset.** Under the intended whole-block
-semantics, a block is operable for a treatment only when every constituent fragment is. On the
-pinned TSA23 and TSA29 1,000-block partitions, no block is operable for clear-cut at the base year,
-and the clear-cut feasible set is empty over the 30-year horizon. The corrected optimizer therefore
-produces no clear-cut candidates, all 16 candidate slots in each regime are empty and inadmissible,
-and the old schedules treat nothing.
+**The feasible clear-cut set is not empty once eligibility is evaluated on the managed part of a
+block.** The pinned TSA23 subset has **507 of 1,000 blocks** operable for clear-cut at the base
+year (3,829.757 managed ha), and the pinned TSA29 subset has **251 of 1,000** (1,578.242 managed
+ha). The corrected optimizer has clear-cut candidate chains for 561 TSA23 blocks and 348 TSA29
+blocks. The 32 archived schedules now treat managed area under the corrected rule: 3 of the 16
+TSA23 schedules and 15 of the 16 TSA29 schedules meet every decade's ±5% band, with zero realized
+opening or green-up violations.
 
-The experiment stops here, as the handoff directs ("If no admissible schedules in a regime,
-explicitly report that finding; do not force the experiment"). No screening run, ranking, holdout
-evaluation or confirmation was performed, and no seed set was consumed.
+The interim result of 2026-12-20 (revision `4f712804`/`8a361218`, commit `67809e3` on this
+branch) reported zero operable blocks and no admissible schedule. That result was **wrong**: its
+`block` policy counted the unmanaged portion of a block (retained area on a track with no
+treatments) as a constituent that had to offer the treatment. The policy has been corrected so
+that the intersection is over the block's managed part, which is how Patchworks block logic
+works. The interim result is retained in Git history as superseded; it is not a permissive or
+partial-block policy result.
 
-## Required semantics and what changed in WS4
+The replacement portfolio regeneration and the paired stochastic screening/ranking/holdout
+stages of the handoff were **not executed** after this correction. No seed tape was consumed for
+them. No target, block partition, inventory or source XML was changed.
 
-Eligibility and operability are defined in the forest model XML per fragment. At the instant before
-a block treatment, the treatments available to the block are the intersection of the sets available
-to its constituent fragments: each fragment's own track must offer the treatment and its own
-pre-event age must lie inside a compiled window of that track. A fragment whose track does not offer
-the treatment vetoes the block as surely as one outside its window. A refused block keeps its
-state, makes no product, records no treated area and disturbs nothing. When every fragment qualifies
-each follows its own window's transition.
+## Corrected semantics
 
-Pull request #1499 makes that the default semantics in the optimizer, the conventional simulator
-and the process path. The optimizer no longer picks the largest treatment-bearing fragment: it
-generates candidate chains from the intersection over all fragments and follows each fragment's own
-transitions through rotations. The numba kernel implements the same intersection. The process path
-refuses a block when any positive-area cohort is inoperable, including a cohort whose track does not
-offer the treatment. The former partial-block (`strict`) and last-row (`legacy`) policies remain
-only as named nonstandard modes for historical audit.
+A block has a managed part and an unmanaged part. In the compiled matrix:
+
+- a fragment/portion is **managed** when its track offers at least one compiled treatment;
+- a fragment/portion is **unmanaged** when its track offers no treatments (for example retained
+  area, which the matrix builder moves to `IFM = unmanaged` through `RETENTION`). No treatment is
+  eligible there.
+
+Treatment eligibility and operability are tested on the managed part only:
+
+- a block is operable for a treatment at a time only when **every managed constituent fragment**
+  is eligible and operable at its own pre-event track and age: its track offers the treatment,
+  its age lies inside a compiled window of that track, and the eligible rows agree;
+- a missing treatment on a managed fragment vetoes the whole block, as does an out-of-window age
+  or conflicting eligible rows;
+- unmanaged fragments are outside the intersection and remain unchanged by a treatment; they do
+  not veto the block;
+- when every managed fragment qualifies, each follows its own transition; a refused block keeps
+  its state, produces no product and records no treated area;
+- a block with no managed fragment has no operable treatment.
+
+Pull request #1499 makes this the default in the conventional simulator, the optimizer's
+candidate generation, the native kernel, an independent chain-prediction walk, the process path,
+the Model II trajectory and the factorized option descriptors. The former partial-block
+(`strict`) and last-row (`legacy`) policies remain only as named nonstandard modes for historical
+audit.
 
 ## Verification of the software
 
-- New tests: 13 in `tests/test_block_eligibility.py` and 5 in `tests/test_block_eligibility_audit.py`
-  (39.9 of 40 ha refused; missing-treatment veto; age veto; heterogeneous transitions; second
-  rotation; optimizer candidate intersection; chain prediction against replay for mixed blocks;
-  refused block changes no patch metric, violation or product; kernel and Python parity; process
-  cohort refusal and heterogeneous treatment).
-- Chain prediction against an independent full replay under the block policy:
+- New and updated tests in `tests/test_block_eligibility.py`,
+  `tests/test_block_eligibility_audit.py`, `tests/test_treatment_windows.py`,
+  `tests/test_legacy.py` cover: a 39.9/40 ha managed block refused; a missing treatment on one
+  managed fragment vetoing the block; an unmanaged fragment not vetoing and staying unchanged;
+  age veto; heterogeneous qualifying transitions; second rotation; optimizer candidate
+  intersection; chain prediction against replay; refused block producing no product, treated
+  area, state or spatial change; kernel/Python parity; Model II and factorized paths; process
+  cohorts refusing, treating heterogeneous managed cohorts, and ignoring unmanaged cohorts.
+- Full suite: 2,778 tests passed; `ruff check`, `ruff format --check`, `mypy --strict`
+  over 191 source files, docs build and docstring audit green; local dashboard and WS4 PR
+  #1499 CI evidence are recorded on the pull request.
+- Chain prediction against an independent full replay under the corrected block policy
+  (`scripts/verify_chain_parity.py`):
 
 | Dataset and schedule | Product accounts | Feature accounts | Treatment areas | Final state |
 | --- | --- | --- | --- | --- |
-| TSA23 probe (block 660 FT at year 6 eligible, blocks 1/32/115 CC refused) | 0.0 over 41 cells | 0.0 over 2,449 cells | 6.7e-07 ha | 0 over 1,797 fragments |
-| TSA23 old schedule `L120-open-s42` | none produced | 0.0 over 2,449 cells | 5.05e-06 ha | 0 over 1,797 fragments |
-| TSA29 old schedule `L120-spatial-s7` | none produced | 0.0 over 3,534 cells | 9.92e-06 ha | 0 over 1,554 fragments |
-
-- Full suite 2,760 passed; `ruff check`, `ruff format --check`, `mypy --strict` over 542 files,
-  the documentation build and the docstring audit are green; the repository dashboard is green.
+| TSA23 probe (block 1 and 660 treated, blocks 32 and 115 refused at their scheduled years) | 0.0 over 50 cells | 0.0 over 2,449 cells | 6.7e-07 ha | 0 over 1,797 fragments |
+| TSA23 old schedule `L120-open-s42` | 0.0 over 453 cells | 0.0 over 2,449 cells | 5.05e-06 ha | 0 over 1,797 fragments |
+| TSA29 old schedule `L120-spatial-s7` | 0.0 over 90 cells | 0.0 over 3,534 cells | 9.92e-06 ha | 0 over 1,554 fragments |
 
 ## Reproduction on the actual blocks
 
 `scripts/block_eligibility_audit.py` (WS4) lists every block and its fragments with track, age,
-treatment window and status at the base year, and replays schedules under the corrected rule.
+managed flag, treatment window and status at the base year, and replays schedules under the
+corrected rule.
 
-### Base-year operability, clear-cut
+### Base-year operability
 
 | Item | TSA23 `subset_1000` | TSA29 nested `tsa29_subset_1000` |
 | --- | --- | --- |
 | Blocks | 1,000 | 1,000 |
-| Fragments | 1,797 | 1,554 |
-| Area (ha) | 12,850.1 | 10,945.6 |
-| Blocks operable for clear-cut | **0** | **0** |
-| Blocks vetoed: a fragment's track does not offer the treatment | 999 | 1,000 |
-| Blocks vetoed by age only | 1 | 0 |
-| Blocks with mixed-status fragments | 507 | 251 |
-| Area operable for clear-cut (ha) | 0.0 | 0.0 |
+| Fragments (portions) | 1,797 | 1,554 |
+| Total area (ha) | 12,850.059 | 10,945.602 |
+| Managed area (ha) | 8,633.853 | 4,355.599 |
+| Unmanaged area (ha) | 4,216.206 | 6,590.003 |
+| Clear-cut `CC`: blocks operable | **507** | **251** |
+| Clear-cut `CC`: managed area operable (ha) | 3,829.757 | 1,578.242 |
+| Clear-cut `CC`: blocks vetoed by age/window | 291 | 303 |
+| Clear-cut `CC`: blocks vetoed by missing treatment on a managed fragment | 0 | 0 |
+| Clear-cut `CC`: blocks with no managed fragment | 202 | 446 |
+| Clear-cut `CC`: blocks with mixed managed eligibility | 0 | 0 |
+| Fuel treatment `FT`: blocks operable | 2 | not defined |
+| Fuel treatment `FT`: managed area operable (ha) | 20.565 | — |
+| Fuel treatment `FT`: blocks vetoed: missing / age | 190 / 606 | — |
 
-Fuel treatment (`FT`): 0 of 1,000 blocks operable at the base year on either subset; one TSA23
-block (660, a single 1.518 ha fragment at age 24 on track 624) becomes operable for `FT` at years
-6, 16 and 26 (windows 30, 40 and 50).
+The managed area equals operable plus vetoed managed area: TSA23 3,829.757 + 4,804.096 =
+8,633.853 ha; TSA29 1,578.242 + 2,777.357 = 4,355.599 ha. On TSA23, 190 managed blocks are
+vetoed for `FT` because their managed track offers clear-cut but not fuel treatment, and 606
+because their managed age is outside every `FT` window.
 
-### Fragment-level evidence for refused blocks
+### Fragment-level evidence
 
-From `paper/results/block_eligibility/tsa23_subset1000/block_veto_examples.csv` (first 40 refused
-blocks, 140 fragment rows):
+From `paper/results/block_eligibility/tsa23_subset1000/block_veto_examples.csv` and the TSA29
+counterpart (first refused blocks):
 
-| Block | Fragment | Area (ha) | Age | Track | CC window | Status | Veto |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | 1 | 2.803798 | 132 | 1 | 80 to 1,000 | single | absent |
-| 1 | 2 | 0.418958 | 132 | 2 | none | absent | absent |
-| 32 | 57 | 10.752258 | 76 | 55 | 90 to 1,000 | outside | absent; outside |
-| 32 | 58 | 3.717655 | 76 | 56 | none | absent | absent; outside |
-| 115 | 190 | 12.205916 | 28 | 107 | 70 to 1,000 | outside | absent; outside |
-| 115 | 191 | 1.987010 | 28 | 108 | none | absent | absent; outside |
+| Dataset | Block | Fragment | Area (ha) | Age | Track | Managed | Window | Status | Veto |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- | --- |
+| TSA23 | 32 | 57 | 10.752258 | 76 | 55 | yes | 90 to 1,000 | outside | outside |
+| TSA23 | 32 | 58 | 3.717655 | 76 | 56 | no | none | absent | (unmanaged, outside test) |
+| TSA23 | 115 | 190 | 12.205916 | 28 | 107 | yes | 70 to 1,000 | outside | outside |
+| TSA23 | 115 | 191 | 1.987010 | 28 | 108 | no | none | absent | (unmanaged, outside test) |
+| TSA29 | 13647 | 22335 | 1.832973 | 106 | 122 | yes | 120 to 1,000 | outside | outside |
+| TSA29 | 13647 | 22336 | 2.025884 | 106 | 123 | no | none | absent | (unmanaged, outside test) |
 
-The precise veto for block 1 is the second fragment: its track (2) offers no clear-cut, so the
-block's intersection is empty even though fragment 1 is inside its window. Blocks 32 and 115 are
-vetoed by both reasons. The same structure holds on TSA29 (`block_veto_examples.csv` there: block
-13124, fragments 21407 on track 126 with window 140 to 1,000 and 21408 on track 127 with no
-clear-cut).
+A block that was wrongly refused under the interim policy is now treated on its managed part.
+For example, TSA23 block 1 has fragment 1 (2.803798 ha, track 1, age 132, managed, `CC` window 80
+to 1,000) and fragment 2 (0.418958 ha, track 2, age 132, unmanaged). Fragment 1 is operable for
+clear-cut; fragment 2 is outside the intersection and stays unchanged; block 1 is therefore
+operable for clear-cut. Other examples: TSA23 block 235 (managed 0.732173 ha, unmanaged 0.970555
+ha), block 393 (managed 0.884547 ha, unmanaged 40.327316 ha), TSA29 block 13124 (managed
+3.004634 ha, unmanaged 3.320855 ha). The two `FT`-operable TSA23 blocks are 25749 (managed
+14.360491 ha) and 44637 (managed 6.204371 ha).
 
-### Old schedules under the corrected rule
+### Old schedules replayed under the corrected rule
 
-The 16 archived TSA23 schedules (`experiments/portfolio/portfolio.csv`) and the 16 TSA29 schedules
-(`experiments/portfolio_tsa29/portfolio.csv`) were replayed under the whole-block rule:
+The 16 archived TSA23 schedules (`experiments/portfolio/portfolio.csv`) and the 16 archived TSA29
+schedules (`experiments/portfolio_tsa29/portfolio.csv`) were replayed under the corrected
+whole-block rule:
 
-| Dataset | Schedules | Scheduled area (ha) | Treated area (ha) | Refused area (ha) | Harvested volume (m3) | Decades within band | Spatial violations |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| TSA23 | 16 | 949.3 to 2,207.2 | 0.0 | 949.3 to 2,207.2 | 0 | 0 of 16 | 0 |
-| TSA29 | 16 | 681.4 to 1,604.6 | 0.0 | 681.4 to 1,604.6 | 0 | 0 of 16 | 0 |
+| Dataset | Schedules | Scheduled area (ha) | Treated area (ha) | Refused managed area (ha) | Harvested volume (m3) | Decades within band | Spatial violations |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| TSA23 | 16 | 949.259 to 2,207.175 | 619.411 to 1,342.674 | 11.358 to 420.414 | 153,309 to 304,604 | 3 of 16 | 0 |
+| TSA29 | 16 | 681.392 to 1,604.572 | 321.913 to 681.155 | 0.000 to 81.024 | 47,497 to 120,325 | 15 of 16 | 0 |
 
-Every scheduled block is refused; the refused area equals the scheduled area. On the TSA23
-schedules the refused area splits into fragments whose track does not offer the treatment and
-managed fragments whose age is outside the window (for `L060-open-s42`, 268.8 ha unmanaged and
-131.5 ha ineligible managed of 1,091.5 ha scheduled).
+For the TSA23 schedules the refused managed area is the part of the scheduled managed area whose
+block had an ineligible managed fragment; the unmanaged area (237.677 to 623.403 ha) is reported
+separately and is unchanged. TSA23 schedules meeting every decade's band are `L060-open-s7`,
+`L060-spatial-s42` and `L100-open-s42`. The TSA29 schedule missing the band is `L120-open-s7`
+(its other 15 meet every decade). These are replays of archived schedules, not newly optimized
+candidates.
 
-### Candidate regeneration
+### Candidate generation check
 
-The 16 candidate slots were regenerated with the corrected optimizer on both subsets, with the
-original target levels, spatial regimes, optimizer seeds (7 and 42), search budget (20,000
-iterations, five minutes, four threads) and plus or minus 5 percent bands
-(`experiments/portfolio_block_tsa23/portfolio.csv`,
-`experiments/portfolio_block_tsa29/portfolio.csv`):
-
-| Dataset | Slots | Clear-cut rows per slot | Admissible | Reason |
-| --- | --- | --- | --- | --- |
-| TSA23 | 16 | 0 | **0** | no clear-cut candidate chain: every block vetoed by the intersection |
-| TSA29 | 16 | 0 | **0** | no clear-cut candidate chain: every block vetoed by the intersection |
-
-The corrected optimizer's candidate set has 0 blocks with a clear-cut chain on TSA23 and 0 blocks
-with any chain on TSA29; on TSA23 one block has fuel-treatment chains only, which the clear-cut
-action set excludes. No target was retargeted, no block partition or source XML was changed, and no
-admissible schedule was forced.
+`Optimizer.candidates()` under the corrected rule lists candidate chains on the pinned subsets:
+on TSA23 561 blocks have at least one clear-cut chain (728 have any candidate chain); on TSA29
+348 blocks have a clear-cut chain. The 16-slot portfolio regeneration called for by the handoff
+was not run after this correction, and the archived `portfolio_block_*` directories remain the
+superseded empty output of the interim policy. No screening, ranking or holdout run was made.
 
 ## Interpretation
 
-The whole-block intersection is not a narrowing of the previous results; it empties the feasible
-clear-cut set on the pinned partitions. The cause is the block partition itself: 797 of the 1,000
-TSA23 blocks contain more than one fragment, and all but one of those blocks mix fragments whose
-tracks offer clear-cut with fragments whose tracks do not (or whose ages are outside the window).
-Only one TSA23 block has every fragment on a clear-cut-offering track, and its fragment reaches the
-minimum age (90) at year 66, beyond the 30-year horizon. On TSA29 all 1,000 blocks contain a
-fragment whose track does not offer the treatment.
+The earlier conclusion that the pinned partitions have an empty feasible clear-cut set was an
+artifact of counting the unmanaged retained portion of each block as a treatment-ineligible
+constituent. Under Patchworks block logic the unmanaged portion has no eligible treatments by
+definition and is outside block operability; the managed parts of these blocks are operable in
+507 TSA23 blocks and 251 TSA29 blocks at the base year. The previous suggestion that blocks must
+be split along the management boundary or the XML redefined is retracted: no change to fragment
+membership, block partitions, targets or source XML is needed.
 
-This answers the maintainer's question directly: the discrepancy is fully explained by the
-intersection semantics, and once the optimizer is restricted to the correct feasible treatment
-schedules, **no schedule is feasible** and the decadal harvest targets are unattainable on these
-partitions. The earlier results (the permissive and partial-block portfolios, rankings and
-confirmations) are historical evidence for those policies only and are not confirmation of the
-intended model.
-
-Making the experiment possible requires a change to the model inputs, which is the maintainer's
-decision and was not done here: either define blocks whose fragments share the same treatment
-operability (for example, split blocks along the management/treatment boundary), or define the
-treatment eligibility in the forest model XML so that the constituents of a block share it. The
-handoff forbids changing fragment membership, targets or source XML to make the intersection
-nonempty.
+The historical results under the permissive and partial-block policies remain archived and are
+not confirmation of the intended model. The corrected evidence above replaces the interim
+empty-set report; the replacement portfolio/screening/ranking experiments remain to be run.
 
 ## Artefacts and data dictionary
 
-All under `paper/results/block_eligibility/`. Units: areas in hectares (ha), volume in cubic metres
-(m3), ages in years, offsets in years from the base year. No signed quantities; all areas and
-volumes are non-negative totals over the 30-year horizon unless noted.
+All under `paper/results/block_eligibility/`. Units: areas in hectares (ha), volume in cubic
+metres (m3), ages in years, offsets in years from the base year. No signed quantities; all areas
+and volumes are non-negative totals over the 30-year horizon unless noted.
 
 | File | Contents |
 | --- | --- |
-| `tsa23_subset1000/block_eligibility_summary.csv`, `tsa29_subset1000/block_eligibility_summary.csv` | Per treatment: blocks, operable blocks, vetoed blocks by reason, mixed-status blocks, total and operable area (ha) |
-| `.../block_eligibility_by_block_CC.csv`, `.../block_eligibility_by_block_FT.csv` | Per block: fragment count, area (ha), treatment, operable flag, veto reasons (`absent`, `outside`, `conflict`), operable and inoperable fragment area (ha) |
-| `.../block_veto_examples.csv` | Fragment-level rows for the first 40 refused blocks: block, fragment, area (ha), age (years), track, treatment, compiled window begin and end (empty when the track offers none), resolution status, veto |
-| `.../old_schedules_replay.csv` | Per old schedule under the corrected rule: scheduled, treated, refused, unmanaged, managed and ineligible-managed area (ha); harvested volume (m3); decade 1 to 3 harvest (m3); opening and green-up violations on treated blocks; whether every decade is within the band |
+| `tsa23_subset1000/block_eligibility_summary.csv`, `tsa29_subset1000/block_eligibility_summary.csv` | Per treatment: blocks, operable/vetoed/unmanaged counts, veto reasons, mixed-status count, total/managed/unmanaged/operable/vetoed area (ha) |
+| `.../block_eligibility_by_block_CC.csv`, `.../block_eligibility_by_block_FT.csv` | Per block: fragment count, total/managed/unmanaged area (ha), treatment, operable flag, veto reasons on the managed part (`absent`, `outside`, `conflict`) or `unmanaged`, operable/inoperable managed fragment area (ha), unmanaged fragment area (ha) |
+| `.../block_veto_examples.csv` | Fragment-level rows for the first 40 refused blocks: block, fragment, area (ha), age (years), track, managed flag, treatment, compiled window begin/end (empty when the track offers none), resolution status, veto |
+| `.../old_schedules_replay.csv` | Per old schedule under the corrected rule: scheduled, treated, refused managed, unmanaged, managed and ineligible-managed area (ha); harvested volume (m3); decade 1 to 3 harvest (m3); opening and green-up violations on treated blocks; whether every decade is within the band |
 | `parity_probe_schedule.csv`, `parity_probe_tsa23.csv`, `parity_old_schedule_tsa23.csv`, `parity_old_schedule_tsa29.csv` | Chain-prediction against full-replay residuals under the block policy |
-| `fig_block_eligibility.pdf` | Vector figure: (a) blocks by veto reason and (b) fragment area by operability, for both subsets |
-| `experiments/portfolio_block_tsa23/portfolio.csv`, `experiments/portfolio_block_tsa29/portfolio.csv` | Regenerated candidate slots with `feasible`, `distinct`, `accepted` and schedule hashes |
+| `fig_block_eligibility.pdf` | Vector figure: (a) blocks by operability class and (b) fragment area by managed/managed-inoperable/unmanaged, for both subsets |
+| `experiments/portfolio_block_tsa23/portfolio.csv`, `experiments/portfolio_block_tsa29/portfolio.csv` | Superseded interim empty candidate slots; to be regenerated |
 | `experiments/configs/block_eligibility_protocol.yaml` | Frozen protocol and pins for this correction |
 
 Prior outputs (`paper/results/e9d_*`, `experiments/portfolio`, `portfolio_v3`, `portfolio_tsa29`)
 are preserved unchanged and recorded as superseded policy experiments in
-`experiments/instances.lock.yaml`.
+`experiments/instances.lock.yaml`. The interim block-eligibility output from `67809e3` is
+preserved in Git history.
 
 ## Reproduction commands
 
-Run from the paper branch with WS4 at the pinned revision on `PYTHONPATH`:
+Run from the paper branch with WS4 at revision `6429f6df` on `PYTHONPATH`:
 
 ```
 python scripts/block_eligibility_audit.py --dataset <tsa23_subset_1000> \
@@ -191,9 +209,12 @@ python scripts/block_eligibility_audit.py --dataset <tsa29_subset_1000> \
 python scripts/verify_chain_parity.py --dataset <tsa23_subset_1000> \
     --schedule paper/results/block_eligibility/parity_probe_schedule.csv \
     --years 30 --eligibility block --out paper/results/block_eligibility/parity_probe_tsa23.csv
-python experiments/scripts/build_portfolio.py --replay <no_action_replay> --ws4 <ws4> \
-    --runtime <runtime> --dataset <subset> --out experiments/portfolio_block_tsa23 \
-    --tag _block --iterations 20000 --time-limit 00:05:00 --threads 4
+python scripts/verify_chain_parity.py --dataset <tsa23_subset_1000> \
+    --schedule experiments/portfolio/sched_L120-open-s42.csv \
+    --years 30 --eligibility block --out paper/results/block_eligibility/parity_old_schedule_tsa23.csv
+python scripts/verify_chain_parity.py --dataset <tsa29_subset_1000> \
+    --schedule experiments/portfolio_tsa29/sched_L120-spatial-s7.csv \
+    --years 30 --eligibility block --out paper/results/block_eligibility/parity_old_schedule_tsa29.csv
 python experiments/scripts/plot_block_eligibility.py --root paper/results/block_eligibility \
     --out paper/results/block_eligibility/fig_block_eligibility.pdf
 ```
@@ -202,9 +223,10 @@ python experiments/scripts/plot_block_eligibility.py --root paper/results/block_
 
 - The finding is about the two pinned 1,000-block subsets and the compiled treatment definitions
   they carry. No full-estate inference is made.
-- The disturbance scenario is untouched and uncalibrated; it was not exercised because no schedule
-  can be treated.
-- The stochastic screening, ranking and holdout stages were not run: the feasible clear-cut set is
-  empty, so there is no admissible candidate to evaluate.
+- The replacement portfolio regeneration, screening, ranking and holdout stages were not run
+  after the corrected semantics; the old-schedule replays and base-year audit are computational
+  evidence of feasibility, not an optimized comparison. No seed set was consumed.
+- The disturbance scenario is untouched and uncalibrated; it was not exercised in this
+  correction.
 - The nonstandard `strict` and `legacy` policies remain in the code for historical audit only and
   were not used for any result here.

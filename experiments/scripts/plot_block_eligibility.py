@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Plot whole-block treatment eligibility at the base year for the two pinned subsets.
 
-The figure has two panels per subset: the blocks classified by the reason the whole-block
-intersection refuses them, and the fragment area split into operable and inoperable.
+The figure has two panels per subset: the blocks classified by the reason their managed part is
+inoperable (or unmanaged when the block has no managed fragment), and the fragment area split
+into operable managed, inoperable managed, and unmanaged area.
 
 Command-line usage::
 
@@ -26,8 +27,8 @@ COLOURS: dict[str, str] = {
     "operable": "#5b7f6b",
     "missing": "#b3541e",
     "age": "#7a5c99",
-    "inoperable": "#8a8f98",
-    "operable_area": "#5b7f6b",
+    "unmanaged": "#8a8f98",
+    "inoperable": "#c2a25a",
 }
 
 
@@ -40,18 +41,30 @@ def read_rows(path: Path) -> list[dict[str, str]]:
 def classify(rows: list[dict[str, str]]) -> dict[str, float]:
     """Return the block counts and areas by class for one treatment."""
     operable = [r for r in rows if r["operable"] == "True"]
-    missing = [r for r in rows if "absent" in r["veto"]]
-    age_only = [r for r in rows if r["veto"] == "outside"]
-    mixed = [r for r in rows if 0.0 < float(r["operable_fragment_area_ha"]) < float(r["area_ha"])]
+    unmanaged = [r for r in rows if r["veto"] == "unmanaged"]
+    missing = [
+        r for r in rows if r["veto"] not in ("unmanaged", "") and "absent" in r["veto"].split(";")
+    ]
+    age = [
+        r
+        for r in rows
+        if r["veto"] not in ("unmanaged", "") and "absent" not in r["veto"].split(";")
+    ]
+    mixed = [
+        r for r in rows if 0.0 < float(r["operable_fragment_area_ha"]) < float(r["managed_area_ha"])
+    ]
     return {
         "blocks": len(rows),
         "operable": len(operable),
         "missing": len(missing),
-        "age": len(age_only),
+        "age": len(age),
+        "unmanaged": len(unmanaged),
         "mixed": len(mixed),
         "area_total": sum(float(r["area_ha"]) for r in rows),
+        "area_managed": sum(float(r["managed_area_ha"]) for r in rows),
         "area_operable": sum(float(r["operable_fragment_area_ha"]) for r in rows),
         "area_inoperable": sum(float(r["inoperable_fragment_area_ha"]) for r in rows),
+        "area_unmanaged": sum(float(r["unmanaged_area_ha"]) for r in rows),
     }
 
 
@@ -68,56 +81,72 @@ def main() -> None:
     ]
     stats = [(name, classify(read_rows(path))) for name, path in instances]
 
-    fig, (left, right) = plt.subplots(1, 2, figsize=(9.0, 3.6), constrained_layout=True)
+    fig, (left, right) = plt.subplots(1, 2, figsize=(9.0, 3.8), constrained_layout=True)
     names = [name for name, _ in stats]
 
-    # Panel A: blocks by veto reason.
-    missing = [s["missing"] for _, s in stats]
-    age_only = [s["age"] for _, s in stats]
+    # Panel A: blocks by operability class.
     operable = [s["operable"] for _, s in stats]
-    left.barh(
-        names,
-        missing,
-        color=COLOURS["missing"],
-        label="vetoed: treatment not offered by a fragment",
-    )
+    age_only = [s["age"] for _, s in stats]
+    missing = [s["missing"] for _, s in stats]
+    unmanaged = [s["unmanaged"] for _, s in stats]
+    left.barh(names, operable, color=COLOURS["operable"], label="operable (managed part)")
     left.barh(
         names,
         age_only,
-        left=missing,
+        left=operable,
         color=COLOURS["age"],
-        label="vetoed: age outside every window",
+        label="managed part inoperable: age/window",
     )
     left.barh(
         names,
-        operable,
-        left=[m + a for m, a in zip(missing, age_only, strict=True)],
-        color=COLOURS["operable"],
-        label="operable",
+        missing,
+        left=[o + a for o, a in zip(operable, age_only, strict=True)],
+        color=COLOURS["missing"],
+        label="managed part inoperable: treatment absent",
+    )
+    left.barh(
+        names,
+        unmanaged,
+        left=[o + a + m for o, a, m in zip(operable, age_only, missing, strict=True)],
+        color=COLOURS["unmanaged"],
+        label="unmanaged (no managed fragment)",
     )
     for index, (_name, s) in enumerate(stats):
         left.text(
             s["blocks"] * 1.01,
             index,
-            f"mixed-status blocks: {s['mixed']}",
+            f"operable {s['operable']}; unmanaged {s['unmanaged']}",
             va="center",
             fontsize=8,
         )
-    left.set_xlim(0, max(s["blocks"] for _, s in stats) * 1.45)
+    left.set_xlim(0, max(s["blocks"] for _, s in stats) * 1.55)
     left.set_xlabel("blocks (clear-cut, base year)")
     left.set_title("(a) Block operability", fontsize=10)
-    left.legend(fontsize=7, loc="lower right", frameon=False)
+    left.legend(fontsize=6.5, loc="lower right", frameon=False)
 
-    # Panel B: fragment area operable and inoperable.
+    # Panel B: fragment area by operability class.
     operable_area = [s["area_operable"] for _, s in stats]
     inoperable_area = [s["area_inoperable"] for _, s in stats]
-    right.barh(names, operable_area, color=COLOURS["operable_area"], label="operable fragment area")
+    unmanaged_area = [s["area_unmanaged"] for _, s in stats]
+    right.barh(
+        names,
+        operable_area,
+        color=COLOURS["operable"],
+        label="managed, operable",
+    )
     right.barh(
         names,
         inoperable_area,
         left=operable_area,
         color=COLOURS["inoperable"],
-        label="inoperable fragment area",
+        label="managed, inoperable",
+    )
+    right.barh(
+        names,
+        unmanaged_area,
+        left=[o + i for o, i in zip(operable_area, inoperable_area, strict=True)],
+        color=COLOURS["unmanaged"],
+        label="unmanaged",
     )
     for index, (_name, s) in enumerate(stats):
         right.text(
@@ -127,10 +156,10 @@ def main() -> None:
             va="center",
             fontsize=8,
         )
-    right.set_xlim(0, max(s["area_total"] for _, s in stats) * 1.55)
+    right.set_xlim(0, max(s["area_total"] for _, s in stats) * 1.6)
     right.set_xlabel("fragment area (ha)")
     right.set_title("(b) Area by operability", fontsize=10)
-    right.legend(fontsize=7, loc="lower right", frameon=False)
+    right.legend(fontsize=6.5, loc="lower right", frameon=False)
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.out)

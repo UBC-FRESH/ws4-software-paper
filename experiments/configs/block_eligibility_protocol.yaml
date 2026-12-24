@@ -1,7 +1,7 @@
 # Whole-block treatment eligibility: corrected protocol and outcome
 
-Status: frozen; executed; no admissible schedule found
-Date: 2026-12-20
+Status: frozen; amended and re-executed after the managed-part correction
+Date: 2026-12-24 (initial 2026-12-20)
 Task: P4.3 (#36), author review #49, branch `feature/p4-scientific-rebuild`
 Handoff: `notes/handoff-block-eligibility.md`
 Evidence note: `notes/reference/block-eligibility-corrected-evidence.md`
@@ -11,8 +11,9 @@ Evidence note: `notes/reference/block-eligibility-corrected-evidence.md`
 | Item | Value |
 | --- | --- |
 | WS4 pull request | UBC-FRESH/ws4#1499 (issue #1498) |
-| WS4 revision | `4f7128044e4191d2db3edf273d6297758a8b9c9c`, tree `bcdfed1508414829ac33f4dee97b56b6c9b84bb0` |
-| Default semantics | whole-block intersection of the constituent fragments' treatment operability; nonstandard partial-block (`strict`) and last-row (`legacy`) modes are historical audit only |
+| WS4 revision | `6429f6dfd09a11357e106bdd21b93873402bba27`, tree `0984c0dc632bb18726ba05378e695476a9c32f52` |
+| Functional code revision | `8295ebb9` (managed-part operability); supersedes interim `4f712804`/`8a361218` |
+| Default semantics | whole-block intersection over the managed part of each block's fragments (tracks offering at least one compiled treatment); unmanaged fragments (tracks with no treatments) are outside the test and unchanged; nonstandard partial-block (`strict`) and last-row (`legacy`) modes are historical audit only |
 
 ## Inputs, unchanged
 
@@ -24,15 +25,28 @@ Evidence note: `notes/reference/block-eligibility-corrected-evidence.md`
 | Old TSA29 portfolio | `experiments/portfolio_tsa29/portfolio.csv`, SHA-256 `bcf0bc4d0b4514852ee36e83b5733e4b974d84e386cdfb331af91a8f020822f2` (archived policy experiment) |
 | Candidate slots | 4 reference multipliers (0.6, 0.8, 1.0, 1.2) x (unrestricted, 40-ha opening and ten-year green-up) x 2 optimizer seeds (7, 42), clear-cut, 30-year horizon, 20,000 iterations, five minutes, four threads, plus or minus 5 percent bands |
 
+## Amendment 2026-12-24: managed-part correction
+
+The interim 2026-12-20 execution at `4f712804`/`8a361218` counted a block's unmanaged fragments
+(tracks with no treatments, including retained area moved to `IFM = unmanaged`) in the block
+intersection. That made every block with an unmanaged portion inoperable and reported an empty
+feasible set. That outcome is superseded, not a policy result. Revision `8295ebb9`/`6429f6df`
+restricts the intersection to the managed part and leaves unmanaged fragments outside the test.
+
 ## Seeds
 
-Not consumed: the feasible clear-cut set is empty on both subsets, so no screening, ranking,
-holdout or confirmation run was performed. The prior seed sets (301-320, 401-430, 501-530, 601-620,
-701-730) are untouched and remain reserved.
+Not consumed: after the managed-part correction the base-year audit, archived-schedule replay
+and candidate-generation check were executed; the 16-slot portfolio regeneration, screening,
+ranking and holdout stages were not run. The prior seed sets (301-320, 401-430, 501-530,
+601-620, 701-730) are untouched and remain reserved.
 
 ## Outcome
 
-No admissible schedule on either subset: no block is operable for clear-cut at the base year
-(0 of 1,000 blocks on each), the corrected optimizer produces no clear-cut candidate chain, all 16
-candidate slots in every regime are empty, and the 32 archived schedules treat 0 ha and harvest
-0 m3. See the evidence note for the tables and reproduction commands.
+The corrected feasible set is nonempty. At the base year, **507 of 1,000 TSA23 blocks** are
+operable for clear-cut (3,829.757 managed ha) and **251 of 1,000 TSA29 blocks** (1,578.242 managed
+ha); the corrected optimizer has clear-cut candidate chains on 561 TSA23 and 348 TSA29 blocks.
+The archived schedules replay to treated managed area (TSA23 619.411-1,342.674 ha, harvest
+153,309-304,604 m3, 3 of 16 within every decade band; TSA29 321.913-681.155 ha, harvest
+47,497-120,325 m3, 15 of 16 within band) with no realized opening or green-up violations.
+Replacement portfolio regeneration and paired stochastic comparisons remain unexecuted. See the
+evidence note for the tables and reproduction commands.

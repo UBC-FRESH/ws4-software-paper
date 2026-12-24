@@ -95,3 +95,16 @@ with its own exit criterion and its own decision.
 ## Correction to treatment eligibility and author-directed manuscript rebuild (2026-12-20)
 
 The author's review comment on WS4 PR #1495 requires the XML-defined intersection of **all** constituent fragments' eligibility and operability at the time of treatment. The merged implementation and the completed T1/T2 simulations allowed partial-block treatment instead. This is a named change to the model formulation, not a new experiment; it triggers the stop-rule exception for a changed WS4 revision. The historical simulations are retained as preliminary partial-block evidence. WS4 #1498 and `notes/handoff-block-eligibility.md` specify correction, independent tests, both unchanged portfolio designs and the needed replacement runs. T1–T4 are complete only for the historical partial-block formulation; their scientific conclusions must be replaced with corrected results for the intended formulation. T5 remains a historical merge decision. T6 remains open. The author explicitly authorized the assistant to rebuild the complete manuscript on December 20, superseding the restriction on manuscript edits in T4. No deferred experiment is reopened. The only remaining computational work is the named eligibility correction and the affected comparisons, including the study landscape maps and inventory provenance needed to interpret them.
+
+### Amendment 2026-12-24: managed part of the block
+
+The interim #1499 revision (`4f712804`/`8a361218`) applied the intersection to every compiled
+fragment row, including the unmanaged portion (retained area on a track with no treatments), and
+reported an empty feasible set. The author corrected that reading: eligibility and operability
+are based on the block's managed part; the unmanaged part has no eligible treatments by
+definition and is outside the test. WS4 revision `6429f6df` (functional change `8295ebb9`)
+implements the managed-part rule. The re-executed base-year audit and archived-schedule replay
+in `notes/reference/block-eligibility-corrected-evidence.md` show nonempty feasibility (507
+TSA23 and 251 TSA29 blocks operable for clear-cut at the base year); the interim empty-set
+report is preserved in Git history as superseded. Replacement portfolio regeneration and
+stochastic comparisons remain unexecuted.

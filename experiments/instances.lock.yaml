@@ -138,10 +138,10 @@ Author-directed correction of the model semantics (WS4 #1498; `notes/handoff-blo
 | Item | Value |
 | --- | --- |
 | WS4 pull request | `UBC-FRESH/ws4#1499` |
-| WS4 revision | `4f7128044e4191d2db3edf273d6297758a8b9c9c`, tree `bcdfed1508414829ac33f4dee97b56b6c9b84bb0`; head `8a361218` adds the refreshed notebooks; CI run 50664701586 green on all five jobs |
+| WS4 revision | `6429f6dfd09a11357e106bdd21b93873402bba27`, tree `0984c0dc632bb18726ba05378e695476a9c32f52` (functional managed-part change `8295ebb9`; supersedes interim `4f712804`/`8a361218`, whose unmanaged-veto result is preserved in Git history at `67809e3`) |
 | TSA23 subset | pinned `subset_1000`, manifest.json SHA-256 `671ad7faf71677e17a8aa9030402b64bcdf6196ed825a24624dfdf558ab448ff` |
 | TSA29 subset | pinned `tsa29_subset_1000`, manifest.json SHA-256 `d61382371dc0fa67fafce2298798cbb4a4f478069299b0d84303b2ea41b75053` |
 | Protocol and outcome | `experiments/configs/block_eligibility_protocol.yaml` |
 | Evidence note | `notes/reference/block-eligibility-corrected-evidence.md` |
-| Outcome | no admissible schedule: 0 of 1,000 blocks operable for clear-cut on either subset; 16 candidate slots per subset empty and inadmissible; 32 archived schedules treat 0 ha and harvest 0 m3 |
-| Superseded outputs | every result under the former permissive or partial-block policies (`paper/results/e9d_*`, `experiments/portfolio`, `portfolio_v3`, `portfolio_tsa29`) is preserved unchanged and is historical evidence for those policies only, not confirmation of the intended model |
+| Outcome | feasible set nonempty: 507 of 1,000 TSA23 blocks operable for clear-cut at base year (3,829.757 managed ha) and 251 of 1,000 TSA29 blocks (1,578.242 managed ha); corrected optimizer has clear-cut candidates on 561/348 blocks; archived schedules now treat managed area (TSA23 3 of 16 and TSA29 15 of 16 within every decade band) with zero realized spatial violations; replacement portfolio regeneration and stochastic comparisons not yet run |
+| Superseded outputs | every result under the former permissive or partial-block policies (`paper/results/e9d_*`, `experiments/portfolio`, `portfolio_v3`, `portfolio_tsa29`) is preserved unchanged and is historical evidence for those policies only, not confirmation of the intended model; the interim empty-set block-eligibility result (`67809e3`) is superseded by the managed-part correction |

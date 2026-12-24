@@ -1,2 +1,2 @@
-treatment,blocks,blocks_operable,blocks_vetoed,blocks_vetoed_missing,blocks_vetoed_age,blocks_vetoed_conflict,blocks_mixed_status,area_total_ha,area_operable_ha,area_vetoed_ha
-CC,1000,0,1000,1000,303,0,251,10945.602,0,10945.602
+treatment,blocks,blocks_operable,blocks_vetoed,blocks_unmanaged,blocks_vetoed_missing,blocks_vetoed_age,blocks_vetoed_conflict,blocks_mixed_status,area_total_ha,area_managed_ha,area_unmanaged_ha,area_operable_ha,area_vetoed_ha
+CC,1000,251,303,446,0,303,0,0,10945.602,4355.599,6590.003,1578.242,2777.357
