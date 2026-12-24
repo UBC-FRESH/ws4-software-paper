@@ -1,0 +1,46 @@
+targets:
+- account: "product.HarvestedVolume.managed.Total.CC"
+  period: 1
+  year: 10
+  period_width: 10
+  flow: ""
+  minimum: 20665.2
+  maximum: 22840.4
+  min_weight: 1.0
+  max_weight: 1.0
+  shape: "linear"
+  normalization: "none"
+  priority: 1
+  active: true
+  notes: "L080-open-s7: band within 5 percent of 0.8 times the reference."
+  index: 0
+- account: "product.HarvestedVolume.managed.Total.CC"
+  period: 2
+  year: 20
+  period_width: 10
+  flow: ""
+  minimum: 20665.2
+  maximum: 22840.4
+  min_weight: 1.0
+  max_weight: 1.0
+  shape: "linear"
+  normalization: "none"
+  priority: 1
+  active: true
+  notes: "L080-open-s7: band within 5 percent of 0.8 times the reference."
+  index: 1
+- account: "product.HarvestedVolume.managed.Total.CC"
+  period: 3
+  year: 30
+  period_width: 10
+  flow: ""
+  minimum: 20665.2
+  maximum: 22840.4
+  min_weight: 1.0
+  max_weight: 1.0
+  shape: "linear"
+  normalization: "none"
+  priority: 1
+  active: true
+  notes: "L080-open-s7: band within 5 percent of 0.8 times the reference."
+  index: 2

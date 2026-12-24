@@ -1,0 +1,16 @@
+run_id,lane,arm,seed,years,dataset,schedule,topology,output,extra
+L060-open-s42-fireoff-seed1repl,nofire,L060-open-s42,1,10,tsa29_subset_1000,portfolio_replacement/sched_L060-open-s42.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L060-open-s42_1repl,--ignition-rate 0
+L060-open-s7-fireoff-seed1repl,nofire,L060-open-s7,1,10,tsa29_subset_1000,portfolio_replacement/sched_L060-open-s7.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L060-open-s7_1repl,--ignition-rate 0
+L060-spatial-s42-fireoff-seed1repl,nofire,L060-spatial-s42,1,10,tsa29_subset_1000,portfolio_replacement/sched_L060-spatial-s42.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L060-spatial-s42_1repl,--ignition-rate 0
+L060-spatial-s7-fireoff-seed1repl,nofire,L060-spatial-s7,1,10,tsa29_subset_1000,portfolio_replacement/sched_L060-spatial-s7.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L060-spatial-s7_1repl,--ignition-rate 0
+L080-open-s42-fireoff-seed1repl,nofire,L080-open-s42,1,10,tsa29_subset_1000,portfolio_replacement/sched_L080-open-s42.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L080-open-s42_1repl,--ignition-rate 0
+L080-open-s7-fireoff-seed1repl,nofire,L080-open-s7,1,10,tsa29_subset_1000,portfolio_replacement/sched_L080-open-s7.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L080-open-s7_1repl,--ignition-rate 0
+L080-spatial-s42-fireoff-seed1repl,nofire,L080-spatial-s42,1,10,tsa29_subset_1000,portfolio_replacement/sched_L080-spatial-s42.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L080-spatial-s42_1repl,--ignition-rate 0
+L080-spatial-s7-fireoff-seed1repl,nofire,L080-spatial-s7,1,10,tsa29_subset_1000,portfolio_replacement/sched_L080-spatial-s7.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L080-spatial-s7_1repl,--ignition-rate 0
+L100-open-s42-fireoff-seed1repl,nofire,L100-open-s42,1,10,tsa29_subset_1000,portfolio_replacement/sched_L100-open-s42.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L100-open-s42_1repl,--ignition-rate 0
+L100-open-s7-fireoff-seed1repl,nofire,L100-open-s7,1,10,tsa29_subset_1000,portfolio_replacement/sched_L100-open-s7.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L100-open-s7_1repl,--ignition-rate 0
+L100-spatial-s42-fireoff-seed1repl,nofire,L100-spatial-s42,1,10,tsa29_subset_1000,portfolio_replacement/sched_L100-spatial-s42.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L100-spatial-s42_1repl,--ignition-rate 0
+L100-spatial-s7-fireoff-seed1repl,nofire,L100-spatial-s7,1,10,tsa29_subset_1000,portfolio_replacement/sched_L100-spatial-s7.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L100-spatial-s7_1repl,--ignition-rate 0
+L120-open-s42-fireoff-seed1repl,nofire,L120-open-s42,1,10,tsa29_subset_1000,portfolio_replacement/sched_L120-open-s42.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L120-open-s42_1repl,--ignition-rate 0
+L120-spatial-s42-fireoff-seed1repl,nofire,L120-spatial-s42,1,10,tsa29_subset_1000,portfolio_replacement/sched_L120-spatial-s42.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L120-spatial-s42_1repl,--ignition-rate 0
+L120-spatial-s7-fireoff-seed1repl,nofire,L120-spatial-s7,1,10,tsa29_subset_1000,portfolio_replacement/sched_L120-spatial-s7.csv,tsa29_subset_1000/topology.csv,e9d_fireoff_L120-spatial-s7_1repl,--ignition-rate 0

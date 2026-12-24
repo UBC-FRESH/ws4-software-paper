@@ -1,0 +1,52 @@
+# Whole-block treatment eligibility: corrected protocol and outcome
+
+Status: frozen; amended and re-executed after the managed-part correction
+Date: 2026-12-24 (initial 2026-12-20)
+Task: P4.3 (#36), author review #49, branch `feature/p4-scientific-rebuild`
+Handoff: `notes/handoff-block-eligibility.md`
+Evidence note: `notes/reference/block-eligibility-corrected-evidence.md`
+
+## Software
+
+| Item | Value |
+| --- | --- |
+| WS4 pull request | UBC-FRESH/ws4#1499 (issue #1498) |
+| WS4 revision | `b68d274daff5a6378bb55cb23e7c414b1bec55a5`, tree `2a588177577482996f5f2da016cc23dadd150393` |
+| Functional code revision | `8295ebb9` (managed-part operability), with chain-parity reporting `6429f6df` and refreshed notebook output `b68d274d`; supersedes interim `4f712804`/`8a361218` |
+| Default semantics | whole-block intersection over the managed part of each block's fragments (tracks offering at least one compiled treatment); unmanaged fragments (tracks with no treatments) are outside the test and unchanged; nonstandard partial-block (`strict`) and last-row (`legacy`) modes are historical audit only |
+
+## Inputs, unchanged
+
+| Item | Value |
+| --- | --- |
+| TSA23 subset | pinned `subset_1000` build, manifest.json SHA-256 `671ad7faf71677e17a8aa9030402b64bcdf6196ed825a24624dfdf558ab448ff`; 1,000 blocks, 1,797 fragments, 12,850.059 ha |
+| TSA29 subset | pinned `tsa29_subset_1000` nested build, manifest.json SHA-256 `d61382371dc0fa67fafce2298798cbb4a4f478069299b0d84303b2ea41b75053`; 1,000 blocks, 1,554 fragments, 10,945.602 ha |
+| Old TSA23 portfolio | `experiments/portfolio/portfolio.csv`, SHA-256 `6ccaa17c6b03a6f0d64a49bebbbac76088023cee6cc373feab594339831d24ec` (archived policy experiment) |
+| Old TSA29 portfolio | `experiments/portfolio_tsa29/portfolio.csv`, SHA-256 `bcf0bc4d0b4514852ee36e83b5733e4b974d84e386cdfb331af91a8f020822f2` (archived policy experiment) |
+| Candidate slots | 4 reference multipliers (0.6, 0.8, 1.0, 1.2) x (unrestricted, 40-ha opening and ten-year green-up) x 2 optimizer seeds (7, 42), clear-cut, 30-year horizon, 20,000 iterations, five minutes, four threads, plus or minus 5 percent bands |
+
+## Amendment 2026-12-24: managed-part correction
+
+The interim 2026-12-20 execution at `4f712804`/`8a361218` counted a block's unmanaged fragments
+(tracks with no treatments, including retained area moved to `IFM = unmanaged`) in the block
+intersection. That made every block with an unmanaged portion inoperable and reported an empty
+feasible set. That outcome is superseded, not a policy result. Revision `8295ebb9`/`6429f6df`
+restricts the intersection to the managed part and leaves unmanaged fragments outside the test.
+
+## Seeds
+
+Not consumed: after the managed-part correction the base-year audit, archived-schedule replay
+and candidate-generation check were executed; the 16-slot portfolio regeneration, screening,
+ranking and holdout stages were not run. The prior seed sets (301-320, 401-430, 501-530,
+601-620, 701-730) are untouched and remain reserved.
+
+## Outcome
+
+The corrected feasible set is nonempty. At the base year, **507 of 1,000 TSA23 blocks** are
+operable for clear-cut (3,829.757 managed ha) and **251 of 1,000 TSA29 blocks** (1,578.242 managed
+ha); the corrected optimizer has clear-cut candidate chains on 561 TSA23 and 348 TSA29 blocks.
+The archived schedules replay to treated managed area (TSA23 619.411-1,342.674 ha, harvest
+153,309-304,604 m3, 3 of 16 within every decade band; TSA29 321.913-681.155 ha, harvest
+47,497-120,325 m3, 15 of 16 within band) with no realized opening or green-up violations.
+Replacement portfolio regeneration and paired stochastic comparisons remain unexecuted. See the
+evidence note for the tables and reproduction commands.

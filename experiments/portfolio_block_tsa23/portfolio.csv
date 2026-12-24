@@ -1,0 +1,17 @@
+candidate,level,spatial,seed,clear_cut_rows,decade1_m3,decade2_m3,decade3_m3,band_m3,feasible,distinct,accepted,schedule,schedule_sha256,replay
+L060-open-s42,0.6,open,42,0,0.0,0.0,0.0,53674.2,False,True,False,sched_L060-open-s42.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L060-open-s42_block
+L060-open-s7,0.6,open,7,0,0.0,0.0,0.0,53674.2,False,False,False,sched_L060-open-s7.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L060-open-s7_block
+L060-spatial-s42,0.6,spatial,42,0,0.0,0.0,0.0,53674.2,False,False,False,sched_L060-spatial-s42.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L060-spatial-s42_block
+L060-spatial-s7,0.6,spatial,7,0,0.0,0.0,0.0,53674.2,False,False,False,sched_L060-spatial-s7.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L060-spatial-s7_block
+L080-open-s42,0.8,open,42,0,0.0,0.0,0.0,71565.6,False,False,False,sched_L080-open-s42.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L080-open-s42_block
+L080-open-s7,0.8,open,7,0,0.0,0.0,0.0,71565.6,False,False,False,sched_L080-open-s7.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L080-open-s7_block
+L080-spatial-s42,0.8,spatial,42,0,0.0,0.0,0.0,71565.6,False,False,False,sched_L080-spatial-s42.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L080-spatial-s42_block
+L080-spatial-s7,0.8,spatial,7,0,0.0,0.0,0.0,71565.6,False,False,False,sched_L080-spatial-s7.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L080-spatial-s7_block
+L100-open-s42,1.0,open,42,0,0.0,0.0,0.0,89457.0,False,False,False,sched_L100-open-s42.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L100-open-s42_block
+L100-open-s7,1.0,open,7,0,0.0,0.0,0.0,89457.0,False,False,False,sched_L100-open-s7.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L100-open-s7_block
+L100-spatial-s42,1.0,spatial,42,0,0.0,0.0,0.0,89457.0,False,False,False,sched_L100-spatial-s42.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L100-spatial-s42_block
+L100-spatial-s7,1.0,spatial,7,0,0.0,0.0,0.0,89457.0,False,False,False,sched_L100-spatial-s7.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L100-spatial-s7_block
+L120-open-s42,1.2,open,42,0,0.0,0.0,0.0,107348.4,False,False,False,sched_L120-open-s42.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L120-open-s42_block
+L120-open-s7,1.2,open,7,0,0.0,0.0,0.0,107348.4,False,False,False,sched_L120-open-s7.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L120-open-s7_block
+L120-spatial-s42,1.2,spatial,42,0,0.0,0.0,0.0,107348.4,False,False,False,sched_L120-spatial-s42.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L120-spatial-s42_block
+L120-spatial-s7,1.2,spatial,7,0,0.0,0.0,0.0,107348.4,False,False,False,sched_L120-spatial-s7.csv,a756d09f6fcc9ea4c5aa5ac5cade89d836518c5c7d87febb7ee577e219dc2a89,portfolio_replay_L120-spatial-s7_block

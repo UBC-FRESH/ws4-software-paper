@@ -1,0 +1,17 @@
+candidate,level,spatial,seed,clear_cut_rows,feasible,distinct,accepted_in_builder,admissible,spatial_enforced,spatial_ok,opening_violations,green_up_violations,decades_within_band,reason,schedule,schedule_sha256
+L060-open-s42,0.6,open,42,72,True,True,True,True,False,True,5,14,True,,sched_L060-open-s42.csv,edda6e67c9685b8fe585581533a076d872e9a711575b7e4e6813c382dda39db6
+L060-open-s7,0.6,open,7,79,True,True,True,True,False,True,5,7,True,,sched_L060-open-s7.csv,c6777e525f82abd044754353aba6414b430bd8d47923cf1403608d15c7c2ca14
+L060-spatial-s42,0.6,spatial,42,93,True,True,True,True,True,True,0,0,True,,sched_L060-spatial-s42.csv,f60d9ad0c2b156b7f25e992fd3440a02e372b3cdc22d322bafb8a7c53c73c9b8
+L060-spatial-s7,0.6,spatial,7,105,True,True,True,True,True,True,0,0,True,,sched_L060-spatial-s7.csv,cd91f915f1c8e2af8f48c6e0f8d83dc22847b80933e9e537c50c0677015c3841
+L080-open-s42,0.8,open,42,95,True,True,True,True,False,True,6,22,True,,sched_L080-open-s42.csv,fc8b4789923e7b380ef9ab1aa98f5cb57a77fa62a56acf9216e9d282775f77c0
+L080-open-s7,0.8,open,7,77,True,True,True,True,False,True,8,16,True,,sched_L080-open-s7.csv,4b368c13fc84390c662e31fa89c822e5741786f3fbcbf7e00b9765564f097a27
+L080-spatial-s42,0.8,spatial,42,133,True,True,True,True,True,True,0,0,True,,sched_L080-spatial-s42.csv,d5ad311ba1c516c9e38db48baf019679efb9669896e66f3b43b1fe482cbfb37b
+L080-spatial-s7,0.8,spatial,7,127,True,True,True,True,True,True,0,0,True,,sched_L080-spatial-s7.csv,6f5eabaccbc666be250343e082410484750217a595412f949dacb74e50a3384b
+L100-open-s42,1.0,open,42,121,True,True,True,True,False,True,5,42,True,,sched_L100-open-s42.csv,2d233286cfd7e3ddecd964b7356dd696cc18571d65bec043754ae0e1cebf092d
+L100-open-s7,1.0,open,7,112,True,True,True,True,False,True,11,24,True,,sched_L100-open-s7.csv,bbe99c07465f454da1b3cfca2f04fe34d841239add0c537602f92d7447c522e6
+L100-spatial-s42,1.0,spatial,42,166,True,True,True,True,True,True,0,0,True,,sched_L100-spatial-s42.csv,9f8b88772f8164aa184a53153b981e04e792ad52b89c5c27b4c8d044054de28a
+L100-spatial-s7,1.0,spatial,7,174,True,True,True,True,True,True,0,0,True,,sched_L100-spatial-s7.csv,9fa59c25f1b2bfa93370bcf331540178f5c75b21838902a8ba97ccf4e3b40655
+L120-open-s42,1.2,open,42,117,True,True,True,True,False,True,8,34,True,,sched_L120-open-s42.csv,a4b5280b9a26ae059b53b6b522a410e626411d5047758d2738ec659aa30265ee
+L120-open-s7,1.2,open,7,129,False,True,False,False,False,True,5,30,False,decade-band-miss,sched_L120-open-s7.csv,77b49ef6043950fda622e1d5e36dd0aa69af46f8710bda487c34292ba6ecc084
+L120-spatial-s42,1.2,spatial,42,193,True,True,True,True,True,True,0,0,True,,sched_L120-spatial-s42.csv,4f3777770b2e2f05d1d2d4c94e55ff4bbc9277c544bf56d257130abc1cdc4b70
+L120-spatial-s7,1.2,spatial,7,207,True,True,True,True,True,True,0,0,True,,sched_L120-spatial-s7.csv,8c4d1be4510f87dc80fc600a5d915d28820f9a5ce0e0f5df5e53095da257b044

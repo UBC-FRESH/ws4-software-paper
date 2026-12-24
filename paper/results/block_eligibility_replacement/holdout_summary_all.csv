@@ -1,0 +1,16 @@
+instance,comparison,metric,selected_first,selected_second,n_pairs,first_mean,second_mean,mean_difference,standard_error,ci_low,ci_high,t_critical,tapes_favouring_first,tapes_favouring_second,ties,first_attainment_count,second_attainment_count,attainment_denominator
+tsa23,selected,harvested_volume_m3,L120-spatial-s42,L120-open-s7,30,36327.959,19237.273,17090.685,844.013,15364.484,18816.886,2.0452,30,0,0,,,
+tsa23,selected,harvest_area_ha,L120-spatial-s42,L120-open-s7,30,153.085,80.493,72.592,3.898,64.62,80.564,2.0452,30,0,0,,,
+tsa23,selected,biomass_t,L120-spatial-s42,L120-open-s7,30,317680.328,320817.48,-3137.151,1112.73,-5412.94,-861.363,2.0452,12,18,0,,,
+tsa23,selected,burned_footprint_unique_ha,L120-spatial-s42,L120-open-s7,30,9883.908,9884.163,-0.255,19.605,-40.351,39.841,2.0452,12,18,0,,,
+tsa23,selected,attained,L120-spatial-s42,L120-open-s7,30,0.0,0.0,0.0,0.0,0.0,0.0,2.0452,0,0,30,0,0,30
+tsa23,open_policy,harvested_volume_m3,L120-open-s42,L120-open-s7,30,29205.682,19237.273,9968.408,951.116,8023.157,11913.66,2.0452,29,1,0,,,
+tsa23,open_policy,harvest_area_ha,L120-open-s42,L120-open-s7,30,127.12,80.493,46.626,4.784,36.841,56.411,2.0452,29,1,0,,,
+tsa23,open_policy,biomass_t,L120-open-s42,L120-open-s7,30,319261.382,320817.48,-1556.098,1188.747,-3987.357,875.162,2.0452,11,19,0,,,
+tsa23,open_policy,burned_footprint_unique_ha,L120-open-s42,L120-open-s7,30,9866.767,9884.163,-17.395,18.474,-55.18,20.389,2.0452,12,18,0,,,
+tsa23,open_policy,attained,L120-open-s42,L120-open-s7,30,0.0,0.0,0.0,0.0,0.0,0.0,2.0452,0,0,30,0,0,30
+tsa29,selected,harvested_volume_m3,L120-spatial-s7,L120-spatial-s42,30,29080.026,29251.479,-171.453,333.658,-853.86,510.953,2.0452,15,15,0,,,
+tsa29,selected,harvest_area_ha,L120-spatial-s7,L120-spatial-s42,30,181.329,187.785,-6.456,1.773,-10.083,-2.829,2.0452,8,22,0,,,
+tsa29,selected,biomass_t,L120-spatial-s7,L120-spatial-s42,30,232970.431,233715.887,-745.455,281.322,-1320.824,-170.087,2.0452,7,23,0,,,
+tsa29,selected,burned_footprint_unique_ha,L120-spatial-s7,L120-spatial-s42,30,2650.75,2634.402,16.348,13.094,-10.432,43.128,2.0452,13,15,2,,,
+tsa29,selected,attained,L120-spatial-s7,L120-spatial-s42,30,0.1,0.0,0.1,0.056,-0.014,0.214,2.0452,3,0,27,3,0,30
