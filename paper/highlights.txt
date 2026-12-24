@@ -1,0 +1,4 @@
+• WS4 links spatial forest estate planning with stochastic landscape simulation.
+• Wildfire can render entire management blocks inoperable for scheduled harvest.
+• Ensemble selection increased realized harvest in one of two test landscapes.
+• The improved schedule still failed its target under the hypothetical fire regime.
