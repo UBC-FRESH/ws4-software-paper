@@ -77,7 +77,8 @@ rows = [(10, 20, 4.0, 100.0), (20, 10, 4.0, 100.0), (10, 10, 2.0, 0.0)]
 namespace = dict(Path=Path, Mapping=Mapping, Sequence=Sequence, FireEdge=Edge,
                  load_patch_edges_detailed=lambda _: rows)
 exec(compile(Module(body=[graph], type_ignores=[]), "<pinned graph>", "exec"), namespace)
-edges = namespace["_fragment_edges"](Path("unused.csv"), {10: (1, 2), 20: (3, 4), 30: (5,)})
+construct_edges = namespace["_fragment_edges"]
+edges = construct_edges(Path("unused.csv"), {10: (1, 2), 20: (3, 4), 30: (5,)})
 actual = sorted((e.source, e.target, e.distance_m) for e in edges)
 assert actual == [(1, 3, 100.0), (1, 4, 100.0), (2, 3, 100.0), (2, 4, 100.0)]
 print("graph edges:", actual)
