@@ -13,5 +13,13 @@ The manuscript's CC BY 4.0 and this repository's MIT licences are unchanged.
 
 Verification: inspected the root licence, package and citation metadata, source-specific
 notices and manuscript availability statement; compared the proposed source edits and
-retained Apache licence blob. ChatGPT assisted with repository inspection and edits;
-maintainer review of the revised statement remains pending. PR CI required before merge.
+retained Apache licence blob. ChatGPT (GPT-6.2) assisted with GitHub repository inspection, licence documentation and
+manuscript edits, and verification. The exact model build/serving revision, ChatGPT
+application build, GitHub connector version and execution-tool version are unavailable;
+no version identifiers are inferred. Local checks used Git 2.56.1, pdfTeX
+3.141592653-2.6-1.40.26 and BibTeX 0.99d (TeX Live 2025/dev/Debian).
+The manuscript compiled to 20 pages with no warnings after the final pass; checked
+its exact source, bibliography and four figure Git blobs. Paper PR CI run 52348302939
+passed on the preceding commit; new CI is required for this documentation amendment.
+Human review: the maintainer authorized the MIT change; review of the revised statement
+and final author approval remain outstanding. No independent human review is claimed.
