@@ -135,3 +135,10 @@ Newest entries last. Each milestone gets a dated entry that matches the roadmap 
 ## 2026-12-25
 
 - P4.3 Addressed both PR #52 review findings: archived pinned graph-fire source hashes, inspection ranges, executable source checks and outputs in `notes/reference/pinned-graph-fire-source-verification.md`; recorded ChatGPT/model identification, unavailable build/version identifiers and human review status in the editorial report. Python 3.12.16 source probe passed; prior PR CI run `51650570980` green; fresh CI required before the maintainer-authorized merge for Overleaf review. No change to manuscript, figures, software or experimental results; author sign-off and P4 closeout are not implied.
+
+## 2026-12-28
+
+- P4.3 Updated the software availability statement and licensing decision to reflect the
+  maintainer-directed WS4 switch to MIT (WS4 PR #1500), preserving Apache-2.0 provenance for
+  the tested revision. No change to the manuscript licence, experimental inputs, results or
+  claims. Evidence: `notes/reference/ws4-license-change-2026-12-28.md`. PR CI pending.
