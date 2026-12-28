@@ -61,5 +61,6 @@ python scripts/dashboard.py
 - `LICENSE`: MIT, for the notes, the scripts, and the tests in this repository.
 - `LICENSE-paper.md`: CC BY 4.0, for the manuscript under `paper/`.
 
-The choice is recorded in `notes/adr/0005-licenses.md`, and it is `proposed` until the maintainer
-confirms it. The software itself is not in this repository; `UBC-FRESH/ws4` is Apache-2.0.
+The choice is recorded in `notes/adr/0005-licenses.md` and was accepted by the maintainer.
+The original WS4 software in [UBC-FRESH/ws4](https://github.com/UBC-FRESH/ws4) is MIT-licensed
+from the December 2026 licence change; historical revisions retain their original terms.

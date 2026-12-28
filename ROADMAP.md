@@ -6,6 +6,9 @@ Every phase starts as `planned`. Activate a phase only after its parent issue ex
 
 The current venue is Environmental Modelling & Software (ADR 0006). The detailed experimental protocol is `notes/ems-simulation-plan.md`, and the section plan is `notes/section-plan.md`. Completed P0–P3 work below is historical; the new EMS evidence gates in active P4 supersede its SoftwareX-specific acceptance criteria.
 
+The December 2026 WS4 software licence amendment is tracked in ADR 0005 and
+`notes/reference/ws4-license-change-2026-12-28.md`; it does not alter the P4 evidence gates.
+
 ## Issue Tracker Map
 
 | Phase | Parent issue | Branch | Status |

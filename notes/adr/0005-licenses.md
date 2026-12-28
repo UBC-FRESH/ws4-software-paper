@@ -38,3 +38,13 @@ can reverse it by changing this status line and the files it names.
   repository already uses MIT for the same kind of content.
 - **No license file**: rejected. A public repository without a license is all rights reserved, which
   is the least useful state for collaborators.
+
+## Amendment (2026-12-28)
+
+The maintainer directed the change of the original WS4 software licence to MIT, consistent
+with WS3. This supersedes only the decision that WS4 stays Apache-2.0. The repository's
+MIT licence and manuscript's CC BY 4.0 licence are unchanged. WS4's third-party material
+and previously granted Apache-2.0 permissions retain their original terms. The evaluated
+WS4 revision `0f870cc3ae5dc1c2fb69caa0d592878611ce6ad9` retains its original Apache-2.0 licence.
+The software change is recorded in [WS4 PR #1500](https://github.com/UBC-FRESH/ws4/pull/1500)
+(commit `372f58add77981daec849f519e12db45f896bd04`). Merge the manuscript amendment only after the software change lands.
